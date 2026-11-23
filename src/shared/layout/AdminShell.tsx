@@ -1,0 +1,24 @@
+import type { ReactNode } from "react";
+import { Sidebar } from "./Sidebar";
+import { Topbar } from "./Topbar";
+import type { NavKey } from "./nav-items";
+
+type AdminShellProps = {
+  active: NavKey;
+  searchPlaceholder: string;
+  sidebarWidth?: 256 | 288;
+  compactTopbar?: boolean;
+  children: ReactNode;
+};
+
+const PL_CLASS = { 256: "pl-[256px]", 288: "pl-[288px]" } as const;
+
+export function AdminShell({ active, searchPlaceholder, sidebarWidth = 256, compactTopbar = false, children }: AdminShellProps) {
+  return (
+    <div className={`relative flex min-h-screen flex-1 flex-col bg-surface ${PL_CLASS[sidebarWidth]}`}>
+      <Sidebar active={active} width={sidebarWidth} />
+      <Topbar searchPlaceholder={searchPlaceholder} sidebarWidth={sidebarWidth} compact={compactTopbar} />
+      {children}
+    </div>
+  );
+}
