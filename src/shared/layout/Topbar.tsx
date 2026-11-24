@@ -2,9 +2,8 @@ import Image from "next/image";
 import { Search } from "lucide-react";
 
 type TopbarProps = {
-  searchPlaceholder: string;
+  searchPlaceholder?: string;
   sidebarWidth: 256 | 288;
-  /** Barra baja de 40px (vista de Lotes) en lugar de 64px */
   compact?: boolean;
 };
 
@@ -15,18 +14,20 @@ export function Topbar({ searchPlaceholder, sidebarWidth, compact = false }: Top
     <header
       className={`fixed right-0 top-0 z-20 flex ${compact ? "h-[40px]" : "h-[64px]"} items-center bg-[rgba(255,248,246,0.9)] px-6 shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)] backdrop-blur-[12px] ${LEFT_CLASS[sidebarWidth]}`}
     >
-      <div className="relative min-w-px max-w-[576px] flex-1">
-        <Search
-          className="pointer-events-none absolute left-[12px] top-1/2 size-[15px] -translate-y-1/2 text-placeholder"
-          strokeWidth={2}
-          aria-hidden
-        />
-        <input
-          type="text"
-          placeholder={searchPlaceholder}
-          className="h-[40px] w-full rounded-lg bg-white pl-[40px] pr-4 text-[12px] text-ink shadow-[0px_1px_8px_0px_rgba(0,0,0,0.02)] outline-none placeholder:text-placeholder"
-        />
-      </div>
+      {searchPlaceholder && (
+        <div className="relative min-w-px max-w-[576px] flex-1">
+          <Search
+            className="pointer-events-none absolute left-[12px] top-1/2 size-[15px] -translate-y-1/2 text-placeholder"
+            strokeWidth={2}
+            aria-hidden
+          />
+          <input
+            type="text"
+            placeholder={searchPlaceholder}
+            className="h-[40px] w-full rounded-lg bg-white pl-[40px] pr-4 text-[12px] text-ink shadow-[0px_1px_8px_0px_rgba(0,0,0,0.02)] outline-none placeholder:text-placeholder"
+          />
+        </div>
+      )}
       <div className="ml-auto flex items-center gap-2 pl-1">
         <div className="flex flex-col items-end">
           <p className="whitespace-nowrap text-[14px] font-bold leading-[17.5px] text-ink">Laura Montes</p>

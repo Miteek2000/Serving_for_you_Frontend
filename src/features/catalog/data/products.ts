@@ -1,15 +1,16 @@
 import type { CatalogCategory, Product } from "../types";
 
 export const CATALOG_CATEGORIES: CatalogCategory[] = [
-  { id: "todos", label: "Todos (18)", active: true },
-  { id: "piezas", label: "Piezas / Panadería (11)" },
-  { id: "kilo", label: "Por Kilo / Galletas (4)" },
-  { id: "litro", label: "Por Litro / Jarabes y Bases (3)" },
+  { id: "todos", label: "Todos" },
+  { id: "piezas", label: "Piezas / Panadería" },
+  { id: "kilo", label: "Por Kilo / Galletas" },
+  { id: "litro", label: "Por Litro / Jarabes y Bases" },
 ];
 
 export const PRODUCTS: Product[] = [
   {
     id: "croissant-mantequilla-especial",
+    category: "piezas",
     name: "Croissant Mantequilla Especial",
     description: "Hojaldrado tradicional con 36 capas, elaborado con 100% mantequilla de origen…",
     sizeLabel: "GRANDE",
@@ -21,6 +22,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "tartaleta-frutos-rojos",
+    category: "piezas",
     name: "Tartaleta de Frutos Rojos Silvestres",
     description: "Pâte sablée crujiente rellena de crema diplomática de vainilla Papantla y frutos rojos…",
     sizeLabel: "MEDIANO",
@@ -32,6 +34,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "base-tres-leches",
+    category: "litro",
     name: "Base Tres Leches para Repostería",
     description: "Mezcla ultra concentrada pasteurizada de 3 leches con extracto de vainilla de castilla.…",
     sizeLabel: "ESTÁNDAR 5L",
@@ -43,6 +46,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rol-canela-brioche",
+    category: "piezas",
     name: "Rol de Canela Brioche Especial",
     description: "Masa fermentada lentamente por 24 horas, canela de Ceilán tostada y glaseado suave de",
     sizeLabel: "GRANDE",
@@ -54,6 +58,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "panque-platano-nuez",
+    category: "piezas",
     name: "Panqué de Plátano y Nuez Glaseado",
     description: "Plátano macho madurado naturalmente, nuez pecana tostada en trozo y cobertura ligera de",
     sizeLabel: "MEDIANO",
@@ -65,6 +70,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "galleta-chispas-sal-marina",
+    category: "kilo",
     name: "Galleta de Chispas y Sal Marina",
     description: "Masa con mantequilla avellanada noisette, 70% chocolate de metate y toques finos de…",
     sizeLabel: "KG",

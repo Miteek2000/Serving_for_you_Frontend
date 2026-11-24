@@ -1,14 +1,15 @@
 export type ProductUnit = "u" | "L" | "kg";
 
+export type CategoryId = "piezas" | "kilo" | "litro";
+export type CategoryFilter = "todos" | CategoryId;
+
 export type Product = {
   id: string;
+  category: CategoryId;
   name: string;
   description: string;
-  /** Etiqueta de tamaño/presentación mostrada en la insignia blanca (ej. GRANDE, KG) */
   sizeLabel: string;
-  /** Color del punto de la insignia de tamaño */
   sizeDotColor: string;
-  /** Unidad de medida mostrada en la insignia oscura (ej. PZ (Pieza)) */
   unitLabel: string;
   price: string;
   priceUnit: string;
@@ -16,7 +17,6 @@ export type Product = {
 };
 
 export type CatalogCategory = {
-  id: string;
+  id: CategoryFilter;
   label: string;
-  active?: boolean;
 };

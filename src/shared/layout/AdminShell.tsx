@@ -5,7 +5,7 @@ import type { NavKey } from "./nav-items";
 
 type AdminShellProps = {
   active: NavKey;
-  searchPlaceholder: string;
+  searchPlaceholder?: string;
   sidebarWidth?: 256 | 288;
   compactTopbar?: boolean;
   children: ReactNode;

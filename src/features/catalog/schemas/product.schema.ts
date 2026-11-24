@@ -1,0 +1,37 @@
+import { mixed, number, object, string } from "yup";
+import type { InferType } from "yup";
+import { PRODUCT_CATEGORIES, PRODUCT_SIZES, PRODUCT_UNITS } from "../data/product-options";
+
+const MAX_PRICE = 1_000_000;
+
+export const createProductSchema = object({
+  nombre: string()
+    .trim()
+    .required("Escribe el nombre del producto")
+    .max(255, "Máximo 255 caracteres"),
+  categoria: string()
+    .required("Selecciona una categoría")
+    .oneOf([...PRODUCT_CATEGORIES], "Selecciona una categoría válida"),
+  unidad_medida: string()
+    .required("Selecciona la unidad de medida")
+    .oneOf(
+      PRODUCT_UNITS.map((unit) => unit.value),
+      "Selecciona una unidad válida",
+    ),
+  tamano: string()
+    .oneOf(
+      PRODUCT_SIZES.map((size) => size.value),
+      "Selecciona un tamaño válido",
+    )
+    .optional(),
+  precio_unitario: number()
+    .transform((value, original) => (original === "" || original == null ? undefined : value))
+    .typeError("Escribe un precio válido")
+    .required("Escribe el precio")
+    .moreThan(0, "El precio debe ser mayor a 0")
+    .max(MAX_PRICE, "El precio máximo es $1,000,000"),
+  descripcion_producto: string().trim().max(1000, "Máximo 1000 caracteres").optional(),
+  imagen: mixed<File>().required("Agrega una fotografía del producto"),
+});
+
+export type CreateProductValues = InferType<typeof createProductSchema>;
