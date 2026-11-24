@@ -1,5 +1,7 @@
-import { BadgeCheck, LockKeyhole, Truck, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
+import { BadgeCheck, LockKeyhole, Truck, Wallet } from "lucide-react";
+import { splitMoney } from "../services/collection.format";
+import type { CollectionSummary } from "../types";
 
 type MetricProps = {
   label: string;
@@ -9,7 +11,6 @@ type MetricProps = {
   decimalsColor: string;
   icon: ReactNode;
   iconBox: string;
-  /** Posición absoluta del icono (tarjetas 1 y 3 del diseño); si no se da, va a la derecha */
   iconLeft?: number;
 };
 
@@ -52,13 +53,18 @@ function Metric({ label, whole, decimals, wholeColor, decimalsColor, icon, iconB
   );
 }
 
-export function CollectionMetrics() {
+export function CollectionMetrics({ summary }: { summary: CollectionSummary }) {
+  const sold = splitMoney(summary.totalSold);
+  const advances = splitMoney(summary.advancesCollected);
+  const balances = splitMoney(summary.pendingBalances);
+  const settled = splitMoney(summary.settledToday);
+
   return (
     <section className="flex w-full items-start justify-center gap-6">
       <Metric
         label="TOTAL VENDIDO SEMANA"
-        whole="$64,250"
-        decimals=".00"
+        whole={sold.whole}
+        decimals={sold.decimals}
         wholeColor="#231917"
         decimalsColor="#564338"
         iconBox="w-[24.02px] bg-[rgba(254,215,203,0.4)]"
@@ -67,8 +73,8 @@ export function CollectionMetrics() {
       />
       <Metric
         label={"ANTICIPOS COBRADOS\n(50%)"}
-        whole="$32,125"
-        decimals=".00"
+        whole={advances.whole}
+        decimals={advances.decimals}
         wholeColor="#903f00"
         decimalsColor="rgba(144,63,0,0.7)"
         iconBox="w-[26.48px] bg-[rgba(255,219,202,0.5)]"
@@ -76,8 +82,8 @@ export function CollectionMetrics() {
       />
       <Metric
         label={"SALDOS PENDIENTES\nLIQUIDAR"}
-        whole="$14,850"
-        decimals=".00"
+        whole={balances.whole}
+        decimals={balances.decimals}
         wholeColor="#b45309"
         decimalsColor="rgba(180,83,9,0.7)"
         iconBox="w-[24.02px] bg-[#fed7cb]"
@@ -86,8 +92,8 @@ export function CollectionMetrics() {
       />
       <Metric
         label={"LIQUIDACIONES\nCOMPLETADAS HOY"}
-        whole="$17,275"
-        decimals=".00"
+        whole={settled.whole}
+        decimals={settled.decimals}
         wholeColor="#065f46"
         decimalsColor="rgba(6,95,70,0.7)"
         iconBox="w-[26.84px] bg-[#d1fae5]"

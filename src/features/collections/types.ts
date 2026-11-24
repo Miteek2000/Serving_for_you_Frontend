@@ -1,14 +1,45 @@
-export type PaymentState = "pendiente" | "conciliado";
+export type PaymentType = "ANTICIPO" | "FINAL";
+export type PaymentStatus = "PENDIENTE" | "POR_VALIDAR" | "CONFIRMADO" | "RECHAZADO";
+export type PaymentMethod = "TRANSFERENCIA" | "EFECTIVO";
+export type OrderStage = "PENDIENTE" | "POR_VALIDAR" | "EN_PROCESO" | "EN_ENVIO" | "ENTREGADO" | "CANCELADO";
+export type BillingState =
+  | "ANTICIPO_PENDIENTE"
+  | "ANTICIPO_POR_CONFIRMAR"
+  | "PENDIENTE_LIQUIDAR"
+  | "PAGADO";
+export type PaymentTab = "todos" | "anticipos_por_confirmar" | "pendiente_liquidar" | "pagados";
 
-export type PaymentCardData = {
+export type Payment = {
+  type: PaymentType;
+  amount: number;
+  status: PaymentStatus;
+  method?: PaymentMethod;
+  reference: string;
+  proofName?: string;
+  proofAt?: string;
+  paidAt?: string;
+  rejectionReason?: string;
+};
+
+export type CollectionOrder = {
   id: string;
-  state: PaymentState;
+  folio: string;
   storeName: string;
-  totalLabel: string;
-  total: string;
-  statusLabel: string;
-  advanceLabel: string;
-  balanceLabel: string;
-  advance: { amount: string; registeredAt: string; method?: string };
-  settlement: { amount: string; note?: string };
+  branch: string;
+  stage: OrderStage;
+  total: number;
+  deliveryDate?: string;
+  payments: Payment[];
+};
+
+export type PaymentTabInfo = {
+  id: PaymentTab;
+  label: string;
+};
+
+export type CollectionSummary = {
+  totalSold: number;
+  advancesCollected: number;
+  pendingBalances: number;
+  settledToday: number;
 };

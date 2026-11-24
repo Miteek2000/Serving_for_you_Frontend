@@ -1,0 +1,79 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import { CirclePlus } from "lucide-react";
+import { useState } from "react";
+import { PageHeader } from "@/shared/components/PageHeader";
+import { useCollections } from "../context/CollectionsProvider";
+import { usePaymentFilters } from "../hooks/usePaymentFilters";
+import type { AdvanceMode } from "../hooks/useAdvanceForm";
+import { actionsOf, summarize } from "../services/collection.rules";
+import { AdvanceModal } from "./AdvanceModal";
+import { CollectionMetrics } from "./CollectionMetrics";
+import { PaymentCard } from "./PaymentCard";
+import { PaymentFilters } from "./PaymentFilters";
+import { SettlementModal } from "./SettlementModal";
+
+type ModalState =
+  | { kind: "advance"; orderId?: string; mode: AdvanceMode }
+  | { kind: "settle"; orderId: string }
+  | null;
+
+export function CollectionsBrowser() {
+  const { orders } = useCollections();
+  const filters = usePaymentFilters(orders);
+  const [modal, setModal] = useState<ModalState>(null);
+
+  const pendingAdvances = orders.filter((order) => actionsOf(order).reviewAdvance).length;
+  const closeModal = () => setModal(null);
+
+  return (
+    <div className="flex w-full flex-col items-start gap-6">
+      <PageHeader
+        title="Cobranza, Anticipos y Conciliación"
+        description="Seguimiento financiero de pedidos: esquema de anticipo para producción y liquidación contra entrega física."
+        action={
+          <Button
+            onPress={() => setModal({ kind: "advance", mode: "validate" })}
+            isDisabled={pendingAdvances === 0}
+            className="gap-1 rounded-lg bg-brand px-4 py-[10px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
+          >
+            <CirclePlus className="size-[15px]" strokeWidth={1.75} aria-hidden />
+            Validar Anticipo
+          </Button>
+        }
+      />
+
+      <CollectionMetrics summary={summarize(orders)} />
+      <PaymentFilters
+        tabs={filters.tabs}
+        active={filters.tab}
+        onChange={filters.setTab}
+        query={filters.query}
+        onQueryChange={filters.setQuery}
+      />
+
+      {filters.visible.length > 0 ? (
+        <div className="flex w-full flex-col items-start gap-6">
+          {filters.visible.map((order) => (
+            <PaymentCard
+              key={order.id}
+              order={order}
+              onReview={(mode) => setModal({ kind: "advance", orderId: order.id, mode })}
+              onSettle={() => setModal({ kind: "settle", orderId: order.id })}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="w-full py-16 text-center text-[14px] text-ink-muted">
+          No encontramos pagos con esos filtros.
+        </p>
+      )}
+
+      {modal?.kind === "advance" && (
+        <AdvanceModal initialOrderId={modal.orderId} initialMode={modal.mode} onClose={closeModal} />
+      )}
+      {modal?.kind === "settle" && <SettlementModal orderId={modal.orderId} onClose={closeModal} />}
+    </div>
+  );
+}

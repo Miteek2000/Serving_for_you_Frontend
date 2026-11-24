@@ -1,35 +1,80 @@
-import type { PaymentCardData } from "../types";
+import type { CollectionOrder, PaymentTabInfo } from "../types";
 
-export const PAYMENT_TABS = [
-  { id: "todos", label: "Todos los Pagos (18)", active: true },
-  { id: "pendiente", label: "Pendiente de Liquidar (5)" },
-  { id: "pagados", label: "Completamente Pagados (12)" },
-  { id: "anticipos", label: "Anticipos por Confirmar (1)" },
+export const PAYMENT_TABS: PaymentTabInfo[] = [
+  { id: "todos", label: "Todos los Pagos" },
+  { id: "pendiente_liquidar", label: "Pendiente de Liquidar" },
+  { id: "pagados", label: "Completamente Pagados" },
+  { id: "anticipos_por_confirmar", label: "Anticipos por Confirmar" },
 ];
 
-export const PAYMENTS: PaymentCardData[] = [
+export const COLLECTION_ORDERS: CollectionOrder[] = [
   {
-    id: "cacao-grano",
-    state: "pendiente",
+    id: "ped-8042",
+    folio: "#PED-8042",
     storeName: "Cafetería Cacao & Grano",
-    totalLabel: "Monto Total",
-    total: "$2,365.00 ",
-    statusLabel: "Liquidación ",
-    advanceLabel: "50% Anticipo Recibido ($1,182.50)",
-    balanceLabel: "50% Saldo Exigible al Entregar ($1,182.50)",
-    advance: { amount: "$1,182.50 ", registeredAt: "Registrado: 15 May, 16:30 hrs " },
-    settlement: { amount: "$1,182.50 " },
+    branch: "Sucursal Roma Norte",
+    stage: "EN_ENVIO",
+    total: 2365,
+    payments: [
+      {
+        type: "ANTICIPO",
+        amount: 1182.5,
+        status: "CONFIRMADO",
+        method: "TRANSFERENCIA",
+        reference: "PED-8042-ANT",
+        proofName: "comprobante_spei_cacao_8042.pdf",
+        proofAt: "2024-05-15T16:30:00",
+        paidAt: "2024-05-15T16:45:00",
+      },
+      { type: "FINAL", amount: 1182.5, status: "PENDIENTE", reference: "PED-8042-LIQ" },
+    ],
   },
   {
-    id: "espresso-atelier",
-    state: "conciliado",
+    id: "ped-8031",
+    folio: "#PED-8031",
     storeName: "Espresso Atelier",
-    totalLabel: "Monto Total Liquidado",
-    total: "$3,450.00 ",
-    statusLabel: "100% CONCILIADO",
-    advanceLabel: "50% Anticipo: $1,725.00 (SPEI BBVA)",
-    balanceLabel: "50% Liquidación: $1,725.00 ",
-    advance: { amount: "$1,725.00 ", registeredAt: "Registrado: 15 May, 16:30 hrs ", method: "SPEI BBVA" },
-    settlement: { amount: "$1,725.00 ", note: "Entregado " },
+    branch: "Sucursal Juárez",
+    stage: "ENTREGADO",
+    total: 3450,
+    payments: [
+      {
+        type: "ANTICIPO",
+        amount: 1725,
+        status: "CONFIRMADO",
+        method: "TRANSFERENCIA",
+        reference: "PED-8031-ANT",
+        proofName: "comprobante_spei_espresso_8031.pdf",
+        proofAt: "2024-05-15T16:30:00",
+        paidAt: "2024-05-15T16:40:00",
+      },
+      {
+        type: "FINAL",
+        amount: 1725,
+        status: "CONFIRMADO",
+        method: "EFECTIVO",
+        reference: "PED-8031-LIQ",
+        paidAt: "2024-05-16T11:20:00",
+      },
+    ],
+  },
+  {
+    id: "ped-8050",
+    folio: "#PED-8050",
+    storeName: "Boreal Café & Brunch",
+    branch: "Sucursal Condesa",
+    stage: "POR_VALIDAR",
+    total: 1840,
+    payments: [
+      {
+        type: "ANTICIPO",
+        amount: 920,
+        status: "POR_VALIDAR",
+        method: "TRANSFERENCIA",
+        reference: "PED-8050-ANT",
+        proofName: "comprobante_spei_boreal_8050.pdf",
+        proofAt: "2024-05-17T09:10:00",
+      },
+      { type: "FINAL", amount: 920, status: "PENDIENTE", reference: "PED-8050-LIQ" },
+    ],
   },
 ];
