@@ -1,6 +1,6 @@
 import { CircleCheck, Clock, TriangleAlert, type LucideIcon } from "lucide-react";
 import type { Batch, BatchTone } from "../types";
-import { BATCHES } from "../data/batches";
+import { BatchPagination } from "./BatchPagination";
 
 const TONE: Record<
   BatchTone,
@@ -51,11 +51,11 @@ function BatchRow({ batch }: { batch: Batch }) {
         <p className="w-full text-[14px] font-bold leading-[20px] text-ink">{batch.id}</p>
       </div>
       <div className="flex w-[312.47px] shrink-0 items-center pl-2">
-        <div className="flex flex-col items-start">
-          <p className="whitespace-pre text-[16px] font-semibold leading-[20px] tracking-[-0.08px] text-ink">
+        <div className="flex min-w-0 flex-col items-start">
+          <p className="whitespace-pre-line text-[16px] font-semibold leading-[20px] tracking-[-0.08px] text-ink">
             {batch.productName}
           </p>
-          <p className="w-full whitespace-pre pt-1 text-[12px] font-normal leading-[16px] text-ink-muted">
+          <p className="line-clamp-2 w-full whitespace-pre-line pt-1 text-[12px] font-normal leading-[16px] text-ink-muted">
             {batch.spec}
           </p>
         </div>
@@ -67,7 +67,7 @@ function BatchRow({ batch }: { batch: Batch }) {
         >
           <Icon className={`${tone.iconSize} shrink-0 ${tone.pillText}`} strokeWidth={2} aria-hidden />
           <span
-            className={`whitespace-pre text-[11px] font-bold leading-[14px] tracking-[0.22px] ${tone.pillText}`}
+            className={`whitespace-pre-line text-[11px] font-bold leading-[14px] tracking-[0.22px] ${tone.pillText}`}
           >
             {batch.statusLabel}
           </span>
@@ -77,11 +77,11 @@ function BatchRow({ batch }: { batch: Batch }) {
         </p>
       </div>
       <div className="flex w-[204.58px] shrink-0 flex-col items-start gap-[6px]">
-        <div className="flex w-full items-start justify-between">
-          <p className="whitespace-pre text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink">
+        <div className="flex w-full items-start justify-between gap-2">
+          <p className="whitespace-pre-line text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink">
             {batch.availableText}
           </p>
-          <p className="whitespace-pre text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
+          <p className="whitespace-pre-line text-right text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
             {batch.ratioText}
           </p>
         </div>
@@ -96,7 +96,14 @@ function BatchRow({ batch }: { batch: Batch }) {
   );
 }
 
-export function BatchTable() {
+type BatchTableProps = {
+  batches: Batch[];
+  page: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+};
+
+export function BatchTable({ batches, page, totalPages, onPageChange }: BatchTableProps) {
   return (
     <div className="flex w-full flex-col items-start overflow-clip rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
       <div className="flex w-full flex-col items-start overflow-auto">
@@ -119,36 +126,16 @@ export function BatchTable() {
           </div>
         </div>
         <div className="flex w-full flex-col items-start">
-          {BATCHES.map((batch) => (
-            <BatchRow key={batch.id} batch={batch} />
-          ))}
+          {batches.length > 0 ? (
+            batches.map((batch) => <BatchRow key={batch.id} batch={batch} />)
+          ) : (
+            <p className="w-full py-16 text-center text-[14px] text-ink-muted">
+              No encontramos lotes con esos filtros.
+            </p>
+          )}
         </div>
       </div>
-      <div className="flex w-full items-center justify-end bg-surface-low p-6">
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            className="rounded-[4px] bg-surface-high px-4 py-[6px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink-muted opacity-60"
-          >
-            Anterior
-          </button>
-          <button
-            type="button"
-            className="rounded-[4px] bg-brand px-4 py-[6px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-          >
-            1
-          </button>
-          {["2", "3", "Siguiente"].map((label) => (
-            <button
-              key={label}
-              type="button"
-              className="rounded-[4px] bg-surface-high px-4 py-[6px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <BatchPagination page={page} totalPages={totalPages} onPageChange={onPageChange} />
     </div>
   );
 }

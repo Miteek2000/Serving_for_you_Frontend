@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 type PageHeaderProps = {
-  title: string;
-  description: string;
+  title: ReactNode;
+  description?: string;
   action?: ReactNode;
 };
 
@@ -22,7 +22,9 @@ export function PageHeader({ title, description, action }: PageHeaderProps) {
           <h1 className="whitespace-nowrap text-[32px] font-bold leading-[40px] tracking-[-0.8px] text-ink">
             {title}
           </h1>
-          <p className="w-full pt-1 text-[16px] font-normal leading-[24px] text-ink-muted">{description}</p>
+            {description && (
+            <p className="w-full pt-1 text-[16px] font-normal leading-[24px] text-ink-muted">{description}</p>
+          )}
         </div>
         {action}
       </div>
