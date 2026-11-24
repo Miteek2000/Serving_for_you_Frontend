@@ -1,6 +1,7 @@
 import type { Order, OrderItem } from "../types";
 
-const countPieces = (items: OrderItem[]) =>
+
+export const countPieces = (items: OrderItem[]) =>
   items.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0);
 
 const withTag = (items: OrderItem[], tag: string): OrderItem[] =>

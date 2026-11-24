@@ -8,11 +8,13 @@ import { CancelOrderModal } from "./CancelOrderModal";
 import { OrderCard } from "./OrderCard";
 import { OrderFilters } from "./OrderFilters";
 import { OrderMetrics } from "./OrderMetrics";
+import { OrderTotalModal } from "./OrderTotalModal";
 
 export function OrdersBrowser() {
   const { orders, cancelOrder } = useOrders();
   const filters = useOrderFilters(orders);
   const [orderToCancel, setOrderToCancel] = useState<Order | null>(null);
+  const [orderToView, setOrderToView] = useState<Order | null>(null);
 
   function handleConfirmCancel(motivo: string) {
     if (!orderToCancel) return;
@@ -34,7 +36,12 @@ export function OrdersBrowser() {
       {filters.visibleOrders.length > 0 ? (
         <div className="flex w-full flex-col items-start gap-6">
           {filters.visibleOrders.map((order) => (
-            <OrderCard key={order.id} order={order} onRequestCancel={setOrderToCancel} />
+            <OrderCard
+              key={order.id}
+              order={order}
+              onRequestCancel={setOrderToCancel}
+              onRequestTotal={setOrderToView}
+            />
           ))}
         </div>
       ) : (
@@ -51,6 +58,7 @@ export function OrdersBrowser() {
           onConfirm={handleConfirmCancel}
         />
       )}
+      {orderToView && <OrderTotalModal order={orderToView} onClose={() => setOrderToView(null)} />}
     </>
   );
 }

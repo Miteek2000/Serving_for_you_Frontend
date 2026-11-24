@@ -7,7 +7,7 @@ export function OrdersView() {
   return (
     <AdminShell active="pedidos">
       <main className="flex min-h-[800px] w-full flex-col items-start bg-surface px-6 pb-6 pt-[64px]">
-        <div className="flex w-full flex-col items-start gap-6">
+        <div className="flex w-full flex-col items-start gap-7">
           <PageHeader
             title="Pedidos en Curso"
             description="Control de estados de pedidos: preparación, en envío y entregado."
