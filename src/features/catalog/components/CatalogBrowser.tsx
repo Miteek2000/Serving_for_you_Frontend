@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CATALOG_CATEGORIES, PRODUCTS } from "../data/products";
+import { useCatalog } from "../context/CatalogProvider";
+import { CATALOG_CATEGORIES } from "../data/products";
 import type { CategoryFilter } from "../types";
 import { CatalogHeader } from "./CatalogHeader";
 import { ProductCard } from "./ProductCard";
@@ -10,32 +11,34 @@ const normalize = (text: string) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export function CatalogBrowser() {
+  const { products } = useCatalog();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("todos");
   const [query, setQuery] = useState("");
 
-  // Pestañas con su conteo real
+
   const categories = useMemo(
     () =>
       CATALOG_CATEGORIES.map((category) => ({
         ...category,
         count:
           category.id === "todos"
-            ? PRODUCTS.length
-            : PRODUCTS.filter((product) => product.category === category.id).length,
+            ? products.length
+            : products.filter((product) => product.category === category.id).length,
       })),
-    [],
+    [products],
   );
+
 
   const visibleProducts = useMemo(() => {
     const search = normalize(query.trim());
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       const matchesCategory = activeCategory === "todos" || product.category === activeCategory;
       const matchesSearch =
         search === "" ||
         normalize(`${product.id} ${product.name} ${product.description}`).includes(search);
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, query]);
+  }, [products, activeCategory, query]);
 
   return (
     <>

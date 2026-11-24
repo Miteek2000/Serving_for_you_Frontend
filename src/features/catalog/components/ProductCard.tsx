@@ -11,6 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
             alt={product.name}
             fill
             sizes="310px"
+            unoptimized={product.image.startsWith("blob:")}
             className="object-cover"
           />
           <div className="absolute left-3 top-3 flex items-center gap-[6px] rounded-xl bg-[rgba(255,255,255,0.9)] px-[10px] py-1 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] backdrop-blur-[6px]">
