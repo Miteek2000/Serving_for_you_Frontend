@@ -1,10 +1,11 @@
 export type OrderStatus = "preparacion" | "envio" | "entregado" | "cancelado";
 
+export type OrderFilter = "todos" | "pendiente" | "en_envio" | "entregado" | "cancelado";
+
 export type OrderItem = {
   qty: string;
   name: string;
   detail: string;
-  /** Etiqueta a la derecha del renglón (ej. Verificado, Entregado, Cancelado) */
   tag?: string;
 };
 
@@ -15,14 +16,10 @@ export type Order = {
   branch: string;
   addressLabel: string;
   address: string;
-  /** Motivo de cancelación (solo pedidos cancelados) */
   motive?: string;
   manifestTitle: string;
   manifestNote?: string;
   items: OrderItem[];
-  /** Altos fijos tomados del diseño */
-  cardHeight?: number;
-  gridRowHeight: number;
 };
 
 export type OrderMetric = {
@@ -30,13 +27,10 @@ export type OrderMetric = {
   label: string;
   value: string;
   unit: string;
-  /** Porcentaje de la barra de progreso; undefined = sin barra */
   progress?: number;
 };
 
 export type OrderFilterTab = {
-  id: string;
+  id: OrderFilter;
   label: string;
-  count: number;
-  active?: boolean;
 };

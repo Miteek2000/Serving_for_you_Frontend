@@ -1,12 +1,19 @@
-import type { Order, OrderFilterTab } from "../types";
+import type { Order, OrderFilter, OrderFilterTab, OrderStatus } from "../types";
 
 export const ORDER_TABS: OrderFilterTab[] = [
-  { id: "todos", label: "Todos", count: 4, active: true },
-  { id: "pendiente", label: "Pendiente", count: 1 },
-  { id: "envio", label: "En Envío", count: 1 },
-  { id: "entregado", label: "Entregado", count: 1 },
-  { id: "cancelado", label: "Cancelado", count: 1 },
+  { id: "todos", label: "Todos" },
+  { id: "pendiente", label: "Pendiente" },
+  { id: "en_envio", label: "En Envío" },
+  { id: "entregado", label: "Entregado" },
+  { id: "cancelado", label: "Cancelado" },
 ];
+
+export const STATUS_TAB: Record<OrderStatus, Exclude<OrderFilter, "todos">> = {
+  preparacion: "pendiente",
+  envio: "en_envio",
+  entregado: "entregado",
+  cancelado: "cancelado",
+};
 
 export const ORDERS: Order[] = [
   {
@@ -23,8 +30,6 @@ export const ORDERS: Order[] = [
       { qty: "15x", name: "Tartaleta de Frutos Rojos Silvestres", detail: "Mediano • Contenedor refrigerado individual" },
       { qty: "10x", name: "Base Tres Leches para Repostería", detail: "Botella Sellada 1 Litro Grado Gourmet" },
     ],
-    cardHeight: 382,
-    gridRowHeight: 309.5,
   },
   {
     id: "#PED-8038",
@@ -33,13 +38,11 @@ export const ORDERS: Order[] = [
     branch: "Sucursal Condesa",
     addressLabel: "DIRECCIÓN DE DESPACHO",
     address: "Calle Michoacán 72, Hipódromo Condesa, Cuauhtémoc, CDMX",
-    manifestTitle: "CARGA de  (70 PZS)",
+    manifestTitle: "CARGA EN RUTA (70 PZS)",
     items: [
       { qty: "50x", name: "Rol de Canela Brioche", detail: "Glaseado de vainilla en empaque hermético", tag: "Verificado" },
       { qty: "20x", name: "Panqué de Plátano y Nuez", detail: "Rebanadas empaquetadas individualmente", tag: "Verificado" },
     ],
-    cardHeight: 293,
-    gridRowHeight: 244,
   },
   {
     id: "#PED-8031",
@@ -53,8 +56,6 @@ export const ORDERS: Order[] = [
       { qty: "45x", name: "Scones de Arándano y Romero", detail: "Cajas de 15 piezas con separadores ecológicos", tag: "Entregado" },
       { qty: "35x", name: "Kouign-Amann Clásico", detail: "Caramelización intensa • Enfriamiento en rejilla", tag: "Entregado" },
     ],
-    cardHeight: 296,
-    gridRowHeight: 309.5,
   },
   {
     id: "#PED-8025",
@@ -70,6 +71,5 @@ export const ORDERS: Order[] = [
       { qty: "25x", name: "Galleta de Chispas y Sal Marina", detail: "Lote cancelado antes de masa activa", tag: "Cancelado" },
       { qty: "10x", name: "Panqué Marmoleado", detail: "Orden cancelada en sistema", tag: "Cancelado" },
     ],
-    gridRowHeight: 213.5,
   },
 ];

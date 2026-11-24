@@ -1,5 +1,6 @@
 import { ArrowUpDown, CircleCheck, CircleX, CookingPot } from "lucide-react";
 import type { ReactNode } from "react";
+import type { Order, OrderStatus } from "../types";
 
 type MetricCardProps = {
   label: string;
@@ -50,43 +51,53 @@ function MetricCard({
   );
 }
 
-export function OrderMetrics() {
+export function OrderMetrics({ orders }: { orders: Order[] }) {
+  const total = orders.length;
+  const count = (status: OrderStatus) => orders.filter((order) => order.status === status).length;
+  const share = (value: number) => (total ? (value / total) * 100 : 0);
+  const unit = (value: number) => (value === 1 ? "pedido" : "pedidos");
+
+  const preparing = count("preparacion");
+  const shipping = count("envio");
+  const delivered = count("entregado");
+  const cancelled = count("cancelado");
+
   return (
     <section className="flex w-full items-start justify-center gap-4">
       <MetricCard
         label="PENDIENTE"
-        value="2"
-        unit="pedidos"
+        value={String(preparing)}
+        unit={unit(preparing)}
         iconBg="bg-surface-high"
         icon={<CookingPot className="size-4 text-brand" strokeWidth={1.75} aria-hidden />}
         numberTopClass="mt-4"
         barColor="#903f00"
-        progress={66.66}
+        progress={share(preparing)}
       />
       <MetricCard
         label="EN ENVIO"
-        value="2"
-        unit="pedidos"
+        value={String(shipping)}
+        unit={unit(shipping)}
         iconBg="bg-[#fed7cb]"
         icon={<ArrowUpDown className="size-[13.5px] text-brand" strokeWidth={1.75} aria-hidden />}
         numberTopClass="mt-6"
         barColor="#004cca"
-        progress={50}
+        progress={share(shipping)}
       />
       <MetricCard
         label="ENTREGADO"
-        value="6"
-        unit="pedidos"
+        value={String(delivered)}
+        unit={unit(delivered)}
         iconBg="bg-[#d1fae5]"
         icon={<CircleCheck className="size-4 text-[#059669]" strokeWidth={1.75} aria-hidden />}
         numberTopClass="mt-6"
         barColor="#059669"
-        progress={100}
+        progress={share(delivered)}
       />
       <MetricCard
         label="CANCELADOS"
-        value="1"
-        unit="pedido"
+        value={String(cancelled)}
+        unit={unit(cancelled)}
         iconBg="bg-[#ffdad6]"
         icon={<CircleX className="size-[15px] text-[#ba1a1a]" strokeWidth={1.75} aria-hidden />}
         numberTopClass="mt-[15.5px]"

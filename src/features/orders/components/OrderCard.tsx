@@ -1,5 +1,10 @@
+"use client";
+
 import { Coffee, CircleCheck, CircleX, Lock, MapPin, Store, Truck } from "lucide-react";
+import Link from "next/link";
+import type { Route } from "next";
 import type { ReactNode } from "react";
+import { useOrders } from "../context/OrdersProvider";
 import type { Order, OrderItem, OrderStatus } from "../types";
 
 type StatusStyle = {
@@ -208,21 +213,39 @@ function ManifestColumn({ order }: { order: Order }) {
 }
 
 const ACTION_BASE =
-  "flex w-full flex-col items-center justify-center rounded-lg px-4 py-[10px] text-center text-[12px] leading-[16px] tracking-[0.12px] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]";
+  "flex w-full flex-col items-center justify-center rounded-lg px-4 py-[10px] text-center text-[12px] leading-[16px] tracking-[0.12px] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-transform active:scale-[0.97]";
 
-function ActionsColumn({ order }: { order: Order }) {
+const SECTION_LABEL =
+  "w-full text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted";
+
+type ActionsColumnProps = {
+  order: Order;
+  onRequestCancel: (order: Order) => void;
+};
+
+function ActionsColumn({ order, onRequestCancel }: ActionsColumnProps) {
+  const { completeAssembly, confirmDelivery } = useOrders();
   const base =
     "col-span-3 flex flex-col items-start gap-[7px] self-start rounded-lg bg-[rgba(255,240,237,0.3)] p-4";
 
   if (order.status === "preparacion") {
     return (
-      <div className={base} style={{ height: 106 }}>
-        <p className="w-full text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted">
-          ASIGNACIÓN LOGÍSTICA
-        </p>
-        <div className="flex w-full flex-col pt-2">
-          <button type="button" className={`${ACTION_BASE} bg-brand-accent font-bold text-white`}>
+      <div className={base}>
+        <p className={SECTION_LABEL}>ASIGNACIÓN LOGÍSTICA</p>
+        <div className="flex w-full flex-col gap-1 pt-2">
+          <button
+            type="button"
+            onClick={() => completeAssembly(order.id)}
+            className={`${ACTION_BASE} bg-brand-accent font-bold text-white`}
+          >
             Completar Armado
+          </button>
+          <button
+            type="button"
+            onClick={() => onRequestCancel(order)}
+            className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
+          >
+            Cancelar Pedido
           </button>
         </div>
       </div>
@@ -231,15 +254,16 @@ function ActionsColumn({ order }: { order: Order }) {
 
   if (order.status === "envio") {
     return (
-      <div className={`${base} opacity-70`} style={{ height: 121 }}>
-        <p className="w-full text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted">
-          ESTATUS EN RUTA
-        </p>
+      <div className={base}>
+        <p className={SECTION_LABEL}>ESTATUS EN RUTA</p>
         <div className="flex w-full flex-col gap-1 pt-2">
-          <button type="button" className={`${ACTION_BASE} bg-[#004cca] font-bold text-white`}>
+          <button
+            type="button"
+            onClick={() => confirmDelivery(order.id)}
+            className={`${ACTION_BASE} bg-[#004cca] font-bold text-white`}
+          >
             Confirmar Entrega en Sucursal
           </button>
-          <div className="h-[36px] w-full rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]" />
         </div>
       </div>
     );
@@ -249,9 +273,7 @@ function ActionsColumn({ order }: { order: Order }) {
     return (
       <div className={base}>
         <div className="flex w-full flex-col gap-1">
-          <p className="w-full text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted">
-            LIQUIDACIÓN CONTABLE
-          </p>
+          <p className={SECTION_LABEL}>LIQUIDACIÓN CONTABLE</p>
           <div className="flex w-full items-center gap-2 pt-1">
             <span className="size-3 rounded-xl bg-[#059669]" />
             <span className="whitespace-nowrap text-[12px] font-bold leading-[16px] tracking-[0.12px] text-ink">
@@ -260,9 +282,12 @@ function ActionsColumn({ order }: { order: Order }) {
           </div>
         </div>
         <div className="flex w-full flex-col pt-2">
-          <button type="button" className={`${ACTION_BASE} bg-surface-high font-bold text-ink`}>
-            Algo tendria que ir aqui
-          </button>
+          <Link
+            href={"/cobranza" as Route}
+            className={`${ACTION_BASE} bg-surface-high font-bold text-ink`}
+          >
+            Ver en Cobranza
+          </Link>
         </div>
       </div>
     );
@@ -290,20 +315,19 @@ function ActionsColumn({ order }: { order: Order }) {
   );
 }
 
-export function OrderCard({ order }: { order: Order }) {
+type OrderCardProps = {
+  order: Order;
+  onRequestCancel: (order: Order) => void;
+};
+
+export function OrderCard({ order, onRequestCancel }: OrderCardProps) {
   return (
-    <article
-      className="flex w-full flex-col items-start gap-6 rounded-lg bg-white p-6 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-      style={order.cardHeight ? { height: order.cardHeight } : undefined}
-    >
+    <article className="flex w-full flex-col items-start gap-6 rounded-lg bg-white p-6 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
       <CardHead order={order} />
-      <div
-        className="grid w-full grid-cols-12 gap-6"
-        style={{ gridTemplateRows: `${order.gridRowHeight}px` }}
-      >
+      <div className="grid w-full grid-cols-12 gap-6">
         <StoreColumn order={order} />
         <ManifestColumn order={order} />
-        <ActionsColumn order={order} />
+        <ActionsColumn order={order} onRequestCancel={onRequestCancel} />
       </div>
     </article>
   );
