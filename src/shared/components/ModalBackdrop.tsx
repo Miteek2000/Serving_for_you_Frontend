@@ -12,7 +12,7 @@ export function ModalBackdrop({ className, children }: ModalBackdropProps) {
     <div
       role="dialog"
       aria-modal="true"
-      className={`fixed inset-0 z-50 flex items-center justify-center ${className}`}
+      className={`fixed inset-0 z-50 flex items-center justify-center animate-modal-backdrop motion-reduce:animate-none ${className}`}
     >
       {children}
     </div>

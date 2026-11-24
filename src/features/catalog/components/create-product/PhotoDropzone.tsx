@@ -9,12 +9,16 @@ import { ACCEPTED_IMAGE_TYPES, useImageUpload } from "../../hooks/useImageUpload
 type PhotoDropzoneProps = {
   onChange: (file: File | null) => void;
   error?: string;
+  initialImage?: string;
 };
 
-export function PhotoDropzone({ onChange, error }: PhotoDropzoneProps) {
+export function PhotoDropzone({ onChange, error, initialImage }: PhotoDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const { previewUrl, error: fileError, selectFiles, removeFile } = useImageUpload(onChange);
+
+  const shownImage = previewUrl ?? initialImage;
+  const message = fileError ?? error;
 
   function handleInputChange(event: ChangeEvent<HTMLInputElement>) {
     selectFiles(event.target.files);
@@ -26,8 +30,6 @@ export function PhotoDropzone({ onChange, error }: PhotoDropzoneProps) {
     setDragging(false);
     selectFiles(event.dataTransfer.files);
   }
-
-  const message = fileError ?? error;
 
   return (
     <div className="col-span-5 flex flex-col items-start self-start">
@@ -56,17 +58,22 @@ export function PhotoDropzone({ onChange, error }: PhotoDropzoneProps) {
           onDrop={handleDrop}
           className={`relative flex min-h-[190px] w-full cursor-pointer flex-col items-center justify-center overflow-clip rounded-lg px-4 py-[41px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-accent ${
             dragging ? "bg-[#fed7cb]" : "bg-surface-low"
-          } ${message && !previewUrl ? INVALID : ""}`}
+          } ${message && !shownImage ? INVALID : ""}`}
         >
-          {previewUrl ? (
-            <Image
-              src={previewUrl}
-              alt="Vista previa de la fotografía"
-              fill
-              unoptimized
-              sizes="310px"
-              className="object-cover"
-            />
+          {shownImage ? (
+            <>
+              <Image
+                src={shownImage}
+                alt="Fotografía del producto"
+                fill
+                unoptimized={shownImage.startsWith("blob:")}
+                sizes="310px"
+                className="object-cover"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-[rgba(35,25,23,0.55)] py-1 text-center text-[11px] font-semibold leading-[14px] text-white">
+                Haz clic para cambiar
+              </span>
+            </>
           ) : (
             <>
               <div className="flex h-[52px] w-[48px] flex-col items-start pb-1">

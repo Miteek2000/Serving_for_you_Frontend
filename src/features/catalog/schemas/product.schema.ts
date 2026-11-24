@@ -35,3 +35,10 @@ export const createProductSchema = object({
 });
 
 export type CreateProductValues = InferType<typeof createProductSchema>;
+
+
+export const editProductSchema = createProductSchema.shape({
+  imagen: mixed<File>().optional(),
+});
+
+export type EditProductValues = InferType<typeof editProductSchema>;

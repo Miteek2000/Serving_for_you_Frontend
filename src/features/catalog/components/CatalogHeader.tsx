@@ -1,6 +1,10 @@
+"use client";
+
+import { Button } from "@heroui/react";
 import { CirclePlus, Search } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Route } from "next";
+import { useTransition } from "react";
 import type { CategoryFilter } from "../types";
 
 type CategoryTab = { id: CategoryFilter; label: string; count: number };
@@ -20,11 +24,17 @@ export function CatalogHeader({
   query,
   onQueryChange,
 }: CatalogHeaderProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+
+  function openCreateModal() {
+    startTransition(() => router.push("/catalogo/nuevo" as Route));
+  }
+
   return (
     <div className="relative h-[224px] w-full shrink-0 overflow-clip">
       <div className="absolute right-[-48px] top-[-96px] size-[384px] rounded-xl bg-[rgba(255,219,202,0.2)] blur-[32px]" />
       <div className="absolute left-[33.33%] right-[33.88%] top-[48px] h-[320px] rounded-xl bg-[rgba(254,215,203,0.25)] blur-[32px]" />
-
 
       <div className="absolute left-0 right-0 top-[130px] flex items-center justify-between rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
         <div className="flex h-[32px] items-center gap-1">
@@ -42,7 +52,7 @@ export function CatalogHeader({
                     : "bg-surface-low text-ink-muted"
                 }`}
               >
-                {`${category.label} (${category.count})`}
+                {category.id === "todos" ? `${category.label} (${category.count})` : category.label}
               </button>
             );
           })}
@@ -74,15 +84,14 @@ export function CatalogHeader({
             cadenas asociadas.
           </p>
         </div>
-        <Link
-          href={"/catalogo/nuevo" as Route}
-          className="relative flex items-center gap-1 rounded-lg bg-brand-accent px-6 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
+        <Button
+          onPress={openCreateModal}
+          isPending={isPending}
+          className="gap-1 rounded-lg bg-brand-accent px-6 py-[10px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
         >
-          <CirclePlus className="size-[16.667px] text-white" strokeWidth={1.75} aria-hidden />
-          <span className="whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white">
-            Dar de Alta Producto
-          </span>
-        </Link>
+          <CirclePlus className="size-[16.667px]" strokeWidth={1.75} aria-hidden />
+          Dar de Alta Producto
+        </Button>
       </div>
     </div>
   );

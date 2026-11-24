@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Product } from "../types";
+import Link from "next/link";
+import type { Route } from "next";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
@@ -54,12 +56,12 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex w-full items-center px-6 pb-6 pt-1">
-        <button
-          type="button"
-          className="flex min-w-px flex-1 items-center justify-center rounded-lg bg-surface-high p-2 text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink"
+        <Link
+          href={`/catalogo/editar/${product.id}` as Route}
+          className="flex min-w-px flex-1 items-center justify-center rounded-lg bg-surface-high p-2 text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink transition-transform hover:bg-[#f7e4e0] active:scale-[0.97]"
         >
           Editar Ficha
-        </button>
+        </Link>
       </div>
     </article>
   );

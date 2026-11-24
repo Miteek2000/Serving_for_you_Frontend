@@ -15,7 +15,6 @@ export function CatalogBrowser() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("todos");
   const [query, setQuery] = useState("");
 
-
   const categories = useMemo(
     () =>
       CATALOG_CATEGORIES.map((category) => ({
@@ -28,14 +27,15 @@ export function CatalogBrowser() {
     [products],
   );
 
-
   const visibleProducts = useMemo(() => {
     const search = normalize(query.trim());
     return products.filter((product) => {
       const matchesCategory = activeCategory === "todos" || product.category === activeCategory;
       const matchesSearch =
         search === "" ||
-        normalize(`${product.id} ${product.name} ${product.description}`).includes(search);
+        normalize(
+          `${product.id} ${product.name} ${product.description} ${product.categoria ?? ""} ${product.unitLabel}`,
+        ).includes(search);
       return matchesCategory && matchesSearch;
     });
   }, [products, activeCategory, query]);

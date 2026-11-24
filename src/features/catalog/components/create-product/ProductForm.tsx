@@ -2,24 +2,35 @@ import { FieldMessage } from "@/shared/components/FieldMessage";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
 import { CATEGORY_OPTIONS, SIZE_OPTIONS, UNIT_OPTIONS } from "../../data/product-options";
-import { useCreateProductForm } from "../../hooks/useCreateProductForm";
+import { useProductForm } from "../../hooks/useProductForm";
+import type { Product } from "../../types";
 import { PhotoDropzone } from "./PhotoDropzone";
 
 export const CREATE_PRODUCT_FORM_ID = "crear-producto";
+export const EDIT_PRODUCT_FORM_ID = "editar-producto";
 
-export function ProductForm({ onCreated }: { onCreated: () => void }) {
-  const form = useCreateProductForm(onCreated);
-  const { errors } = form;
+type ProductFormProps = {
+  product?: Product;
+  onSaved: () => void;
+};
+
+export function ProductForm({ product, onSaved }: ProductFormProps) {
+  const form = useProductForm({ product, onSaved });
+  const { errors, defaults } = form;
 
   return (
     <form
-      id={CREATE_PRODUCT_FORM_ID}
+      id={product ? EDIT_PRODUCT_FORM_ID : CREATE_PRODUCT_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
       className="flex w-full flex-col items-start gap-6 overflow-auto p-6"
     >
       <div className="grid w-full grid-cols-12 gap-4">
-        <PhotoDropzone error={errors.imagen} onChange={form.changeImage} />
+        <PhotoDropzone
+          error={errors.imagen}
+          onChange={form.changeImage}
+          initialImage={product?.image}
+        />
 
         <div className="col-span-7 flex flex-col items-start gap-[11px] self-start">
           <div className="flex w-full flex-col items-start">
@@ -31,6 +42,7 @@ export function ProductForm({ onCreated }: { onCreated: () => void }) {
               id="nombre"
               name="nombre"
               maxLength={255}
+              defaultValue={defaults.nombre}
               placeholder="Ej. Croissant Mantequilla Especial"
               onChange={() => form.clearError("nombre")}
               className={`h-[44px] w-full rounded-lg bg-white px-4 py-[13px] text-[14px] text-ink shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] outline-none placeholder:text-placeholder ${
@@ -104,6 +116,7 @@ export function ProductForm({ onCreated }: { onCreated: () => void }) {
                 type="number"
                 step="0.01"
                 inputMode="decimal"
+                defaultValue={defaults.precio_unitario}
                 placeholder="0.00"
                 onChange={() => form.clearError("precio_unitario")}
                 className={`h-[40px] w-full rounded-lg bg-surface-low py-[11px] pl-8 pr-4 text-[14px] font-semibold text-ink shadow-[inset_0px_2px_4px_0px_rgba(0,0,0,0.05)] outline-none placeholder:text-placeholder [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${
@@ -130,6 +143,7 @@ export function ProductForm({ onCreated }: { onCreated: () => void }) {
             id="descripcion"
             name="descripcion_producto"
             rows={3}
+            defaultValue={defaults.descripcion_producto}
             placeholder="Ej. Hojaldre de 36 capas con mantequilla. Para servicio: reactivar en horno a 165°C por 3 minutos."
             onChange={() => form.clearError("descripcion_producto")}
             className={`w-full resize-none rounded-lg border border-solid border-[rgba(221,193,179,0.6)] bg-white p-[17px] text-[12px] leading-[19.5px] text-ink shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] outline-none placeholder:text-placeholder ${
