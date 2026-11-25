@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
-import { Boxes, CalendarClock, ClipboardList, Wallet, type LucideIcon } from "lucide-react";
+import { Boxes, CalendarClock, ClipboardList, Landmark, Wallet, type LucideIcon } from "lucide-react";
 import { NAV_ITEMS, type NavKey } from "./nav-items";
 
 type SidebarProps = {
@@ -16,6 +16,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
   pedidos: ClipboardList,
   lotes: CalendarClock,
   cobranza: Wallet,
+  cobro: Landmark,
 };
 
 export function Sidebar({ active, width }: SidebarProps) {

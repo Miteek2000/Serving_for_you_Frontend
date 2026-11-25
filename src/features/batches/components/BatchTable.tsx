@@ -1,50 +1,17 @@
-import { CircleCheck, Clock, TriangleAlert, type LucideIcon } from "lucide-react";
 import type { Batch, BatchTone } from "../types";
 import { BatchPagination } from "./BatchPagination";
 
-const TONE: Record<
-  BatchTone,
-  { pill: string; pillText: string; Icon: LucideIcon; iconSize: string; date: string; bar: string }
-> = {
-  critical: {
-    pill: "bg-[#ffdad6]",
-    pillText: "text-[#93000a]",
-    Icon: TriangleAlert,
-    iconSize: "size-[12.833px]",
-    date: "text-[#ba1a1a]",
-    bar: "#ba1a1a",
-  },
-  rapid: {
-    pill: "bg-[#fed7cb]",
-    pillText: "text-[#795c52]",
-    Icon: Clock,
-    iconSize: "size-[11.667px]",
-    date: "text-brand",
-    bar: "#b45309",
-  },
-  fresh: {
-    pill: "bg-[#ecfdf5]",
-    pillText: "text-[#065f46]",
-    Icon: CircleCheck,
-    iconSize: "size-[12.833px]",
-    date: "text-ink",
-    bar: "#059669",
-  },
-  long: {
-    pill: "bg-[#dbe1ff]",
-    pillText: "text-[#00174b]",
-    Icon: CircleCheck,
-    iconSize: "size-[11.667px]",
-    date: "text-ink",
-    bar: "#2865ed",
-  },
+const TONE: Record<BatchTone, { pill: string; date: string; bar: string }> = {
+  critical: { pill: "bg-[#f8c9c4] text-[#8c1410]", date: "text-[#ba1a1a]", bar: "#ba1a1a" },
+  rapid: { pill: "bg-[#fae1a6] text-[#6b4200]", date: "text-brand", bar: "#b45309" },
+  fresh: { pill: "bg-[#b9ead2] text-[#05583f]", date: "text-ink", bar: "#059669" },
+  long: { pill: "bg-[#c9d6fb] text-[#1a3a9c]", date: "text-ink", bar: "#2865ed" },
 };
 
 const HEAD_CELL = "text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted";
 
 function BatchRow({ batch }: { batch: Batch }) {
   const tone = TONE[batch.tone];
-  const Icon = tone.Icon;
   return (
     <div className="flex w-full items-start justify-center gap-8 py-6 pl-6 pr-4">
       <div className="flex w-[126.23px] shrink-0 flex-col items-start">
@@ -61,17 +28,11 @@ function BatchRow({ batch }: { batch: Batch }) {
         </div>
       </div>
       <div className="flex w-[164.72px] shrink-0 flex-col items-start gap-[6px]">
-        <div
-          className={`flex items-center gap-[6px] rounded-xl py-1 pl-2 ${tone.pill}`}
-          style={{ paddingRight: batch.pillPaddingRight ?? 8 }}
+        <span
+          className={`whitespace-nowrap rounded-xl px-3 py-1 text-[11px] font-bold leading-[14px] tracking-[0.22px] ${tone.pill}`}
         >
-          <Icon className={`${tone.iconSize} shrink-0 ${tone.pillText}`} strokeWidth={2} aria-hidden />
-          <span
-            className={`whitespace-pre-line text-[11px] font-bold leading-[14px] tracking-[0.22px] ${tone.pillText}`}
-          >
-            {batch.statusLabel}
-          </span>
-        </div>
+          {batch.statusLabel}
+        </span>
         <p className={`whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] ${tone.date}`}>
           {batch.expiryText}
         </p>

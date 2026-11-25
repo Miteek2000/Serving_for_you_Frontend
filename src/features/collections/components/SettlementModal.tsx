@@ -97,13 +97,13 @@ export function SettlementModal({ orderId, onClose }: Props) {
             onClick={onClose}
             className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200"
           >
-            Cancelar y Volver
+            Cancelar
           </button>
           <Button
             type="submit"
             className="bg-[#065f46] px-5 font-semibold text-white"
           >
-            Completar Liquidación
+            Completar
           </Button>
         </footer>
       </form>

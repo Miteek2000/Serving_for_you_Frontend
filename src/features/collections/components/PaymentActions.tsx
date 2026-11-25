@@ -41,7 +41,7 @@ export function PaymentActions({ order, onReview, onSettle }: PaymentActionsProp
           onClick={onSettle}
           className={`${BUTTON} bg-brand text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]`}
         >
-          Registrar Liquidación Final
+          Registrar Liquidación
         </button>
         {!actions.settle && (
           <p className="text-[12px] leading-[16px] text-ink-muted">

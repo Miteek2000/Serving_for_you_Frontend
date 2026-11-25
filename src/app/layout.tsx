@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { CatalogProvider } from "@/features/catalog";
+import { PayoutProvider } from "@/features/payout";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <CatalogProvider>{children}</CatalogProvider>
+        <CatalogProvider>
+          <PayoutProvider>{children}</PayoutProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

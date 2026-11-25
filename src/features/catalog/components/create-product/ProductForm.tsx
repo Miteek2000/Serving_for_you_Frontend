@@ -134,9 +134,6 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
           <label htmlFor="descripcion" className={`whitespace-pre ${LABEL}`}>
             {"Descripción Técnica "}
           </label>
-          <span className="whitespace-nowrap text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
-            Visible en ficha del barista
-          </span>
         </div>
         <div className="mt-1 flex w-full flex-col items-start overflow-auto rounded-lg bg-white py-2 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
           <textarea

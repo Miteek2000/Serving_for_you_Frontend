@@ -6,7 +6,6 @@ export type Batch = {
   spec: string;
   tone: BatchTone;
   statusLabel: string;
-  pillPaddingRight?: number;
   expiryText: string;
   availableText: string;
   ratioText: string;

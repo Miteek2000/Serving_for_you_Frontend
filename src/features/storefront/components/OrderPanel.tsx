@@ -4,6 +4,7 @@ import { Button } from "@heroui/react";
 import { Info, ReceiptText } from "lucide-react";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { useClientPortal, linesTotal } from "@/features/client-portal";
+import { usePayoutAccount } from "@/features/payout";
 import { useCheckout } from "../hooks/useCheckout";
 import { AddressBlock } from "./AddressBlock";
 import { OrderLineRow } from "./OrderLineRow";
@@ -12,6 +13,8 @@ import { PaymentSummary } from "./PaymentSummary";
 export function OrderPanel() {
   const { cart } = useClientPortal();
   const checkout = useCheckout();
+  const account = usePayoutAccount(cart.distributor?.id);
+  const noAccount = !!cart.distributor && !account;
   const count = cart.lines.length;
 
   return (
@@ -50,11 +53,19 @@ export function OrderPanel() {
 
       <Button
         onPress={checkout.confirm}
+        isDisabled={noAccount}
         className="w-full gap-2 rounded-lg bg-brand py-3 text-[14px] font-semibold leading-5 text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
       >
         <ReceiptText className="size-4" strokeWidth={1.75} aria-hidden />
         Confirmar Pedido
       </Button>
+
+      {noAccount && (
+        <p className="rounded-lg bg-[#fff0d6] p-3 text-[11px] leading-[14px] text-ink-muted">
+          Este distribuidor aún no registra la cuenta donde recibe el anticipo, por eso no puedes confirmar el pedido
+          todavía.
+        </p>
+      )}
 
       <p className="flex items-start gap-1 text-[11px] leading-[14px] text-ink-muted">
         <Info className="mt-[1px] size-3 shrink-0 text-brand" strokeWidth={2} aria-hidden />

@@ -7,7 +7,7 @@ import type { PaymentMethod } from "../types";
 const OPTIONS: { value: PaymentMethod; title: string; hint: string; icon: ReactNode }[] = [
   {
     value: "EFECTIVO",
-    title: "Efectivo al Chofer",
+    title: "Efectivo",
     hint: "Recibo o remisión física",
     icon: <Banknote className="size-5 text-brand" strokeWidth={1.75} aria-hidden />,
   },

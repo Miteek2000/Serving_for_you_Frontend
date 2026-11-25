@@ -3,10 +3,10 @@ import type { Batch, BatchTone } from "../types";
 import { codeDateStamp, daysFromToday, formatDate } from "./batch.dates";
 
 function vigenciaFor(days: number): { tone: BatchTone; statusLabel: string; note: string } {
-  if (days <= 0) return { tone: "critical", statusLabel: "Últimas horas de despacho", note: "(HOY)" };
-  if (days === 1) return { tone: "rapid", statusLabel: "Consumo Preferente Rápido", note: "(en 24 hrs)" };
-  if (days <= 7) return { tone: "fresh", statusLabel: "Frescura Óptima", note: `(en ${days} días)` };
-  return { tone: "long", statusLabel: "Larga Vida", note: `(en ${days} días)` };
+  if (days <= 0) return { tone: "critical", statusLabel: "Vence hoy", note: "(hoy)" };
+  if (days === 1) return { tone: "rapid", statusLabel: "Vence mañana", note: "(mañana)" };
+  if (days <= 7) return { tone: "fresh", statusLabel: "Fresco", note: `(en ${days} días)` };
+  return { tone: "long", statusLabel: "Larga duración", note: `(en ${days} días)` };
 }
 
 const UNIT: Record<Product["category"], { badge: string; noun: string; suffix: string }> = {
