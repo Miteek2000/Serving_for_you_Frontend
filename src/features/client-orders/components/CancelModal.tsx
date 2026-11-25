@@ -1,0 +1,76 @@
+"use client";
+
+import { X } from "lucide-react";
+import { advanceAmount, advancePaid } from "@/features/client-portal";
+import type { ClientOrder } from "@/features/client-portal";
+import { FieldMessage } from "@/shared/components/FieldMessage";
+import { INVALID, LABEL } from "@/shared/components/form-styles";
+import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
+import { formatMoney } from "@/shared/lib/money";
+import { useCancelForm } from "../hooks/useCancelForm";
+
+const FORM_ID = "cancelar-pedido-cliente";
+
+type CancelModalProps = { order: ClientOrder; onClose: () => void };
+
+export function CancelModal({ order, onClose }: CancelModalProps) {
+  const form = useCancelForm(order.id, onClose);
+
+  return (
+    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-6 backdrop-blur-[2px]">
+      <div className="animate-modal-card motion-reduce:animate-none flex w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
+        <div className="flex items-center justify-between bg-surface-low px-6 py-4">
+          <h2 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">{`Cancelar pedido ${order.id}`}</h2>
+          <button
+            type="button"
+            aria-label="Cerrar"
+            onClick={onClose}
+            className="flex size-9 items-center justify-center rounded-lg"
+          >
+            <X className="size-[14px] text-ink" strokeWidth={2} aria-hidden />
+          </button>
+        </div>
+
+        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex flex-col items-start gap-2 p-6">
+          <p className="pb-2 text-[14px] leading-5 text-ink-muted">
+            {advancePaid(order)
+              ? `Al cancelar, el distribuidor te reembolsará tu anticipo íntegro (${formatMoney(advanceAmount(order))} MXN).`
+              : "Aún no se confirma tu anticipo, así que no habrá ningún cargo."}
+          </p>
+          <label htmlFor="motivo-cliente" className={`w-full ${LABEL}`}>
+            Motivo de la cancelación (opcional)
+          </label>
+          <textarea
+            id="motivo-cliente"
+            name="motivo"
+            rows={4}
+            maxLength={500}
+            placeholder="Ej. Cambié la fecha de mi evento"
+            onChange={form.clearError}
+            className={`w-full resize-none rounded-lg border border-solid border-[rgba(221,193,179,0.6)] bg-white p-4 text-[12px] leading-[19.5px] text-ink outline-none placeholder:text-placeholder ${
+              form.error ? INVALID : ""
+            }`}
+          />
+          <FieldMessage message={form.error} />
+        </form>
+
+        <div className="flex items-center justify-between bg-surface-low px-6 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg bg-surface-high px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-ink transition-transform active:scale-[0.97]"
+          >
+            Volver
+          </button>
+          <button
+            type="submit"
+            form={FORM_ID}
+            className="rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
+          >
+            Cancelar Pedido
+          </button>
+        </div>
+      </div>
+    </ModalBackdrop>
+  );
+}
