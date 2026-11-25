@@ -3,6 +3,7 @@
 import { Coffee, CircleCheck, CircleX, Lock, MapPin, Store, Truck } from "lucide-react";
 import type { ReactNode } from "react";
 import { useOrders } from "../context/OrdersProvider";
+import { isPickup } from "../services/order.transitions";
 import type { Order, OrderItem, OrderStatus } from "../types";
 
 type StatusStyle = {
@@ -91,6 +92,14 @@ function CardHead({ order }: { order: Order }) {
             <CircleX className="size-[12.658px] text-[#93000a]" strokeWidth={2} aria-hidden />
             <span className="whitespace-pre text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#93000a]">
               {"CANCELADO "}
+            </span>
+          </span>
+        )}
+        {isPickup(order) && (
+          <span className="flex items-center gap-[6px] rounded-xl bg-surface-high px-3 py-1">
+            <Store className="size-[12px] text-brand" strokeWidth={2} aria-hidden />
+            <span className="whitespace-nowrap text-[11px] font-bold leading-[14px] tracking-[0.22px] text-brand">
+              ENTREGA EN LOCAL
             </span>
           </span>
         )}
@@ -223,9 +232,33 @@ type ActionsColumnProps = {
 };
 
 function ActionsColumn({ order, onRequestCancel, onRequestTotal }: ActionsColumnProps) {
-  const { completeAssembly, confirmDelivery } = useOrders();
+  const { completeAssembly, confirmDelivery, deliverAtLocal } = useOrders();
   const base =
     "col-span-3 flex flex-col items-start gap-[7px] self-start rounded-lg bg-[rgba(255,240,237,0.3)] p-4";
+
+  if (order.status === "preparacion" && isPickup(order)) {
+    return (
+      <div className={base}>
+        <p className={SECTION_LABEL}>ENTREGA EN LOCAL</p>
+        <div className="flex w-full flex-col gap-1 pt-2">
+          <button
+            type="button"
+            onClick={() => deliverAtLocal(order.id)}
+            className={`${ACTION_BASE} bg-brand-accent font-bold text-white`}
+          >
+            Confirmar Entrega en Local
+          </button>
+          <button
+            type="button"
+            onClick={() => onRequestCancel(order)}
+            className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
+          >
+            Cancelar Pedido
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (order.status === "preparacion") {
     return (

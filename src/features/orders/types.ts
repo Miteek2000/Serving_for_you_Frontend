@@ -1,5 +1,7 @@
 export type OrderStatus = "preparacion" | "envio" | "entregado" | "cancelado";
 
+export type OrderDelivery = "domicilio" | "local";
+
 export type OrderFilter = "todos" | "pendiente" | "en_envio" | "entregado" | "cancelado";
 
 export type OrderItem = {
@@ -17,6 +19,8 @@ export type Order = {
   addressLabel: string;
   address: string;
   motive?: string;
+  delivery?: OrderDelivery;
+  pickupDate?: string;
   manifestTitle: string;
   manifestNote?: string;
   items: OrderItem[];

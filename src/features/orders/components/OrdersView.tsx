@@ -1,9 +1,10 @@
+import type { ReactNode } from "react";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { AdminShell } from "@/shared/layout/AdminShell";
 import { NewOrderButton } from "./NewOrderButton";
 import { OrdersBrowser } from "./OrdersBrowser";
 
-export function OrdersView() {
+export function OrdersView({ children }: { children?: ReactNode }) {
   return (
     <AdminShell active="pedidos">
       <main className="flex min-h-[800px] w-full flex-col items-start bg-surface px-6 pb-6 pt-[64px]">
@@ -16,6 +17,7 @@ export function OrdersView() {
           <OrdersBrowser />
         </div>
       </main>
+      {children}
     </AdminShell>
   );
 }

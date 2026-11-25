@@ -7,8 +7,10 @@ export const countPieces = (items: OrderItem[]) =>
 const withTag = (items: OrderItem[], tag: string): OrderItem[] =>
   items.map((item) => ({ ...item, tag }));
 
+export const isPickup = (order: Order) => order.delivery === "local";
+
 export function startShipping(order: Order): Order {
-  if (order.status !== "preparacion") return order;
+  if (order.status !== "preparacion" || isPickup(order)) return order;
   return {
     ...order,
     status: "envio",
@@ -31,12 +33,23 @@ export function markDelivered(order: Order): Order {
   };
 }
 
+export function deliverAtLocal(order: Order): Order {
+  if (order.status !== "preparacion" || !isPickup(order)) return order;
+  return {
+    ...order,
+    status: "entregado",
+    manifestTitle: `PRODUCTOS ENTREGADOS (${countPieces(order.items)} PZS)`,
+    manifestNote: undefined,
+    items: withTag(order.items, "Entregado"),
+  };
+}
+
 export function cancelByProvider(order: Order, motivo: string): Order {
   if (order.status !== "preparacion") return order;
   return {
     ...order,
     status: "cancelado",
-    addressLabel: "DIRECCIÓN REGISTRADA",
+    addressLabel: isPickup(order) ? order.addressLabel : "DIRECCIÓN REGISTRADA",
     motive: `Motivo: ${motivo}`,
     manifestTitle: `ARTÍCULOS CANCELADOS (${countPieces(order.items)} PZS)`,
     manifestNote: undefined,

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ORDERS } from "../data/orders";
-import { cancelByProvider, markDelivered, startShipping } from "../services/order.transitions";
+import { cancelByProvider, deliverAtLocal, markDelivered, startShipping } from "../services/order.transitions";
 import type { Order } from "../types";
 
 type OrdersContextValue = {
@@ -11,6 +11,8 @@ type OrdersContextValue = {
   completeAssembly: (id: string) => void;
   confirmDelivery: (id: string) => void;
   cancelOrder: (id: string, motivo: string) => void;
+  addOrder: (order: Order) => void;
+  deliverAtLocal: (id: string) => void;
 };
 
 const OrdersContext = createContext<OrdersContextValue | null>(null);
@@ -34,9 +36,13 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     [update],
   );
 
+  const addOrder = useCallback((order: Order) => setOrders((current) => [order, ...current]), []);
+
+  const confirmLocalDelivery = useCallback((id: string) => update(id, deliverAtLocal), [update]);
+
   const value = useMemo(
-    () => ({ orders, completeAssembly, confirmDelivery, cancelOrder }),
-    [orders, completeAssembly, confirmDelivery, cancelOrder],
+    () => ({ orders, completeAssembly, confirmDelivery, cancelOrder, addOrder, deliverAtLocal: confirmLocalDelivery }),
+    [orders, completeAssembly, confirmDelivery, cancelOrder, addOrder, confirmLocalDelivery],
   );
 
   return <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>;
