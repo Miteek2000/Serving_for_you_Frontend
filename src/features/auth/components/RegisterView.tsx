@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import type { ReactNode } from "react";
 import { PasswordInput } from "./PasswordInput";
+import { AvatarPicker } from "./AvatarPicker";
 import { RoleSelector } from "./RoleSelector";
 
 const INPUT_CLASS =
@@ -64,6 +65,8 @@ export function RegisterView() {
 
             {/* 2. Selector de rol */}
             <RoleSelector />
+
+            <AvatarPicker name="" />
 
             {/* 3. Formulario */}
             <form className="relative h-[640px] w-full">

@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
-import { Boxes, CalendarClock, ClipboardList, Landmark, Wallet, type LucideIcon } from "lucide-react";
+import { Boxes, CalendarClock, ClipboardList, Landmark, Lock, Wallet, Croissant, type LucideIcon } from "lucide-react";
+import { usePayoutLock } from "@/features/payout/hooks/usePayoutLock";
 import { NAV_ITEMS, type NavKey } from "./nav-items";
 
 type SidebarProps = {
@@ -20,14 +23,15 @@ const ICONS: Record<NavKey, LucideIcon> = {
 };
 
 export function Sidebar({ active, width }: SidebarProps) {
+  const locked = usePayoutLock();
   return (
     <aside
       className={`fixed left-0 top-0 z-30 flex h-full ${WIDTH_CLASS[width]} flex-col items-start border-r border-[#e8d5cf] bg-surface-low`}
     >
       <div className="flex h-[66px] w-full items-center gap-3 border-b border-[#e8d5cf] bg-surface px-4">
-        <div className="relative size-[40px] shrink-0 overflow-hidden rounded-lg border border-[#e8d5cf] bg-white shadow-[0px_1px_2px_rgba(0,0,0,0.06)]">
-          <Image src="/images/logo.png" alt="Serving for You" fill sizes="40px" className="object-contain p-1" />
-        </div>
+          <span className="flex size-10 items-center justify-center rounded-lg bg-brand drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+            <Croissant className="size-[22px] text-white" strokeWidth={1.75} aria-hidden />
+          </span>
         <div className="flex flex-col">
           <p className="whitespace-nowrap text-[18px] font-bold leading-[24px] tracking-[-0.4px] text-brand">
             Serving for You
@@ -46,19 +50,37 @@ export function Sidebar({ active, width }: SidebarProps) {
         </div>
         {NAV_ITEMS.map((item) => {
           const isActive = item.key === active;
-          const Icon = ICONS[item.key];
+          const disabled = locked && item.key !== "cobro";
+          if (disabled) {
+            return (
+              <span
+                key={item.key}
+                aria-disabled="true"
+                title="Registra tu cuenta de cobro para desbloquear"
+                className="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-[14px] font-medium leading-[20px] text-ink-muted/40"
+              >
+                {item.label}
+                <Lock className="size-[14px]" strokeWidth={1.75} aria-hidden />
+              </span>
+            );
+          }
           return (
             <Link
               key={item.key}
               href={item.href as Route}
               aria-current={isActive ? "page" : undefined}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] leading-[20px] transition-colors ${
+              className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-[14px] leading-[20px] transition-colors ${
                 isActive
                   ? "bg-brand font-semibold text-white shadow-[0px_4px_10px_rgba(144,63,0,0.25)]"
                   : "font-medium text-ink hover:bg-surface-high"
               }`}
             >
               {item.label}
+              {locked && item.key === "cobro" && (
+                <span className="rounded-full bg-[#fde7b0] px-2 py-0.5 text-[10px] font-bold uppercase leading-[12px] tracking-[0.4px] text-[#5c3a00]">
+                  Requerido
+                </span>
+              )}
             </Link>
           );
         })}

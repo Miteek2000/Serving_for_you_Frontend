@@ -28,13 +28,13 @@ export function OrderMetrics({ inRoute, assembling, balanceToday }: OrderMetrics
         icon={<Truck className="size-6 text-[#004cca]" strokeWidth={1.75} aria-hidden />}
       />
       <Metric
-        label="EN ARMADO"
+        label="PENDIENTE"
         value={pedidos(assembling)}
         tone="bg-[#fed7cb]"
         icon={<CookingPot className="size-6 text-brand" strokeWidth={1.75} aria-hidden />}
       />
       <Metric
-        label="SALDO A LIQUIDAR HOY"
+        label="PAGO PENDIENTE"
         value={`${formatMoney(balanceToday)} MXN`}
         tone="bg-[#f7e4e0]"
         icon={<Banknote className="size-6 text-brand" strokeWidth={1.75} aria-hidden />}

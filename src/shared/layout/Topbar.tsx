@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Search } from "lucide-react";
+import { Avatar } from "@/shared/components/Avatar";
 
 type TopbarProps = {
   searchPlaceholder?: string;
@@ -31,19 +31,8 @@ export function Topbar({ searchPlaceholder, sidebarWidth, compact = false }: Top
       <div className="ml-auto flex items-center gap-2 pl-1">
         <div className="flex flex-col items-end">
           <p className="whitespace-nowrap text-[14px] font-bold leading-[17.5px] text-ink">Laura Montes</p>
-          <p className="whitespace-nowrap text-[11px] font-semibold leading-[13.75px] tracking-[0.22px] text-ink-muted">
-            Operaciones &amp; Logística
-          </p>
         </div>
-        <div className="relative size-[36px] shrink-0 rounded-xl shadow-[0px_0px_0px_2px_#ffdbca]">
-          <Image
-            src="/images/profile.png"
-            alt="Laura Montes"
-            fill
-            sizes="36px"
-            className="rounded-xl object-cover"
-          />
-        </div>
+        <Avatar name="Laura Montes" />
       </div>
     </header>
   );

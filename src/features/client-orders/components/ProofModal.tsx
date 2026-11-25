@@ -57,7 +57,7 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
             </div>
             <p className="text-[20px] font-bold leading-7 text-brand">{`${formatMoney(advanceAmount(order))} MXN`}</p>
           </div>
-          {account ? (
+          {account && (
             <div className="flex flex-col gap-2 rounded-lg bg-surface-high p-4">
               <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted">
                 Transfiere a esta cuenta
@@ -75,10 +75,6 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
               <p className="text-[12px] leading-4 text-ink-muted">{`${account.bank} · ${account.holder}`}</p>
               <p className="text-[12px] leading-4 text-ink-muted">{`Concepto: ${order.id}`}</p>
             </div>
-          ) : (
-            <p className="rounded-lg bg-[#fff0d6] p-4 text-[12px] leading-4 text-ink-muted">
-              Este distribuidor aún no registra su cuenta bancaria. Intenta de nuevo más tarde o contáctalo.
-            </p>
           )}
           <ProofPicker file={form.file} onChange={form.changeFile} error={form.error} />
         </form>
@@ -94,8 +90,7 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
           <button
             type="submit"
             form={FORM_ID}
-            disabled={!account}
-            className="rounded-lg bg-brand px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97] disabled:opacity-50"
+            className="rounded-lg bg-brand px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
           >
             Enviar comprobante
           </button>

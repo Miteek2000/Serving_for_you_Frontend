@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PayoutGate } from "@/features/payout/components/PayoutGate";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import type { NavKey } from "./nav-items";
@@ -18,7 +19,7 @@ export function AdminShell({ active, searchPlaceholder, sidebarWidth = 256, comp
     <div className={`relative flex min-h-screen flex-1 flex-col bg-surface ${PL_CLASS[sidebarWidth]}`}>
       <Sidebar active={active} width={sidebarWidth} />
       <Topbar searchPlaceholder={searchPlaceholder} sidebarWidth={sidebarWidth} compact={compactTopbar} />
-      {children}
+      <PayoutGate allowed={active === "cobro"}>{children}</PayoutGate>
     </div>
   );
 }

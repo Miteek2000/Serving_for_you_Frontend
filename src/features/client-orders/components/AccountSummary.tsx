@@ -2,6 +2,7 @@ import { CreditCard, Undo2 } from "lucide-react";
 import { formatMoney, round2 } from "@/shared/lib/money";
 import { advanceAmount, advancePaid, orderTotal, refundPending } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
+import { BalancePayment } from "./BalancePayment";
 
 export function AccountSummary({ order }: { order: ClientOrder }) {
   const total = orderTotal(order);
@@ -59,7 +60,23 @@ export function AccountSummary({ order }: { order: ClientOrder }) {
             <p className="text-[16px] font-bold leading-6 text-ink">{`${formatMoney(round2(total - advance))} MXN`}</p>
           </div>
           <p className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
-            Se liquidará al recibir en sucursal
+            Se liquida al recibir en sucursal, en efectivo o por transferencia
+          </p>
+        </div>
+      )}
+
+      {(order.stage === "EN_PROCESO" || order.stage === "EN_ENVIO") && <BalancePayment order={order} />}
+
+      {order.stage === "ENTREGADO" && (
+        <div className="flex flex-col gap-1 rounded-lg bg-[#d1fae5] p-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-[#065f46]">Saldo liquidado al recibir</p>
+            <p className="text-[16px] font-bold leading-6 text-[#065f46]">{`${formatMoney(round2(total - advance))} MXN`}</p>
+          </div>
+          <p className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-[#065f46]/80">
+            {order.settlement
+              ? `Pagado ${order.settlement.method === "EFECTIVO" ? "en efectivo" : "por transferencia"}${order.settlement.reference ? ` · Ref: ${order.settlement.reference}` : ""} · Pedido al 100%`
+              : "Pedido pagado al 100%"}
           </p>
         </div>
       )}

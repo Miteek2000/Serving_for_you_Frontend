@@ -1,5 +1,5 @@
-import { Check, Navigation, Package, Truck } from "lucide-react";
-import { formatStamp } from "@/shared/lib/stamp";
+import { CalendarClock, Check, Navigation, Package, Truck } from "lucide-react";
+import { formatDay, formatStamp } from "@/shared/lib/stamp";
 import { balanceOf, stepOf } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
 import { formatMoney } from "@/shared/lib/money";
@@ -20,13 +20,19 @@ function stepsOf(order: ClientOrder): Step[] {
   return [
     { title: "1. Confirmado y Anticipo", note: first },
     { title: "2. En Preparación", note: advance.confirmedAt ? formatStamp(advance.confirmedAt) : undefined },
-    { title: "3. En Ruta" },
+    {
+      title: "3. En Ruta",
+      note:
+        order.estimatedDate && order.stage !== "ENTREGADO"
+          ? `Llega ${formatDay(order.estimatedDate)}`
+          : undefined,
+    },
     {
       title: "4. Recepción y Liquidación",
       note: order.deliveredAt
-        ? formatStamp(order.deliveredAt)
+        ? `${formatStamp(order.deliveredAt)}${order.settlement ? ` · ${order.settlement.method === "EFECTIVO" ? "Efectivo" : "Transferencia"}` : ""}`
         : balanceOf(order) > 0
-          ? `Liquidación (${formatMoney(balanceOf(order))})`
+          ? `Liquidación (${formatMoney(balanceOf(order))}) · efectivo o transferencia`
           : undefined,
     },
   ];
@@ -50,6 +56,20 @@ export function ShippingSteps({ order }: { order: ClientOrder }) {
           {delivered ? "Pedido completado" : `Paso ${current} de 4 en progreso`}
         </p>
       </div>
+
+      {order.estimatedDate && !delivered && (
+        <div className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[rgba(255,182,142,0.35)]">
+            <CalendarClock className="size-4 text-brand" strokeWidth={1.75} aria-hidden />
+          </span>
+          <div className="flex flex-col">
+            <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted">
+              Fecha estimada de entrega
+            </p>
+            <p className="text-[14px] font-bold capitalize leading-5 text-ink">{formatDay(order.estimatedDate)}</p>
+          </div>
+        </div>
+      )}
 
       <ol className="flex gap-4 pt-2">
         {steps.map((step, index) => {

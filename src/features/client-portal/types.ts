@@ -47,6 +47,8 @@ export type ClientOrder = {
   advance: Advance;
   placedAt: string;
   deliveredAt?: string;
+  estimatedDate?: string;
+  settlement?: { method: "EFECTIVO" | "TRANSFERENCIA"; reference?: string };
   cancelledBy?: "CLIENTE" | "DISTRIBUIDOR";
   cancelReason?: string;
 };

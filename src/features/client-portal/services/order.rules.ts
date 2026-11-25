@@ -33,9 +33,9 @@ export function stepOf(order: ClientOrder): 1 | 2 | 3 | 4 | null {
 }
 
 const BADGES: Record<OrderStage, { label: string; className: string }> = {
-  PENDIENTE: { label: "PENDIENTE", className: "bg-[#fed7cb] text-[#795c52]" },
-  POR_VALIDAR: { label: "PENDIENTE", className: "bg-[#fed7cb] text-[#795c52]" },
-  EN_PROCESO: { label: "PENDIENTE", className: "bg-[#fed7cb] text-[#795c52]" },
+  PENDIENTE: { label: "POR PAGAR", className: "bg-[#fde7b0] text-[#5c3a00]" },
+  POR_VALIDAR: { label: "EN VALIDACIÓN", className: "bg-[#fed7cb] text-[#795c52]" },
+  EN_PROCESO: { label: "EN PREPARACIÓN", className: "bg-[#fed7cb] text-[#795c52]" },
   EN_ENVIO: { label: "EN ENVÍO", className: "bg-[#dbe1ff] text-[#00174b]" },
   ENTREGADO: { label: "ENTREGADO", className: "bg-[#d1fae5] text-[#065f46]" },
   CANCELADO: { label: "CANCELADO", className: "bg-[#ffdad6] text-[#93000a]" },

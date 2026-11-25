@@ -13,3 +13,12 @@ export function nowStamp() {
   const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   return `${date}T${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 }
+
+const WEEKDAYS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+
+/** "2026-11-27" -> "jue 27 nov 2026" (sin zonas horarias, seguro para prerender) */
+export function formatDay(value: string) {
+  const [year, month, day] = value.slice(0, 10).split("-").map(Number);
+  const weekday = WEEKDAYS[new Date(year, month - 1, day).getDay()];
+  return `${weekday} ${day} ${MONTHS[month - 1]} ${year}`;
+}
