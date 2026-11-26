@@ -4,7 +4,7 @@ import { FieldMessage } from "@/shared/components/FieldMessage";
 import { INVALID } from "@/shared/components/form-styles";
 
 export const REGISTER_INPUT =
-  "min-w-px flex-1 rounded-[4px] border border-transparent bg-surface-low pb-[15px] pl-[45px] pr-[17px] pt-[14px] text-[16px] text-ink outline-none placeholder:text-placeholder focus-visible:ring-2 focus-visible:ring-brand/40";
+  "min-w-px flex-1 rounded-[4px] border border-transparent bg-surface-low pb-[15px] pl-[45px] pr-[17px] pt-[14px] text-[16px] text-ink outline-none placeholder:text-placeholder transition-shadow hover:bg-[#ffe7e1] focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-brand/40";
 export const REGISTER_LABEL = "w-full text-[16px] font-normal leading-[24px] text-ink-muted";
 
 type RegisterFieldProps = {

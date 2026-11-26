@@ -1,15 +1,17 @@
 import { Croissant } from "lucide-react";
 import Link from "next/link";
 import type { Route } from "next";
+import { AuthBackdrop } from "./AuthBackdrop";
 import { RegisterForm } from "./RegisterForm";
 
 /** Vista "Crear cuenta" */
 export function RegisterView() {
   return (
-    <div className="flex min-h-screen flex-1 items-center justify-center bg-surface p-4">
+    <AuthBackdrop>
       <main className="flex min-w-px max-w-[768px] flex-1 flex-col items-start py-10">
         <div className="flex w-full flex-col items-center justify-center">
-          <div className="relative flex w-full flex-col items-start gap-[30px] overflow-clip rounded-lg border border-solid border-[rgba(221,193,179,0.3)] bg-white p-[57px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)]">
+          <div className="relative flex w-full flex-col items-start gap-[30px] overflow-clip rounded-xl border border-solid border-[rgba(221,193,179,0.4)] bg-white p-[57px] shadow-[0px_24px_48px_-12px_rgba(144,63,0,0.25),0px_4px_10px_rgba(35,25,23,0.06)]">
+            <div aria-hidden className="absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-[#903f00] via-[#b45309] to-[#e0914f]" />
             <div className="absolute right-[-96px] top-[-96px] size-[224px] rounded-xl bg-[rgba(144,63,0,0.05)] blur-[32px]" />
 
             {/* 1. Cabecera */}
@@ -46,6 +48,6 @@ export function RegisterView() {
           </div>
         </div>
       </main>
-    </div>
+    </AuthBackdrop>
   );
 }

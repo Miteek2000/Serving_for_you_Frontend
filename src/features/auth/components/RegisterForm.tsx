@@ -152,7 +152,7 @@ export function RegisterForm() {
 
       <Button
         type="submit"
-        className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-accent px-6 py-[14px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
+        className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-accent px-6 py-[14px] shadow-[0px_8px_16px_-6px_rgba(180,83,9,0.55)] transition-[filter,transform] hover:brightness-110"
       >
         <span className="text-center text-[18px] font-semibold leading-[28px] text-white">Crear Cuenta</span>
         <ArrowRight className="size-[13.333px] text-white" strokeWidth={2} aria-hidden />

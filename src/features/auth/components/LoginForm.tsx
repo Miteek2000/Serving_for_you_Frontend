@@ -20,7 +20,7 @@ export function LoginForm() {
                       htmlFor="email"
                       className="whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink"
                     >
-                      Correo Institucional
+                      Correo
                     </label>
                     <span className="whitespace-nowrap text-[12px] font-normal leading-[16px] tracking-[0.12px] text-[#75584e]">
                       sucursal@cacaoygrano.com
@@ -37,7 +37,7 @@ export function LoginForm() {
                       maxLength={254}
                       aria-invalid={errors.email ? true : undefined}
                       onChange={() => clearError("email")}
-                      className={`min-w-px flex-1 rounded-[4px] bg-surface-low py-[9px] pl-[40px] pr-3 text-[14px] text-ink outline-none placeholder:text-[rgba(86,67,56,0.5)] ${errors.email ? INVALID : ""}`}
+                      className={`min-w-px flex-1 rounded-[4px] bg-surface-low py-[9px] pl-[40px] pr-3 text-[14px] text-ink outline-none placeholder:text-[rgba(86,67,56,0.5)] transition-shadow hover:bg-[#ffe7e1] focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-brand/40 ${errors.email ? INVALID : ""}`}
                     />
                     <Mail
                       className="pointer-events-none absolute left-[13.67px] top-[17.33px] size-[16.667px] text-ink-muted"
@@ -53,7 +53,7 @@ export function LoginForm() {
                     htmlFor="password"
                     className="w-full text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink"
                   >
-                    Contraseña de Operación
+                    Contraseña
                   </label>
                   <div className="relative flex w-full items-center pt-[6px]">
                     <PasswordInput
@@ -62,7 +62,7 @@ export function LoginForm() {
                       autoComplete="current-password"
                       invalid={!!errors.password}
                       onChange={() => clearError("password")}
-                      inputClassName={`min-w-px flex-1 rounded-[4px] bg-surface-low px-[40px] py-[10px] font-mono text-[14px] tracking-[0.7px] text-ink outline-none placeholder:text-[rgba(86,67,56,0.5)] ${errors.password ? INVALID : ""}`}
+                      inputClassName={`min-w-px flex-1 rounded-[4px] bg-surface-low px-[40px] py-[10px] font-mono text-[14px] tracking-[0.7px] text-ink outline-none placeholder:text-[rgba(86,67,56,0.5)] transition-shadow hover:bg-[#ffe7e1] focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-brand/40 ${errors.password ? INVALID : ""}`}
                       leadingIcon={
                         <Lock
                           className="pointer-events-none absolute left-[15.33px] top-[14.83px] size-[13.333px] text-ink-muted"
@@ -80,7 +80,7 @@ export function LoginForm() {
                 <div className="flex w-full flex-col items-start pt-4">
                   <Button
                     type="submit"
-                    className="flex w-full items-center justify-center rounded-[4px] bg-brand-accent px-4 py-3 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
+                    className="flex w-full items-center justify-center rounded-[4px] bg-brand-accent px-4 py-3 shadow-[0px_8px_16px_-6px_rgba(180,83,9,0.55)] transition-[filter,transform] hover:brightness-110"
                   >
                     <span className="whitespace-pre text-center text-[16px] font-semibold leading-[24px] tracking-[-0.08px] text-white">
                       Iniciar Sesión{" "}
