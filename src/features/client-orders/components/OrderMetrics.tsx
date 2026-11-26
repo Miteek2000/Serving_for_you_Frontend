@@ -6,7 +6,7 @@ type OrderMetricsProps = { inRoute: number; assembling: number; balanceToday: nu
 
 function Metric({ label, value, icon, tone }: { label: string; value: string; icon: ReactNode; tone: string }) {
   return (
-    <article className="flex min-w-px flex-1 items-center gap-4 rounded-2xl bg-white p-6 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <article className="flex min-w-px flex-1 items-center gap-4 rounded-2xl bg-white p-6 card-raised">
       <span className={`flex size-12 items-center justify-center rounded-lg ${tone}`}>{icon}</span>
       <div className="flex flex-col">
         <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.275px] text-ink-muted">{label}</p>

@@ -28,7 +28,7 @@ export function ProductCard({ product, distributor }: ProductCardProps) {
     });
 
   return (
-    <article className="flex flex-col justify-between gap-4 overflow-clip rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <article className="flex flex-col justify-between gap-4 overflow-clip rounded-lg bg-white p-4 card-soft card-lift">
       <div className="flex flex-col gap-4">
         <div className="relative h-[208px] w-full overflow-clip rounded-lg bg-surface-high">
           {product.image ? (
@@ -56,7 +56,7 @@ export function ProductCard({ product, distributor }: ProductCardProps) {
         </div>
       </div>
 
-      <div className="-mx-4 -mb-4 flex items-center justify-between rounded-b-lg bg-surface-low/50 px-4 pb-4 pt-2">
+      <div className="-mx-4 -mb-4 flex items-center justify-between rounded-b-lg border-t border-[rgba(144,63,0,0.08)] bg-surface-low/50 px-4 pb-4 pt-3">
         <div className="flex flex-col">
           <p className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
             {`Mayoreo x ${product.priceUnit}`}

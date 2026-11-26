@@ -17,7 +17,7 @@ type MetricProps = {
 function Metric({ label, whole, decimals, wholeColor, decimalsColor, icon, iconBox, iconLeft }: MetricProps) {
   const absolute = iconLeft !== undefined;
   return (
-    <article className="flex min-w-px flex-1 flex-col items-start overflow-clip rounded-lg bg-white p-6 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <article className="flex min-w-px flex-1 flex-col items-start overflow-clip rounded-lg bg-white p-6 card-raised">
       <div
         className={`relative w-full ${absolute ? "h-[76px]" : "flex items-start justify-between"}`}
       >

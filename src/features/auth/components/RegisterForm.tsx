@@ -24,9 +24,9 @@ export function RegisterForm() {
       <div className="flex flex-col gap-6">
         <div className="flex items-start gap-6">
           <RegisterField
-            label="Nombre de tu negocio *"
+            label="Negocio *"
             name="negocio"
-            placeholder="Ej. Café Ritual Roma Norte"
+            placeholder="Café Ritual Roma Norte"
             icon={Store}
             error={errors.negocio}
             onChange={() => clearError("negocio")}
@@ -34,9 +34,9 @@ export function RegisterForm() {
             maxLength={120}
           />
           <RegisterField
-            label="Encargado o Titular responsable *"
+            label="Responsable *"
             name="titular"
-            placeholder="Nombre y Apellidos"
+            placeholder="Nombre y apellidos"
             icon={User}
             error={errors.titular}
             onChange={() => clearError("titular")}
@@ -47,7 +47,7 @@ export function RegisterForm() {
 
         <div className="flex items-start gap-6">
           <RegisterField
-            label="Correo electrónico comercial *"
+            label="Correo *"
             name="correo"
             type="email"
             inputMode="email"
@@ -59,7 +59,7 @@ export function RegisterForm() {
             maxLength={254}
           />
           <RegisterField
-            label="Número para confirmación de rutas *"
+            label="Teléfono *"
             name="telefono"
             type="tel"
             inputMode="tel"
@@ -73,9 +73,9 @@ export function RegisterForm() {
         </div>
 
         <RegisterField
-          label="Dirección principal de entrega / Obrador central *"
+          label="Dirección del establecimiento *"
           name="direccion"
-          placeholder="Calle, número, código postal y zona"
+          placeholder="Calle, número, CP y colonia"
           icon={MapPin}
           error={errors.direccion}
           onChange={() => clearError("direccion")}
@@ -86,7 +86,7 @@ export function RegisterForm() {
         <div className="flex items-start gap-6">
           <div className="flex min-w-px flex-1 flex-col items-start gap-2">
             <label htmlFor="password" className={REGISTER_LABEL}>
-              Contraseña de acceso *
+              Contraseña *
             </label>
             <div className="relative flex w-full items-center">
               <PasswordInput
@@ -105,7 +105,7 @@ export function RegisterForm() {
               <FieldMessage message={errors.password} />
             ) : (
               <p className="w-full text-[14px] font-normal leading-[20px] text-placeholder">
-                Mínimo 8 caracteres, números y símbolos
+                Mínimo 8 caracteres, con número y símbolo
               </p>
             )}
           </div>

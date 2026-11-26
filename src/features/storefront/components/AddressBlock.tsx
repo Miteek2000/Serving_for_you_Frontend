@@ -47,7 +47,7 @@ export function AddressBlock({ address, onChange, error }: AddressBlockProps) {
               onClick={() => onChange(BRANCH.address)}
               className="self-start text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted underline"
             >
-              {`Usar ${BRANCH.label}`}
+              Usar mi dirección registrada
             </button>
           )}
         </>
@@ -56,7 +56,7 @@ export function AddressBlock({ address, onChange, error }: AddressBlockProps) {
           <MapPin className="mt-[2px] size-[14px] shrink-0 text-brand" strokeWidth={1.75} aria-hidden />
           <div className="flex min-w-px flex-col">
             <p className="truncate text-[12px] font-semibold leading-4 tracking-[0.12px] text-ink">
-              {isBranch ? BRANCH.label : "Dirección personalizada"}
+              {isBranch ? "Dirección registrada" : "Dirección personalizada"}
             </p>
             <p className="line-clamp-2 text-[12px] leading-4 text-ink-muted">{address}</p>
           </div>

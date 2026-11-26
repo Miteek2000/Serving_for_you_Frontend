@@ -1,6 +1,6 @@
 "use client";
 
-import { ClientFrame, useClientPortal } from "@/features/client-portal";
+import { ClientFrame, ClientMain, useClientPortal } from "@/features/client-portal";
 import { useDistributorSearch } from "../hooks/useDistributorSearch";
 import { DistributorCard } from "./DistributorCard";
 import { DistributorSearch } from "./DistributorSearch";
@@ -13,7 +13,7 @@ export function DistributorsView() {
 
   return (
     <ClientFrame active="catalogo">
-      <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-12 pb-8 pt-[71px]">
+      <ClientMain>
         <section className="flex w-full flex-col gap-6">
           <div className="flex max-w-[768px] flex-col gap-1">
             <h1 className="text-[32px] font-bold leading-10 tracking-[-0.8px] text-ink">
@@ -39,7 +39,7 @@ export function DistributorsView() {
         )}
 
         <HowItWorksBanner />
-      </main>
+      </ClientMain>
     </ClientFrame>
   );
 }

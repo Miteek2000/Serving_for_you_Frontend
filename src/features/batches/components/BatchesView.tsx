@@ -17,6 +17,7 @@ export function BatchesView({ children }: { children?: ReactNode }) {
               de Caducidad
             </>
           }
+          description="Monitorea las fechas de caducidad de tus lotes y prioriza lo que vence primero."
           action={<NewBatchButton />}
         />
           <BatchesBrowser />

@@ -1,5 +1,6 @@
 import { Funnel } from "lucide-react";
 import type { BatchFilter, BatchFilterTab } from "../types";
+import { chipClass } from "@/shared/components/form-styles";
 
 type BatchFiltersProps = {
   tabs: (BatchFilterTab & { count: number })[];
@@ -11,24 +12,21 @@ type BatchFiltersProps = {
 
 export function BatchFilters({ tabs, active, onChange, query, onQueryChange }: BatchFiltersProps) {
   return (
-    <div className="flex w-full items-center justify-between rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="flex w-full items-center justify-between rounded-lg bg-white p-4 card-soft">
       <div className="flex flex-wrap items-center gap-1">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
-          const isCritical = tab.id === "critica";
+          const showBadge = tab.id !== "todos";
           return (
             <button
               key={tab.id}
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(tab.id)}
-              className={`flex items-center gap-[6px] whitespace-nowrap rounded-[4px] px-4 py-2 text-[12px] font-semibold leading-[16px] tracking-[0.12px] ${
-                isActive ? "bg-[#ffdbca] text-[#331200]" : "bg-surface-low text-ink-muted"
-              }`}
+              className={chipClass(isActive)}
             >
-              {isCritical && <span className="size-2 rounded-xl bg-[#ba1a1a]" />}
-              {isCritical ? tab.label : `${tab.label} (${tab.count})`}
-              {isCritical && (
+              {showBadge ? tab.label : `${tab.label} (${tab.count})`}
+              {showBadge && (
                 <span className="rounded-xl bg-[#ffdad6] px-[6px] text-[10px] font-bold leading-[16px] tracking-[0.12px] text-[#93000a]">
                   {tab.count}
                 </span>

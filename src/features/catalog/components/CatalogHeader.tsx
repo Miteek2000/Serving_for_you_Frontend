@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { Route } from "next";
 import { useTransition } from "react";
 import type { CategoryFilter } from "../types";
+import { chipClass } from "@/shared/components/form-styles";
 
 type CategoryTab = { id: CategoryFilter; label: string; count: number };
 
@@ -36,7 +37,7 @@ export function CatalogHeader({
       <div className="absolute right-[-48px] top-[-96px] size-[384px] rounded-xl bg-[rgba(255,219,202,0.2)] blur-[32px]" />
       <div className="absolute left-[33.33%] right-[33.88%] top-[48px] h-[320px] rounded-xl bg-[rgba(254,215,203,0.25)] blur-[32px]" />
 
-      <div className="absolute left-0 right-0 top-[130px] flex items-center justify-between rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+      <div className="absolute left-0 right-0 top-[130px] flex items-center justify-between rounded-lg bg-white p-4 card-soft">
         <div className="flex h-[32px] items-center gap-1">
           {categories.map((category) => {
             const isActive = category.id === activeCategory;
@@ -46,11 +47,7 @@ export function CatalogHeader({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onCategoryChange(category.id)}
-                className={`flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-[12px] font-semibold leading-[16px] tracking-[0.12px] ${
-                  isActive
-                    ? "bg-brand text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                    : "bg-surface-low text-ink-muted"
-                }`}
+                className={chipClass(isActive)}
               >
                 {category.id === "todos" ? `${category.label} (${category.count})` : category.label}
               </button>

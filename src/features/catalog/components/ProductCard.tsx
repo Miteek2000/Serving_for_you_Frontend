@@ -5,7 +5,7 @@ import type { Route } from "next";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="flex flex-col items-start justify-between self-start overflow-clip rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <article className="flex flex-col items-start justify-between self-start overflow-clip rounded-lg bg-white card-soft card-lift">
       <div className="isolate flex w-full flex-col items-start">
         <div className="relative z-[2] h-[208px] w-full overflow-clip bg-surface-high">
           <Image

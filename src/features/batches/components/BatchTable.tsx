@@ -66,7 +66,7 @@ type BatchTableProps = {
 
 export function BatchTable({ batches, page, totalPages, onPageChange }: BatchTableProps) {
   return (
-    <div className="flex w-full flex-col items-start overflow-clip rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <div className="flex w-full flex-col items-start overflow-clip rounded-lg bg-white card-soft">
       <div className="flex w-full flex-col items-start overflow-auto">
         <div className="flex w-full items-start justify-center bg-surface-low">
           <div className="flex w-[174.23px] shrink-0 flex-col items-start px-6 py-4">

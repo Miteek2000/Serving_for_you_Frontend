@@ -349,7 +349,7 @@ type OrderCardProps = {
 
 export function OrderCard({ order, onRequestCancel, onRequestTotal }: OrderCardProps) {
   return (
-    <article className="flex w-full flex-col items-start gap-6 rounded-lg bg-white p-6 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <article className="flex w-full flex-col items-start gap-6 rounded-lg bg-white p-6 card-soft">
       <CardHead order={order} />
       <div className="grid w-full grid-cols-12 gap-6">
         <StoreColumn order={order} />

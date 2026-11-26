@@ -20,7 +20,7 @@ export function PayoutBrowser() {
         </p>
       </div>
 
-      <div className="flex w-full flex-col rounded-lg bg-white p-8 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+      <div className="flex w-full flex-col rounded-lg bg-white p-8 card-soft">
         {account && !editing ? (
           <PayoutSummary account={account} onEdit={() => setEditing(true)} />
         ) : (

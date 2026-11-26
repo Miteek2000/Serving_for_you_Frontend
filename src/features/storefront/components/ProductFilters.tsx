@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import { chipClass } from "@/shared/components/form-styles";
 
 type ProductFiltersProps = {
   query: string;
@@ -10,14 +11,11 @@ type ProductFiltersProps = {
   total: number;
 };
 
-const chip = (active: boolean) =>
-  `shrink-0 rounded-lg px-4 py-[6px] text-[12px] font-semibold leading-4 tracking-[0.12px] transition-colors ${
-    active ? "bg-brand text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]" : "bg-surface-high text-ink-muted hover:bg-[#f7e4e0]"
-  }`;
+const chip = chipClass;
 
 export function ProductFilters({ query, onQuery, category, onCategory, categories, all, total }: ProductFiltersProps) {
   return (
-    <div className="flex w-full items-center justify-between gap-6 rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="flex w-full items-center justify-between gap-6 rounded-lg bg-white p-4 card-soft">
       <div className="relative min-w-px max-w-[512px] flex-1">
         <Search
           className="pointer-events-none absolute left-3 top-1/2 size-[15px] -translate-y-1/2 text-ink-muted"

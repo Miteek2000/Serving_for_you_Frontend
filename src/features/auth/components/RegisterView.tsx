@@ -41,7 +41,7 @@ export function RegisterView() {
               <p className="whitespace-nowrap pt-[5.5px] text-center text-[16px] font-normal leading-[24px] text-ink">
                 {"¿Ya tienes una cuenta registrada? "}
                 <Link href={"/iniciar-sesion" as Route} className="font-semibold text-brand">
-                  Iniciar Sesión en el Portal
+                  Iniciar Sesión
                 </Link>
               </p>
             </div>

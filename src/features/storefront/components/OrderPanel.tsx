@@ -15,7 +15,7 @@ export function OrderPanel() {
   const count = cart.lines.length;
 
   return (
-    <aside className="sticky top-[88px] flex w-full flex-col gap-4 self-start overflow-clip rounded-lg bg-white p-6 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]">
+    <aside className="sticky top-[88px] flex w-full flex-col gap-4 self-start overflow-clip rounded-lg bg-white p-6 card-soft">
       <div className="flex items-center justify-between border-b border-solid border-surface-high pb-[5px] pt-1">
         <div className="flex items-center gap-1">
           <span className="flex size-7 items-center justify-center rounded-[4px] bg-brand-accent">
@@ -24,7 +24,7 @@ export function OrderPanel() {
           <h2 className="text-[16px] font-semibold leading-6 tracking-[-0.08px] text-ink">Orden en Curso</h2>
         </div>
         <span className="rounded-xl bg-[#fed7cb] px-2 py-[2px] text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-[#795c52]">
-          {`${count} ${count === 1 ? "Línea Seleccionada" : "Líneas Seleccionadas"}`}
+          {`${count} ${count === 1 ? "Productos en tu pedido" : "Productos en tu pedido"}`}
         </span>
       </div>
 
@@ -59,7 +59,7 @@ export function OrderPanel() {
       <p className="flex items-start gap-1 text-[11px] leading-[14px] text-ink-muted">
         <Info className="mt-[1px] size-3 shrink-0 text-brand" strokeWidth={2} aria-hidden />
         <span>
-          Tu pedido podrá ser cancelado sin penalización mientras permanezca en estatus <strong>PENDIENTE</strong>.
+          Tu pedido podrá ser cancelado mientras permanezca en estatus <strong>PENDIENTE</strong>.
         </span>
       </p>
     </aside>

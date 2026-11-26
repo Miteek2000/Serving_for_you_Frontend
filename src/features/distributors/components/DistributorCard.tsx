@@ -6,7 +6,7 @@ type DistributorCardProps = { distributor: DistributorRef; isCurrent: boolean };
 
 export function DistributorCard({ distributor, isCurrent }: DistributorCardProps) {
   return (
-    <article className="flex min-w-px flex-1 flex-col overflow-clip rounded-2xl bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <article className="flex min-w-px flex-1 flex-col overflow-clip rounded-2xl bg-white card-soft card-lift">
       {isCurrent ? (
         <div className="flex items-center gap-[6px] bg-brand-accent px-4 py-[6px]">
           <CircleCheck className="size-[13px] text-white" strokeWidth={2} aria-hidden />
