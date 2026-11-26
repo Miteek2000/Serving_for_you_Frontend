@@ -1,10 +1,11 @@
 "use client";
 
+import { Spinner } from "@heroui/react";
 import { CircleCheck, Croissant, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { CREATE_PRODUCT_FORM_ID, ProductForm } from "./create-product/ProductForm";
 
@@ -13,12 +14,13 @@ export function CreateProductModal() {
 
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
   function handleCreated() {
     resetForm();
-    router.push("/catalogo" as Route);
+    startTransition(() => router.push("/catalogo" as Route));
   }
 
   return (
@@ -66,10 +68,12 @@ export function CreateProductModal() {
             </Link>
             <button
               type="submit"
+            disabled={isPending}
+            aria-busy={isPending}
               form={CREATE_PRODUCT_FORM_ID}
-              className="relative flex items-center gap-2 rounded-lg bg-brand-accent px-6 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
+              className="text-white disabled:opacity-90 relative flex items-center gap-2 rounded-lg bg-brand-accent px-6 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
             >
-              <CircleCheck className="size-[16.667px] text-white" strokeWidth={1.75} aria-hidden />
+              {isPending ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[16.667px] text-white" strokeWidth={1.75} aria-hidden />}
               <span className="whitespace-nowrap text-center text-[12px] font-bold leading-[16px] tracking-[0.12px] text-white">
                 Crear Producto
               </span>

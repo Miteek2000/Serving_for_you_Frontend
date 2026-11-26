@@ -1,10 +1,11 @@
 "use client";
 
+import { Spinner } from "@heroui/react";
 import { BookOpen, Save, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { useCatalog } from "../context/CatalogProvider";
 import { EDIT_PRODUCT_FORM_ID, ProductForm } from "./create-product/ProductForm";
@@ -20,11 +21,12 @@ export function EditProductModal({ productId }: { productId: string }) {
 
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
+  const [isPending, startTransition] = useTransition();
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
   function handleSaved() {
     resetForm();
-    router.push(BACK_TO_CATALOG);
+    startTransition(() => router.push(BACK_TO_CATALOG));
   }
 
 
@@ -82,10 +84,12 @@ export function EditProductModal({ productId }: { productId: string }) {
           </Link>
           <button
             type="submit"
+            disabled={isPending}
+            aria-busy={isPending}
             form={EDIT_PRODUCT_FORM_ID}
-            className="relative flex items-center justify-center gap-1 rounded-lg bg-brand-accent px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
+            className="text-white disabled:opacity-90 relative flex items-center justify-center gap-1 rounded-lg bg-brand-accent px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
           >
-            <Save className="size-[13.5px] text-white" strokeWidth={2} aria-hidden />
+            {isPending ? <Spinner size="sm" color="current" /> : <Save className="size-[13.5px] text-white" strokeWidth={2} aria-hidden />}
             <span className="whitespace-pre text-center text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white">
               {"Guardar "}
             </span>

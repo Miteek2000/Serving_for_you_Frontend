@@ -1,9 +1,11 @@
 "use client";
 
+import { SearchX, Store } from "lucide-react";
 import { useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ClientFrame, ClientMain, DISTRIBUTORS, STORE_PRODUCTS, useClientPortal } from "@/features/client-portal";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { useProductFilters } from "../hooks/useProductFilters";
 import { ActiveDistributorCard } from "./ActiveDistributorCard";
 import { DistributorConflictModal } from "./DistributorConflictModal";
@@ -25,12 +27,12 @@ export function StorefrontView({ distributorId }: { distributorId: string }) {
     return (
       <ClientFrame active="catalogo">
         <ClientMain>
-          <p className="rounded-lg bg-white p-8 text-center text-[14px] text-ink-muted drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
-            No encontramos a este distribuidor.{" "}
-            <Link href="/distribuidores" className="font-semibold text-brand underline">
-              Ver distribuidores
-            </Link>
-          </p>
+          <EmptyState
+            icon={Store}
+            title="No encontramos a este distribuidor"
+            description="Puede que el enlace sea incorrecto o que ya no esté disponible."
+            action={{ label: "Ver distribuidores", onPress: () => router.push("/distribuidores") }}
+          />
         </ClientMain>
       </ClientFrame>
     );
@@ -63,9 +65,18 @@ export function StorefrontView({ distributorId }: { distributorId: string }) {
                     ))}
                   </div>
                 ) : (
-                  <p className="rounded-lg bg-white p-8 text-center text-[14px] text-ink-muted drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
-                    No hay productos que coincidan con tu búsqueda.
-                  </p>
+                  <EmptyState
+                    icon={SearchX}
+                    title="No hay productos que coincidan"
+                    description="Prueba con otra categoría o con otras palabras."
+                    action={{
+                      label: "Limpiar filtros",
+                      onPress: () => {
+                        filters.setQuery("");
+                        filters.setCategory(filters.ALL);
+                      },
+                    }}
+                  />
                 )}
               </section>
               <div className="lg:col-span-4">
@@ -74,9 +85,12 @@ export function StorefrontView({ distributorId }: { distributorId: string }) {
             </div>
           </>
         ) : (
-          <p className="rounded-lg bg-white p-8 text-center text-[14px] text-ink-muted drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
-            Este distribuidor aún no publica productos en su catálogo mayoreo.
-          </p>
+          <EmptyState
+            icon={Store}
+            title="Este distribuidor aún no publica productos"
+            description="Vuelve más tarde o revisa a otros distribuidores de la red."
+            action={{ label: "Ver distribuidores", onPress: () => router.push("/distribuidores") }}
+          />
         )}
       </ClientMain>
 

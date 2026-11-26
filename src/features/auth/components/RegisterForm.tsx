@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
 import { ArrowRight, Lock, Mail, MapPin, Phone, ShieldCheck, Store, User } from "lucide-react";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { INVALID } from "@/shared/components/form-styles";
@@ -14,7 +14,7 @@ const PASSWORD_INPUT = REGISTER_INPUT.replace("pl-[45px] pr-[17px]", "px-[45px]"
 const ICON = "pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted";
 
 export function RegisterForm() {
-  const { role, setRole, errors, clearError, submit } = useRegisterForm();
+  const { role, setRole, errors, clearError, submit, isPending } = useRegisterForm();
 
   return (
     <form noValidate onSubmit={submit} className="relative flex w-full flex-col gap-[30px]">
@@ -152,10 +152,17 @@ export function RegisterForm() {
 
       <Button
         type="submit"
+        isPending={isPending}
         className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-accent px-6 py-[14px] shadow-[0px_8px_16px_-6px_rgba(180,83,9,0.55)] transition-[filter,transform] hover:brightness-110"
       >
-        <span className="text-center text-[18px] font-semibold leading-[28px] text-white">Crear Cuenta</span>
-        <ArrowRight className="size-[13.333px] text-white" strokeWidth={2} aria-hidden />
+        <span className="text-center text-[18px] font-semibold leading-[28px] text-white">
+          {isPending ? "Creando cuenta…" : "Crear Cuenta"}
+        </span>
+        {isPending ? (
+          <Spinner size="sm" color="current" className="text-white" />
+        ) : (
+          <ArrowRight className="size-[13.333px] text-white" strokeWidth={2} aria-hidden />
+        )}
       </Button>
     </form>
   );

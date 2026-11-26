@@ -1,6 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { ClipboardList, Store } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
+import { useState, useTransition } from "react";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { summarize, useClientPortal } from "@/features/client-portal";
 import { useOrderTabs } from "../hooks/useOrderTabs";
 import { CancelModal } from "./CancelModal";
@@ -10,13 +14,28 @@ import { OrderTabs } from "./OrderTabs";
 import { ProofModal } from "./ProofModal";
 
 const EMPTY = {
-  activos: "No tienes pedidos activos. Arma uno desde el catálogo mayoreo.",
-  entregados: "Aún no tienes pedidos entregados.",
-  cancelados: "No tienes pedidos cancelados.",
+  activos: {
+    title: "No tienes pedidos activos",
+    description: "Arma uno desde el catálogo mayoreo y sigue aquí su preparación y entrega.",
+    action: true,
+  },
+  entregados: {
+    title: "Aún no tienes pedidos entregados",
+    description: "Aquí verás el historial de lo que ya recibiste.",
+    action: false,
+  },
+  cancelados: {
+    title: "No tienes pedidos cancelados",
+    description: "Los pedidos que canceles aparecerán aquí.",
+    action: false,
+  },
 } as const;
 
 export function ClientOrdersBrowser() {
   const { orders } = useClientPortal();
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const goToDistributors = () => startTransition(() => router.push("/distribuidores" as Route));
   const { tab, setTab, counts, visible } = useOrderTabs();
   const [proofFor, setProofFor] = useState<string | null>(null);
   const [cancelFor, setCancelFor] = useState<string | null>(null);
@@ -52,9 +71,16 @@ export function ClientOrdersBrowser() {
             />
           ))
         ) : (
-          <p className="rounded-3xl bg-white p-8 text-center text-[14px] text-ink-muted shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-            {EMPTY[tab]}
-          </p>
+          <EmptyState
+            icon={ClipboardList}
+            title={EMPTY[tab].title}
+            description={EMPTY[tab].description}
+            action={
+              EMPTY[tab].action
+                ? { label: "Ver distribuidores", icon: Store, pending: isPending, onPress: goToDistributors }
+                : undefined
+            }
+          />
         )}
       </div>
 

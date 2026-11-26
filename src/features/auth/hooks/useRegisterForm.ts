@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import type { FormEvent } from "react";
 import { validateWithYup } from "@/shared/lib/validation";
 import type { FieldErrors } from "@/shared/lib/validation";
@@ -17,6 +17,7 @@ const LANDING: Record<RegisterRole, string> = {
 
 export function useRegisterForm() {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [role, setRoleState] = useState<RegisterRole>("cafeteria");
   const [errors, setErrors] = useState<FieldErrors>({});
 
@@ -60,8 +61,8 @@ export function useRegisterForm() {
 
     setErrors({});
     // TODO: enviar result.values a la API de registro cuando exista el endpoint.
-    router.push(LANDING[result.values.rol as RegisterRole] as Route);
+    startTransition(() => router.push(LANDING[result.values.rol as RegisterRole] as Route));
   }
 
-  return { role, setRole, errors, clearError, submit };
+  return { role, setRole, errors, clearError, submit, isPending };
 }

@@ -1,6 +1,8 @@
 "use client";
 
-import { ClientFrame, ClientMain, useClientPortal } from "@/features/client-portal";
+import { SearchX, Store } from "lucide-react";
+import { ClientFrame, ClientMain, DISTRIBUTORS, useClientPortal } from "@/features/client-portal";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { useDistributorSearch } from "../hooks/useDistributorSearch";
 import { DistributorCard } from "./DistributorCard";
 import { DistributorSearch } from "./DistributorSearch";
@@ -33,9 +35,20 @@ export function DistributorsView() {
             ))}
           </section>
         ) : (
-          <p className="rounded-2xl bg-white p-8 text-center text-[14px] text-ink-muted shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-            No encontramos distribuidores con ese nombre.
-          </p>
+          DISTRIBUTORS.length === 0 ? (
+            <EmptyState
+              icon={Store}
+              title="Aún no hay distribuidores disponibles"
+              description="Cuando se sumen proveedores a la red mayorista los verás aquí."
+            />
+          ) : (
+            <EmptyState
+              icon={SearchX}
+              title="No encontramos distribuidores"
+              description="Ningún distribuidor coincide con tu búsqueda."
+              action={{ label: "Limpiar búsqueda", onPress: () => setQuery("") }}
+            />
+          )
         )}
 
         <HowItWorksBanner />

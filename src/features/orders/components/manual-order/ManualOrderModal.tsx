@@ -1,10 +1,11 @@
 "use client";
 
+import { Spinner } from "@heroui/react";
 import { CircleCheck, Store, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { MANUAL_ORDER_FORM_ID, ManualOrderForm } from "./ManualOrderForm";
 
@@ -13,12 +14,13 @@ export function ManualOrderModal() {
 
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
   function handleSaved() {
     resetForm();
-    router.push("/pedidos" as Route);
+    startTransition(() => router.push("/pedidos" as Route));
   }
 
   return (
@@ -60,10 +62,12 @@ export function ManualOrderModal() {
           </Link>
           <button
             type="submit"
+            disabled={isPending}
+            aria-busy={isPending}
             form={MANUAL_ORDER_FORM_ID}
-            className="flex items-center gap-1 rounded-lg bg-brand px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
+            className="text-white disabled:opacity-90 flex items-center gap-1 rounded-lg bg-brand px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
           >
-            <CircleCheck className="size-[15px] text-white" strokeWidth={1.75} aria-hidden />
+            {isPending ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[15px] text-white" strokeWidth={1.75} aria-hidden />}
             <span className="whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white">
               Crear Orden
             </span>

@@ -1,6 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { ClipboardList, CirclePlus, SearchX } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
+import { useState, useTransition } from "react";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { useOrders } from "../context/OrdersProvider";
 import { useOrderFilters } from "../hooks/useOrderFilters";
 import type { Order } from "../types";
@@ -13,6 +17,8 @@ import { OrderTotalModal } from "./OrderTotalModal";
 export function OrdersBrowser() {
   const { orders, cancelOrder } = useOrders();
   const filters = useOrderFilters(orders);
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [orderToCancel, setOrderToCancel] = useState<Order | null>(null);
   const [orderToView, setOrderToView] = useState<Order | null>(null);
 
@@ -45,9 +51,32 @@ export function OrdersBrowser() {
           ))}
         </div>
       ) : (
-        <p className="w-full py-16 text-center text-[14px] text-ink-muted">
-          No encontramos pedidos con esos filtros.
-        </p>
+        orders.length === 0 ? (
+          <EmptyState
+            icon={ClipboardList}
+            title="Aún no tienes pedidos"
+            description="Cuando una cafetería te haga un pedido aparecerá aquí. También puedes registrar uno en tu local."
+            action={{
+              label: "Generar orden manual",
+              icon: CirclePlus,
+              pending: isPending,
+              onPress: () => startTransition(() => router.push("/pedidos/nuevo" as Route)),
+            }}
+          />
+        ) : (
+          <EmptyState
+            icon={SearchX}
+            title="No encontramos pedidos"
+            description="Ningún pedido coincide con el estado o la búsqueda actual."
+            action={{
+              label: "Limpiar filtros",
+              onPress: () => {
+                filters.setActiveFilter("todos");
+                filters.setQuery("");
+              },
+            }}
+          />
+        )
       )}
 
       {orderToCancel && (

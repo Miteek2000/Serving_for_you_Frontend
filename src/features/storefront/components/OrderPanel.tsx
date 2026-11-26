@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
-import { Info, ReceiptText } from "lucide-react";
+import { Info, ReceiptText, ShoppingBasket } from "lucide-react";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { useClientPortal, linesTotal } from "@/features/client-portal";
 import { useCheckout } from "../hooks/useCheckout";
@@ -35,7 +35,10 @@ export function OrderPanel() {
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col gap-1 rounded-lg bg-surface-low p-4 text-center">
+        <div className="flex flex-col items-center gap-1 rounded-lg border border-dashed border-[rgba(144,63,0,0.25)] bg-surface-low p-5 text-center">
+          <span className="mb-1 flex size-10 items-center justify-center rounded-xl bg-white">
+            <ShoppingBasket className="size-5 text-brand" strokeWidth={1.75} aria-hidden />
+          </span>
           <p className="text-[12px] font-semibold leading-4 text-ink">Tu orden está vacía</p>
           <p className="text-[12px] leading-4 text-ink-muted">Agrega productos del catálogo para armar tu pedido.</p>
         </div>

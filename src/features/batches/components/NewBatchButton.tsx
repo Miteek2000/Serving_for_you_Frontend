@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
 import { CirclePlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
@@ -16,7 +16,7 @@ export function NewBatchButton() {
       isPending={isPending}
       className="gap-1 rounded-lg bg-brand px-6 py-3 text-[14px] font-medium leading-[20px] text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
     >
-      <CirclePlus className="size-[15px]" strokeWidth={1.75} aria-hidden />
+      {isPending ? <Spinner size="sm" color="current" /> : <CirclePlus className="size-[15px]" strokeWidth={1.75} aria-hidden />}
       Registrar Nuevo Lote
     </Button>
   );

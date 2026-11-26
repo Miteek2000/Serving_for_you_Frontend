@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import type { DistributorRef } from "@/features/client-portal";
+import { LinkArrow } from "./LinkArrow";
 
 type DistributorCardProps = { distributor: DistributorRef; isCurrent: boolean };
 
@@ -29,11 +30,7 @@ export function DistributorCard({ distributor, isCurrent }: DistributorCardProps
           }`}
         >
           <span className="pr-2 text-left">Ver Catálogo y Precios Mayoreo</span>
-          {isCurrent ? (
-            <ArrowRight className="size-3 shrink-0" strokeWidth={2.5} aria-hidden />
-          ) : (
-            <ChevronRight className="size-3 shrink-0" strokeWidth={2.5} aria-hidden />
-          )}
+          <LinkArrow current={isCurrent} />
         </Link>
       </div>
     </article>

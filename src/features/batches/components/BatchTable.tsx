@@ -1,5 +1,7 @@
 import type { Batch, BatchTone } from "../types";
 import { BatchPagination } from "./BatchPagination";
+import { SearchX } from "lucide-react";
+import { EmptyState } from "@/shared/components/EmptyState";
 
 const TONE: Record<BatchTone, { pill: string; date: string; bar: string }> = {
   critical: { pill: "bg-[#f8c9c4] text-[#8c1410]", date: "text-[#ba1a1a]", bar: "#ba1a1a" },
@@ -62,9 +64,10 @@ type BatchTableProps = {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  onClear: () => void;
 };
 
-export function BatchTable({ batches, page, totalPages, onPageChange }: BatchTableProps) {
+export function BatchTable({ batches, page, totalPages, onPageChange, onClear }: BatchTableProps) {
   return (
     <div className="flex w-full flex-col items-start overflow-clip rounded-lg bg-white card-soft">
       <div className="flex w-full flex-col items-start overflow-auto">
@@ -90,9 +93,14 @@ export function BatchTable({ batches, page, totalPages, onPageChange }: BatchTab
           {batches.length > 0 ? (
             batches.map((batch) => <BatchRow key={batch.id} batch={batch} />)
           ) : (
-            <p className="w-full py-16 text-center text-[14px] text-ink-muted">
-              No encontramos lotes con esos filtros.
-            </p>
+            <div className="w-full p-6">
+              <EmptyState
+                icon={SearchX}
+                title="No encontramos lotes"
+                description="Ningún lote coincide con el filtro o la búsqueda actual."
+                action={{ label: "Limpiar filtros", onPress: onClear }}
+              />
+            </div>
           )}
         </div>
       </div>
