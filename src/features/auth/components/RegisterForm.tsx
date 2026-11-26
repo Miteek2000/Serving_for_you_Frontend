@@ -1,0 +1,162 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import { ArrowRight, Lock, Mail, MapPin, Phone, ShieldCheck, Store, User } from "lucide-react";
+import { FieldMessage } from "@/shared/components/FieldMessage";
+import { INVALID } from "@/shared/components/form-styles";
+import { useRegisterForm } from "../hooks/useRegisterForm";
+import { AvatarPicker } from "./AvatarPicker";
+import { PasswordInput } from "./PasswordInput";
+import { REGISTER_INPUT, REGISTER_LABEL, RegisterField } from "./RegisterField";
+import { RoleSelector } from "./RoleSelector";
+
+const PASSWORD_INPUT = REGISTER_INPUT.replace("pl-[45px] pr-[17px]", "px-[45px]");
+const ICON = "pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted";
+
+export function RegisterForm() {
+  const { role, setRole, errors, clearError, submit } = useRegisterForm();
+
+  return (
+    <form noValidate onSubmit={submit} className="relative flex w-full flex-col gap-[30px]">
+      <RoleSelector value={role} onChange={setRole} />
+      <AvatarPicker name="" />
+
+      <div className="flex flex-col gap-6">
+        <div className="flex items-start gap-6">
+          <RegisterField
+            label="Nombre de tu negocio *"
+            name="negocio"
+            placeholder="Ej. Café Ritual Roma Norte"
+            icon={Store}
+            error={errors.negocio}
+            onChange={() => clearError("negocio")}
+            autoComplete="organization"
+            maxLength={120}
+          />
+          <RegisterField
+            label="Encargado o Titular responsable *"
+            name="titular"
+            placeholder="Nombre y Apellidos"
+            icon={User}
+            error={errors.titular}
+            onChange={() => clearError("titular")}
+            autoComplete="name"
+            maxLength={120}
+          />
+        </div>
+
+        <div className="flex items-start gap-6">
+          <RegisterField
+            label="Correo electrónico comercial *"
+            name="correo"
+            type="email"
+            inputMode="email"
+            placeholder="pedidos@tucafe.com"
+            icon={Mail}
+            error={errors.correo}
+            onChange={() => clearError("correo")}
+            autoComplete="email"
+            maxLength={254}
+          />
+          <RegisterField
+            label="Número para confirmación de rutas *"
+            name="telefono"
+            type="tel"
+            inputMode="tel"
+            placeholder="+52 961 123 4567"
+            icon={Phone}
+            error={errors.telefono}
+            onChange={() => clearError("telefono")}
+            autoComplete="tel"
+            maxLength={20}
+          />
+        </div>
+
+        <RegisterField
+          label="Dirección principal de entrega / Obrador central *"
+          name="direccion"
+          placeholder="Calle, número, código postal y zona"
+          icon={MapPin}
+          error={errors.direccion}
+          onChange={() => clearError("direccion")}
+          autoComplete="street-address"
+          maxLength={500}
+        />
+
+        <div className="flex items-start gap-6">
+          <div className="flex min-w-px flex-1 flex-col items-start gap-2">
+            <label htmlFor="password" className={REGISTER_LABEL}>
+              Contraseña de acceso *
+            </label>
+            <div className="relative flex w-full items-center">
+              <PasswordInput
+                name="password"
+                placeholder="••••••••••••"
+                autoComplete="new-password"
+                invalid={!!errors.password}
+                onChange={() => clearError("password")}
+                inputClassName={`${PASSWORD_INPUT} ${errors.password ? INVALID : ""}`}
+                leadingIcon={<Lock className={ICON} strokeWidth={1.75} aria-hidden />}
+                toggleClassName="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center"
+                toggleLabel="Alternar visibilidad de contraseña"
+              />
+            </div>
+            {errors.password ? (
+              <FieldMessage message={errors.password} />
+            ) : (
+              <p className="w-full text-[14px] font-normal leading-[20px] text-placeholder">
+                Mínimo 8 caracteres, números y símbolos
+              </p>
+            )}
+          </div>
+          <div className="flex min-w-px flex-1 flex-col items-start gap-2">
+            <label htmlFor="confirmar" className={REGISTER_LABEL}>
+              Confirmar contraseña *
+            </label>
+            <div className="relative flex w-full items-center">
+              <PasswordInput
+                name="confirmar"
+                placeholder="••••••••••••"
+                autoComplete="new-password"
+                invalid={!!errors.confirmar}
+                onChange={() => clearError("confirmar")}
+                inputClassName={`${PASSWORD_INPUT} ${errors.confirmar ? INVALID : ""}`}
+                leadingIcon={<ShieldCheck className={ICON} strokeWidth={1.75} aria-hidden />}
+                toggleClassName="absolute right-3 top-1/2 flex -translate-y-1/2 items-center justify-center"
+                toggleLabel="Alternar visibilidad de contraseña"
+              />
+            </div>
+            <FieldMessage message={errors.confirmar} />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-start gap-1 border-t border-solid border-[rgba(221,193,179,0.3)] pt-[13px]">
+        <label className="flex w-full items-start gap-3">
+          <span className="flex h-[26px] shrink-0 items-center">
+            <input
+              type="checkbox"
+              name="terminos"
+              aria-invalid={errors.terminos ? true : undefined}
+              onChange={() => clearError("terminos")}
+              className={`size-[16px] rounded-[2.5px] border border-[#767676] bg-white accent-[#903f00] ${errors.terminos ? INVALID : ""}`}
+            />
+          </span>
+          <span className="text-[16px] font-normal leading-[26px] text-ink-muted">
+            Acepto los <span className="font-semibold text-brand">Términos de Servicio Mayorista</span> y la normativa de{" "}
+            <span className="font-semibold text-brand">Inocuidad Alimentaria &amp; Cadena de Frío</span> de la plataforma.
+          </span>
+        </label>
+        <FieldMessage message={errors.terminos} />
+      </div>
+
+      <Button
+        type="submit"
+        className="flex w-full items-center justify-center gap-2 rounded-[4px] bg-brand-accent px-6 py-[14px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
+      >
+        <span className="text-center text-[18px] font-semibold leading-[28px] text-white">Crear Cuenta</span>
+        <ArrowRight className="size-[13.333px] text-white" strokeWidth={2} aria-hidden />
+      </Button>
+    </form>
+  );
+}

@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Route } from "next";
 import { PasswordInput } from "./PasswordInput";
 
-/** Vista "Iniciar Sesion" */
 export function LoginView() {
   return (
     <div className="flex min-h-screen flex-1 items-center justify-center bg-surface p-4">
@@ -11,7 +10,7 @@ export function LoginView() {
         <div className="flex w-full flex-col items-start justify-center">
           <div className="flex w-full max-w-[448px] flex-col items-center">
             <div className="relative flex w-full flex-col items-start rounded-lg bg-white p-8 shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)]">
-              {/* Identidad de marca */}
+
               <div className="flex w-full flex-col items-center">
                 <div className="flex size-[56px] items-center justify-center rounded-xl bg-surface-high drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
                   <Croissant className="size-[24px] text-brand" strokeWidth={2} aria-hidden />
@@ -29,7 +28,7 @@ export function LoginView() {
                 </div>
               </div>
 
-              {/* Formulario */}
+
               <form className="flex w-full flex-col items-start pt-6">
                 <div className="flex w-full flex-col items-start">
                   <div className="flex w-full items-center justify-between">
@@ -82,25 +81,6 @@ export function LoginView() {
                       toggleLabel="Alternar visibilidad de contraseña"
                     />
                   </div>
-                </div>
-
-                <div className="flex w-full items-center justify-between pt-[18px]">
-                  <label className="flex items-center">
-                    <input
-                      type="checkbox"
-                      defaultChecked
-                      className="size-4 shrink-0 appearance-none rounded-[2.5px] border border-[#767676] bg-white checked:border-brand-accent checked:bg-brand-accent"
-                    />
-                    <span className="whitespace-nowrap pl-2 text-[12px] font-normal leading-[16px] text-ink-muted">
-                      Recordar sucursal
-                    </span>
-                  </label>
-                  <Link
-                    href={"#" as Route}
-                    className="whitespace-nowrap text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-brand"
-                  >
-                    ¿Olvidaste tu contraseña?
-                  </Link>
                 </div>
 
                 <div className="flex w-full flex-col items-start pt-4">

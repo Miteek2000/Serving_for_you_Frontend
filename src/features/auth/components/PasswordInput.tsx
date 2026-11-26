@@ -5,6 +5,10 @@ import { useState, type ReactNode } from "react";
 
 type PasswordInputProps = {
   name: string;
+  id?: string;
+  onChange?: () => void;
+  invalid?: boolean;
+  autoComplete?: string;
   placeholder: string;
   /** Icono a la izquierda del campo (posicionado por quien lo usa) */
   leadingIcon: ReactNode;
@@ -15,6 +19,10 @@ type PasswordInputProps = {
 
 export function PasswordInput({
   name,
+  id,
+  onChange,
+  invalid,
+  autoComplete,
   placeholder,
   leadingIcon,
   inputClassName,
@@ -26,7 +34,11 @@ export function PasswordInput({
   return (
     <>
       <input
+        id={id ?? name}
         name={name}
+        onChange={onChange}
+        aria-invalid={invalid || undefined}
+        autoComplete={autoComplete}
         type={visible ? "text" : "password"}
         placeholder={placeholder}
         className={inputClassName}

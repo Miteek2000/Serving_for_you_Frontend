@@ -1,9 +1,9 @@
 "use client";
 
 import { CircleCheck, Store, Warehouse } from "lucide-react";
-import { useState } from "react";
+import type { RegisterRole } from "../schemas/register.schema";
 
-type Role = "cafeteria" | "distribuidor";
+type Role = RegisterRole;
 
 const ROLES: { id: Role; title: string; description: string; icon: typeof Store }[] = [
   {
@@ -20,8 +20,9 @@ const ROLES: { id: Role; title: string; description: string; icon: typeof Store 
   },
 ];
 
-export function RoleSelector() {
-  const [selected, setSelected] = useState<Role>("cafeteria");
+type RoleSelectorProps = { value: Role; onChange: (role: Role) => void };
+
+export function RoleSelector({ value: selected, onChange }: RoleSelectorProps) {
 
   return (
     <div className="flex w-full flex-col items-start gap-[14px]">
@@ -36,7 +37,7 @@ export function RoleSelector() {
             <button
               key={role.id}
               type="button"
-              onClick={() => setSelected(role.id)}
+              onClick={() => onChange(role.id)}
               aria-pressed={isSelected}
               className={`flex flex-1 flex-col items-start rounded-lg border border-solid p-[21px] text-left drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] ${
                 isSelected
