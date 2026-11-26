@@ -1,0 +1,44 @@
+# Se copia a /opt/sfy/docker-compose.yml en la EC2 del frontend (EC2 A).
+name: sfy-front
+
+services:
+  # Servidor de Next.js (no se publica: solo Caddy lo alcanza)
+  web:
+    image: ${DOCKERHUB_USER:?Define DOCKERHUB_USER en /opt/sfy/.env}/sfy-frontend:${FRONTEND_TAG:-latest}
+    restart: unless-stopped
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+
+  # Caddy: HTTPS para los dos dominios, el front y el proxy hacia la API (EC2 B)
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      API_ADDRESS: ${API_ADDRESS:-}
+      BACKEND_UPSTREAM: ${BACKEND_UPSTREAM:?Define BACKEND_UPSTREAM en /opt/sfy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data        # certificados HTTPS (se conservan entre reinicios)
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  caddy_data:
+  caddy_config:

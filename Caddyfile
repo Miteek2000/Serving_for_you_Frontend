@@ -1,0 +1,48 @@
+{
+	admin off
+}
+
+# Comprobación de salud interna (no se publica)
+:8081 {
+	respond /healthz "ok" 200
+}
+
+# Sitio: SITE_ADDRESS=serving-for-u.duckdns.org (HTTPS automático con Let's Encrypt)
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# /api/loquesea -> http://BACKEND_UPSTREAM/loquesea (EC2 B por la red privada)
+	handle_path /api/* {
+		reverse_proxy {$BACKEND_UPSTREAM}
+	}
+
+	# Todo lo demás: el servidor de Next.js (contenedor "web")
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
+
+# Dominio de la API: API_ADDRESS=serving-for-u-back.duckdns.org -> todo al backend.
+# Si llega con /api (Swagger usa root_path=/api) se quita el prefijo.
+# Sin API_ADDRESS escucha en :8082, que no está publicado (queda inactivo).
+{$API_ADDRESS::8082} {
+	encode zstd gzip
+	handle_path /api/* {
+		reverse_proxy {$BACKEND_UPSTREAM}
+	}
+	handle {
+		reverse_proxy {$BACKEND_UPSTREAM}
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

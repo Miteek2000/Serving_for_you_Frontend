@@ -1,0 +1,163 @@
+name: CI/CD frontend
+
+# develop: CI + imagen + despliegue automático en AWS (environment "develop").
+# main:    CI + imagen (tag latest) + despliegue con aprobación (environment "production").
+# Pull requests: solo CI.
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # Usuario de Docker Hub: variable DOCKERHUB_USERNAME o, si no existe, el secreto
+  HUB_USER: ${{ vars.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USERNAME }}
+  PUBLISH: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main') }}
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. CI: lint, build, dependencias y secretos
+  # ------------------------------------------------------------------
+  test:
+    name: Lint, build y seguridad
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # gitleaks revisa también el historial
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint (eslint)
+        run: npm run lint
+
+      - name: Build (next build)
+        run: npm run build
+
+      - name: Auditoría de dependencias (solo producción, nivel alto)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Buscar secretos en el repositorio (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
+            detect --source /repo --no-banner --redact
+
+  # ------------------------------------------------------------------
+  # 2. Imagen Docker: se construye y escanea siempre; se sube en develop y main
+  # ------------------------------------------------------------------
+  image:
+    name: Construir y publicar imagen
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Nombre de la imagen
+        run: echo "IMAGE=$(printf '%s' "${HUB_USER:-local}" | tr '[:upper:]' '[:lower:]')/sfy-frontend" >> "$GITHUB_ENV"
+
+      - name: Construir imagen (local, para escanearla)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Escanear vulnerabilidades críticas (trivy)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image \
+            --severity CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE:ci"
+
+      - name: Iniciar sesión en Docker Hub
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ env.HUB_USER }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Publicar imagen en Docker Hub
+        if: env.PUBLISH == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:${{ github.ref_name }}
+            ${{ github.ref == 'refs/heads/main' && format('{0}:latest', env.IMAGE) || '' }}
+          cache-from: type=gha
+
+  # ------------------------------------------------------------------
+  # 3. CD: despliegue por SSH en la EC2 del front (Caddy + Next.js)
+  #    develop -> automático (environment "develop")
+  #    main    -> con aprobación (environment "production")
+  # ------------------------------------------------------------------
+  deploy:
+    name: Desplegar en EC2
+    needs: image
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'develop' }}
+    concurrency:
+      group: deploy-frontend
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          FRONT_HOST: ${{ secrets.EC2_FRONT_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          for i in 1 2 3 4 5; do
+            ssh-keyscan -T 10 -H "$FRONT_HOST" >> ~/.ssh/known_hosts 2>/dev/null && break
+            echo "La EC2 del front no responde (¿lab apagado?), reintento $i..."; sleep 10
+          done
+          test -s ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CONF
+          Host front
+            HostName $FRONT_HOST
+            User ubuntu
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            ConnectTimeout 20
+            ServerAliveInterval 30
+          CONF
+          chmod 600 ~/.ssh/config
+
+      - name: Copiar archivos de despliegue
+        run: |
+          ssh front 'mkdir -p /opt/sfy'
+          scp deploy/docker-compose.prod.yml front:/opt/sfy/docker-compose.yml
+          scp Caddyfile front:/opt/sfy/Caddyfile.new
+          scp deploy/deploy.sh front:/opt/sfy/deploy.sh
+
+      - name: Desplegar (con reversión automática si falla)
+        run: |
+          HUB="$(printf '%s' "$HUB_USER" | tr '[:upper:]' '[:lower:]')"
+          # shellcheck disable=SC2029
+          ssh front "bash /opt/sfy/deploy.sh ${{ github.sha }} $HUB"
