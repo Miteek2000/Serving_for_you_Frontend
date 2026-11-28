@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ClipboardList, Croissant, ShoppingBag, Store } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Avatar } from "@/shared/components/Avatar";
+import { UserMenu } from "@/features/auth";
 
 export type ClientNavKey = "catalogo" | "pedidos";
 
@@ -82,10 +82,7 @@ export function ClientHeader({ active, user, shippingCount, cart }: ClientHeader
               {cart.label}
             </Link>
           )}
-          <div className="flex items-center gap-2 pl-1">
-            <p className="whitespace-nowrap text-[14px] font-bold leading-[17.5px] text-ink">{user.name}</p>
-            <Avatar name={user.name} />
-          </div>
+          <UserMenu fallbackName={user.name} />
         </div>
       </div>
     </header>

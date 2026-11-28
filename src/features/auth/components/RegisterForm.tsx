@@ -2,6 +2,7 @@
 
 import { Button, Spinner } from "@heroui/react";
 import { ArrowRight, Lock, Mail, MapPin, Phone, ShieldCheck, Store, User } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { INVALID } from "@/shared/components/form-styles";
 import { useRegisterForm } from "../hooks/useRegisterForm";
@@ -14,7 +15,7 @@ const PASSWORD_INPUT = REGISTER_INPUT.replace("pl-[45px] pr-[17px]", "px-[45px]"
 const ICON = "pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted";
 
 export function RegisterForm() {
-  const { role, setRole, errors, clearError, submit, isPending } = useRegisterForm();
+  const { role, setRole, errors, formError, clearError, submit, isPending } = useRegisterForm();
 
   return (
     <form noValidate onSubmit={submit} className="relative flex w-full flex-col gap-[30px]">
@@ -63,12 +64,12 @@ export function RegisterForm() {
             name="telefono"
             type="tel"
             inputMode="tel"
-            placeholder="+52 961 123 4567"
+            placeholder="961 123 4567"
             icon={Phone}
             error={errors.telefono}
             onChange={() => clearError("telefono")}
             autoComplete="tel"
-            maxLength={20}
+            maxLength={14}
           />
         </div>
 
@@ -149,6 +150,8 @@ export function RegisterForm() {
         </label>
         <FieldMessage message={errors.terminos} />
       </div>
+
+      <FormAlert message={formError} />
 
       <Button
         type="submit"

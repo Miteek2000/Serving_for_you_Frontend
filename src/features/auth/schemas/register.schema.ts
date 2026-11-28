@@ -3,7 +3,7 @@ import { boolean, object, ref, string } from "yup";
 export const REGISTER_ROLES = ["cafeteria", "distribuidor"] as const;
 export type RegisterRole = (typeof REGISTER_ROLES)[number];
 
-/** Orden visual de los campos: sirve para enfocar el primero con error. */
+
 export const REGISTER_FIELD_ORDER = [
   "negocio",
   "titular",
@@ -39,11 +39,7 @@ export const registerSchema = object({
   telefono: string()
     .transform((value) => String(value ?? "").replace(/[\s()-]/g, ""))
     .required("Escribe un número de contacto")
-    .matches(/^\+?\d+$/, "Usa solo números (puede iniciar con +)")
-    .test("length", "El número debe tener entre 10 y 15 dígitos", (value) => {
-      const digits = (value ?? "").replace(/\D/g, "").length;
-      return !value || /\D/.test(value.replace(/^\+/, "")) || (digits >= 10 && digits <= 15);
-    }),
+    .matches(/^[0-9]{10}$/, "Escribe los 10 dígitos de tu número, sin lada"),
   direccion: string()
     .trim()
     .required("Escribe la dirección de entrega")

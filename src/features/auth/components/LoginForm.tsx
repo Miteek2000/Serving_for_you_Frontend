@@ -1,16 +1,17 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
 import { Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import type { Route } from "next";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { INVALID } from "@/shared/components/form-styles";
 import { useLoginForm } from "../hooks/useLoginForm";
 import { PasswordInput } from "./PasswordInput";
 
 export function LoginForm() {
-  const { errors, clearError, submit } = useLoginForm();
+  const { errors, formError, clearError, submit, isPending } = useLoginForm();
 
   return (
     <form noValidate onSubmit={submit} className="flex w-full flex-col items-start pt-6">
@@ -77,14 +78,17 @@ export function LoginForm() {
                   <FieldMessage message={errors.password} />
                 </div>
 
-                <div className="flex w-full flex-col items-start pt-4">
+                <div className="flex w-full flex-col items-start gap-3 pt-4">
+                  <FormAlert message={formError} />
                   <Button
                     type="submit"
+                    isPending={isPending}
                     className="flex w-full items-center justify-center rounded-[4px] bg-brand-accent px-4 py-3 shadow-[0px_8px_16px_-6px_rgba(180,83,9,0.55)] transition-[filter,transform] hover:brightness-110"
                   >
                     <span className="whitespace-pre text-center text-[16px] font-semibold leading-[24px] tracking-[-0.08px] text-white">
-                      Iniciar Sesión{" "}
+                      {isPending ? "Entrando…" : "Iniciar Sesión"}
                     </span>
+                    {isPending ? <Spinner size="sm" color="current" className="ml-2 text-white" /> : null}
                   </Button>
                   <p className="flex h-[37px] w-full items-center justify-center pt-1 text-center text-[12px] font-normal leading-[16px] text-ink-muted">
                     ¿Aún no tienes cuenta comercial?

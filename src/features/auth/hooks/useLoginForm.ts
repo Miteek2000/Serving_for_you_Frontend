@@ -1,15 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
+import { useState, useTransition } from "react";
 import type { FormEvent } from "react";
 import { validateWithYup } from "@/shared/lib/validation";
 import type { FieldErrors } from "@/shared/lib/validation";
+import { HOME_BY_ROLE } from "../lib/cookies";
+import { safeNext } from "../lib/redirect";
 import { LOGIN_FIELD_ORDER, loginSchema } from "../schemas/login.schema";
+import { login } from "../services/auth.service";
 
 export function useLoginForm() {
+  const router = useRouter();
+  const [isNavigating, startTransition] = useTransition();
+  const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string>();
 
   function clearError(field: string) {
+    setFormError(undefined);
     setErrors((current) => {
       if (!(field in current)) return current;
       const next = { ...current };
@@ -18,8 +28,9 @@ export function useLoginForm() {
     });
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending || isNavigating) return;
     const form = event.currentTarget;
     const data = new FormData(form);
 
@@ -36,8 +47,19 @@ export function useLoginForm() {
     }
 
     setErrors({});
-    // TODO: autenticar con la API y redirigir según el rol cuando existan el endpoint y la sesión.
+    setFormError(undefined);
+    setSending(true);
+    const response = await login({ correo: result.values.email, contrasena: result.values.password });
+    setSending(false);
+
+    if (!response.ok) {
+      setFormError(response.message);
+      return;
+    }
+
+    const next = safeNext(new URLSearchParams(window.location.search).get("next"));
+    startTransition(() => router.push((next ?? HOME_BY_ROLE[response.data.rol]) as Route));
   }
 
-  return { errors, clearError, submit };
+  return { errors, formError, clearError, submit, isPending: sending || isNavigating };
 }
