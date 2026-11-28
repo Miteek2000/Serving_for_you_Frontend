@@ -1,8 +1,9 @@
 "use client";
 
 import { Button } from "@heroui/react";
-import { CirclePlus } from "lucide-react";
+import { CirclePlus, SearchX, Wallet } from "lucide-react";
 import { useState } from "react";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { useCollections } from "../context/CollectionsProvider";
 import { usePaymentFilters } from "../hooks/usePaymentFilters";
@@ -65,9 +66,26 @@ export function CollectionsBrowser() {
           ))}
         </div>
       ) : (
-        <p className="w-full py-16 text-center text-[14px] text-ink-muted">
-          No encontramos pagos con esos filtros.
-        </p>
+        orders.length === 0 ? (
+          <EmptyState
+            icon={Wallet}
+            title="Aún no hay movimientos de cobro"
+            description="Los anticipos y liquidaciones aparecerán aquí cuando entren pedidos."
+          />
+        ) : (
+          <EmptyState
+            icon={SearchX}
+            title="No encontramos pagos"
+            description="Ningún pago coincide con el estado o la búsqueda actual."
+            action={{
+              label: "Limpiar filtros",
+              onPress: () => {
+                filters.setTab("todos");
+                filters.setQuery("");
+              },
+            }}
+          />
+        )
       )}
 
       {modal?.kind === "advance" && (

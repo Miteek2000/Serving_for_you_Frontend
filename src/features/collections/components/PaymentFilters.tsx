@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import type { PaymentTab, PaymentTabInfo } from "../types";
+import { chipClass } from "@/shared/components/form-styles";
 
 type PaymentFiltersProps = {
   tabs: (PaymentTabInfo & { count: number })[];
@@ -11,7 +12,7 @@ type PaymentFiltersProps = {
 
 export function PaymentFilters({ tabs, active, onChange, query, onQueryChange }: PaymentFiltersProps) {
   return (
-    <section className="flex w-full flex-col items-start gap-4 rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <section className="flex w-full flex-col items-start gap-4 rounded-lg bg-white p-4 card-soft">
       <div className="flex w-full flex-wrap items-center gap-1 pb-1">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
@@ -21,11 +22,7 @@ export function PaymentFilters({ tabs, active, onChange, query, onQueryChange }:
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(tab.id)}
-              className={`flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-[12px] font-semibold leading-[16px] tracking-[0.12px] ${
-                isActive
-                  ? "bg-brand text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                  : "bg-surface-low text-ink"
-              }`}
+              className={chipClass(isActive)}
             >
               {`${tab.label} (${tab.count})`}
             </button>

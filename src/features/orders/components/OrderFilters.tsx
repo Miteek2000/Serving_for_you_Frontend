@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import type { OrderFilter, OrderFilterTab } from "../types";
+import { chipClass } from "@/shared/components/form-styles";
 
 type OrderFiltersProps = {
   tabs: (OrderFilterTab & { count: number })[];
@@ -11,7 +12,7 @@ type OrderFiltersProps = {
 
 export function OrderFilters({ tabs, active, onChange, query, onQueryChange }: OrderFiltersProps) {
   return (
-    <section className="flex w-full items-center justify-between rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <section className="flex w-full items-center justify-between rounded-lg bg-white p-4 card-soft">
       <div className="flex h-[32px] items-center gap-1">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
@@ -21,11 +22,7 @@ export function OrderFilters({ tabs, active, onChange, query, onQueryChange }: O
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(tab.id)}
-              className={`flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-[12px] font-semibold leading-[16px] tracking-[0.12px] ${
-                isActive
-                  ? "bg-brand text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                  : "bg-surface-low text-ink-muted"
-              }`}
+              className={chipClass(isActive)}
             >
               {tab.id === "todos" ? `${tab.label} (${tab.count})` : tab.label}
             </button>

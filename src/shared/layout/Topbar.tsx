@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { Avatar } from "@/shared/components/Avatar";
+import { UserMenu } from "@/features/auth";
 
 type TopbarProps = {
   searchPlaceholder?: string;
@@ -28,11 +28,8 @@ export function Topbar({ searchPlaceholder, sidebarWidth, compact = false }: Top
           />
         </div>
       )}
-      <div className="ml-auto flex items-center gap-2 pl-1">
-        <div className="flex flex-col items-end">
-          <p className="whitespace-nowrap text-[14px] font-bold leading-[17.5px] text-ink">Laura Montes</p>
-        </div>
-        <Avatar name="Laura Montes" />
+      <div className="ml-auto">
+        <UserMenu />
       </div>
     </header>
   );

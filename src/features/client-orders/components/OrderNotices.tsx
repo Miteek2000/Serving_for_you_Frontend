@@ -52,7 +52,7 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
         <div className="flex items-start gap-2 rounded-2xl bg-surface-high p-4">
           <Info className="mt-[1px] size-4 shrink-0 text-brand" strokeWidth={1.75} aria-hidden />
           <p className="text-[12px] leading-4 text-ink-muted">
-            Tu comprobante está en validación. Te avisaremos en cuanto el distribuidor confirme tu anticipo.
+            Comprobante recibido. Tu anticipo está pendiente de confirmación.
           </p>
         </div>
       )}
@@ -78,7 +78,7 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
               <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">Acción de Gestión de Pedido</p>
               <p className="text-[12px] leading-4 text-ink-muted">
                 {advancePaid(order)
-                  ? "Como este pedido aún no sale a ruta, puedes solicitar cancelación inmediata con reembolso íntegral de tu anticipo."
+                  ? "Puedes cancelar antes de que salga a ruta; el anticipo no es reembolsable."
                   : "Como aún no se confirma tu anticipo, puedes cancelar este pedido sin ningún cargo."}
               </p>
             </div>

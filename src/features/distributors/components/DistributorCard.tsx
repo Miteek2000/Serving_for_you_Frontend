@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import type { DistributorRef } from "@/features/client-portal";
+import { LinkArrow } from "./LinkArrow";
 
 type DistributorCardProps = { distributor: DistributorRef; isCurrent: boolean };
 
 export function DistributorCard({ distributor, isCurrent }: DistributorCardProps) {
   return (
-    <article className="flex min-w-px flex-1 flex-col overflow-clip rounded-2xl bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
+    <article className="flex min-w-px flex-1 flex-col overflow-clip rounded-2xl bg-white card-soft card-lift">
       {isCurrent ? (
         <div className="flex items-center gap-[6px] bg-brand-accent px-4 py-[6px]">
           <CircleCheck className="size-[13px] text-white" strokeWidth={2} aria-hidden />
@@ -29,11 +30,7 @@ export function DistributorCard({ distributor, isCurrent }: DistributorCardProps
           }`}
         >
           <span className="pr-2 text-left">Ver Catálogo y Precios Mayoreo</span>
-          {isCurrent ? (
-            <ArrowRight className="size-3 shrink-0" strokeWidth={2.5} aria-hidden />
-          ) : (
-            <ChevronRight className="size-3 shrink-0" strokeWidth={2.5} aria-hidden />
-          )}
+          <LinkArrow current={isCurrent} />
         </Link>
       </div>
     </article>

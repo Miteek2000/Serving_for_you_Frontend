@@ -27,7 +27,7 @@ function MetricCard({
 }: MetricCardProps) {
   return (
     <article
-      className={`relative h-[187px] rounded-lg bg-white p-6 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] ${className}`}
+      className={`relative h-[187px] rounded-lg bg-white p-6 card-raised ${className}`}
     >
       <div className="flex w-full items-center justify-between">
         <p className="whitespace-nowrap text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted">

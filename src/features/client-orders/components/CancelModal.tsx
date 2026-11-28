@@ -34,7 +34,7 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
         <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex flex-col items-start gap-2 p-6">
           <p className="pb-2 text-[14px] leading-5 text-ink-muted">
             {advancePaid(order)
-              ? `Al cancelar, el distribuidor te reembolsará tu anticipo íntegro (${formatMoney(advanceAmount(order))} MXN).`
+              ? `Al cancelar, el anticipo de ${formatMoney(advanceAmount(order))} MXN no es reembolsable.`
               : "Aún no se confirma tu anticipo, así que no habrá ningún cargo."}
           </p>
           <label htmlFor="motivo-cliente" className={`w-full ${LABEL}`}>

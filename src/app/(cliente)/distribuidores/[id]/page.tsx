@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { StorefrontView } from "@/features/storefront";
+import { StorefrontSkeleton, StorefrontView } from "@/features/storefront";
 
 type DistribuidorPageProps = { params: Promise<{ id: string }> };
 
@@ -10,7 +10,7 @@ async function StorefrontLoader({ params }: DistribuidorPageProps) {
 
 export default function DistribuidorPage({ params }: DistribuidorPageProps) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<StorefrontSkeleton />}>
       <StorefrontLoader params={params} />
     </Suspense>
   );

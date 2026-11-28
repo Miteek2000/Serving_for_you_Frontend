@@ -2,7 +2,7 @@ import { Store } from "lucide-react";
 
 export function ActiveDistributorCard({ name }: { name: string }) {
   return (
-    <div className="flex min-w-[340px] items-center gap-4 self-start rounded-lg bg-white p-4 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="flex min-w-[340px] items-center gap-4 self-start rounded-lg bg-white p-4 card-soft">
       <span className="flex size-12 items-center justify-center rounded-lg bg-brand-accent">
         <Store className="size-[22px] text-white" strokeWidth={1.75} aria-hidden />
       </span>

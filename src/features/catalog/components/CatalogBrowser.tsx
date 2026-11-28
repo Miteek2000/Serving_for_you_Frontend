@@ -1,6 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Package, SearchX, CirclePlus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
+import { useMemo, useState, useTransition } from "react";
+import { EmptyState } from "@/shared/components/EmptyState";
 import { useCatalog } from "../context/CatalogProvider";
 import { CATALOG_CATEGORIES } from "../data/products";
 import type { CategoryFilter } from "../types";
@@ -12,6 +16,8 @@ const normalize = (text: string) =>
 
 export function CatalogBrowser() {
   const { products } = useCatalog();
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("todos");
   const [query, setQuery] = useState("");
 
@@ -57,9 +63,32 @@ export function CatalogBrowser() {
             ))}
           </div>
         ) : (
-          <p className="w-full py-16 text-center text-[14px] text-ink-muted">
-            No encontramos productos con esos filtros.
-          </p>
+          products.length === 0 ? (
+            <EmptyState
+              icon={Package}
+              title="Tu catálogo está vacío"
+              description="Da de alta tu primer producto para que las cafeterías puedan pedirlo."
+              action={{
+                label: "Dar de alta producto",
+                icon: CirclePlus,
+                pending: isPending,
+                onPress: () => startTransition(() => router.push("/catalogo/nuevo" as Route)),
+              }}
+            />
+          ) : (
+            <EmptyState
+              icon={SearchX}
+              title="No encontramos productos"
+              description="Ningún producto coincide con la categoría o la búsqueda actual."
+              action={{
+                label: "Limpiar filtros",
+                onPress: () => {
+                  setActiveCategory("todos");
+                  setQuery("");
+                },
+              }}
+            />
+          )
         )}
       </div>
     </>

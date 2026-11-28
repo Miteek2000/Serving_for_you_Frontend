@@ -24,7 +24,7 @@ export function PaymentCard({ order, onReview, onSettle }: PaymentCardProps) {
   const paid = state === "PAGADO";
 
   return (
-    <article className="flex w-full flex-col items-start gap-4 rounded-lg bg-white p-6 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <article className="flex w-full flex-col items-start gap-4 rounded-lg bg-white p-6 card-soft">
       <div className="flex w-full items-center justify-between pb-2">
         <div className="flex items-center gap-4">
           <div
