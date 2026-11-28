@@ -2,9 +2,6 @@ import "server-only";
 
 const API_BASE_URL = (process.env.API_BASE_URL ?? "").replace(/\/+$/, "");
 const TIMEOUT_MS = 10_000;
-// El backend filtra por cabecera Origin (ALLOWED_ORIGINS). Como la llamada sale desde el servidor de Next,
-// declaramos aquí el origen del front; debe estar en la lista permitida del backend.
-const APP_ORIGIN = process.env.APP_ORIGIN ?? "http://localhost:3000";
 
 export type BackendResponse = { status: number; data: unknown };
 
@@ -23,7 +20,6 @@ export async function backendFetch(
       method: init.method,
       headers: {
         Accept: "application/json",
-        Origin: APP_ORIGIN,
         ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
         ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
       },
