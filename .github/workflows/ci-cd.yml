@@ -1,13 +1,13 @@
 name: CI/CD frontend
 
 # develop: CI + imagen + despliegue automático en AWS (environment "develop").
-# main:    CI + imagen (tag latest) + despliegue con aprobación (environment "production").
+# Es la única rama que publica imagen y despliega.
 # Pull requests: solo CI.
 on:
   pull_request:
-    branches: [develop, main]
+    branches: [develop]
   push:
-    branches: [develop, main]
+    branches: [develop]
   workflow_dispatch:
 
 concurrency:
@@ -20,7 +20,7 @@ permissions:
 env:
   # Usuario de Docker Hub: variable DOCKERHUB_USERNAME o, si no existe, el secreto
   HUB_USER: ${{ vars.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USERNAME }}
-  PUBLISH: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main') }}
+  PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/develop' }}
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
@@ -59,7 +59,7 @@ jobs:
             detect --source /repo --no-banner --redact
 
   # ------------------------------------------------------------------
-  # 2. Imagen Docker: se construye y escanea siempre; se sube en develop y main
+  # 2. Imagen Docker: se construye y escanea siempre; se sube en develop
   # ------------------------------------------------------------------
   image:
     name: Construir y publicar imagen
@@ -103,22 +103,21 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:${{ github.ref_name }}
-            ${{ github.ref == 'refs/heads/main' && format('{0}:latest', env.IMAGE) || '' }}
+            ${{ env.IMAGE }}:latest
           cache-from: type=gha
 
   # ------------------------------------------------------------------
   # 3. CD: despliegue por SSH en la EC2 del front (Caddy + Next.js)
-  #    develop -> automático (environment "develop")
-  #    main    -> con aprobación (environment "production")
+  #    solo develop, automático (environment "develop")
   # ------------------------------------------------------------------
   deploy:
     name: Desplegar en EC2
     needs: image
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
-      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'develop' }}
+      name: develop
     concurrency:
       group: deploy-frontend
       cancel-in-progress: false
