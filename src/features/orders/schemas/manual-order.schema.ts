@@ -1,5 +1,4 @@
 import { array, number, object, string } from "yup";
-import { todayInputValue } from "../services/order.dates";
 
 export const manualLineSchema = object({
   id_producto: string().required("Selecciona el producto"),
@@ -12,14 +11,19 @@ export const manualLineSchema = object({
     .max(10_000, "Máximo 10,000"),
 });
 
+const lineas = array()
+  .of(object({ productId: string().required(), qty: number().required() }))
+  .min(1, "Agrega al menos un producto")
+  .max(50, "Máximo 50 productos distintos");
+
 export const manualOrderSchema = object({
-  cliente: string().trim().required("Escribe el nombre del cliente").max(120, "Máximo 120 caracteres"),
-  fecha_entrega: string()
-    .required("Selecciona la fecha de entrega en el local")
-    .test("valid", "Fecha no válida", (value) => !value || !Number.isNaN(Date.parse(value)))
-    .test("not-past", "La fecha no puede ser anterior a hoy", (value) => !value || value >= todayInputValue()),
-  lineas: array()
-    .of(object({ productId: string().required(), qty: number().required() }))
-    .min(1, "Agrega al menos un producto")
-    .max(50, "Máximo 50 productos distintos"),
+  correo: string().trim().required("Escribe el correo del cliente").email("Correo no válido").max(254, "Máximo 254 caracteres"),
+  direccion: string().trim().required("Escribe la dirección de entrega").max(500, "Máximo 500 caracteres"),
+  lineas,
+});
+
+export const counterSaleSchema = object({
+  correo: string().trim().email("Correo no válido").max(254, "Máximo 254 caracteres").optional(),
+  metodo: string().oneOf(["EFECTIVO", "TRANSFERENCIA"], "Selecciona cómo pagó").required("Selecciona cómo pagó"),
+  lineas,
 });

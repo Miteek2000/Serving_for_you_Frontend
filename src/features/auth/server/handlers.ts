@@ -1,7 +1,8 @@
 import "server-only";
 import type { Schema } from "yup";
 import { backendFetch, toErrorPayload } from "./backend";
-import { fail, json, readBody } from "./route-utils";
+import { isAllowedImage } from "./image";
+import { fail, json, readBody, readForm } from "./route-utils";
 import { clearSession, setSession } from "./session";
 import type { Rol } from "../types/auth.types";
 
@@ -27,24 +28,35 @@ export async function handleLogin<T extends LoginPayload>(request: Request, sche
   return fail(attempt.result.status === 200 ? 502 : attempt.result.status, message, fields);
 }
 
-/** Registra la cuenta y, si sale bien, abre la sesión con las mismas credenciales. */
 export async function handleRegister<T extends { correo: string; contrasena: string }>(
   request: Request,
   schema: Schema<T>,
   path: string,
   rol: Rol,
 ) {
-  const parsed = await readBody(request, schema);
+  const parsed = await readForm(request, schema, "imagen");
   if ("error" in parsed) return parsed.error;
 
-  const created = await backendFetch(path, { method: "POST", body: parsed.body });
+  let payload: FormData | T = parsed.body;
+  if (parsed.file) {
+    if (!(await isAllowedImage(parsed.file))) {
+      return fail(422, "Revisa los campos marcados.", { imagen: "Usa una imagen JPG, PNG o WebP de máximo 5 MB." });
+    }
+    const form = new FormData();
+    for (const [key, value] of Object.entries(parsed.body)) {
+      if (value !== undefined && value !== null) form.append(key, String(value));
+    }
+    form.append("imagen", parsed.file);
+    payload = form;
+  }
+
+  const created = await backendFetch(path, { method: "POST", body: payload });
   if (created.status !== 201) {
     const { message, fields } = toErrorPayload(created.status, created.data);
     return fail(created.status, message, fields);
   }
 
   const attempt = await loginWith({ correo: parsed.body.correo, contrasena: parsed.body.contrasena, rol });
-  // Si el auto-inicio falla, la cuenta ya existe: se le pide entrar manualmente.
   return json({ rol, sessionStarted: attempt.ok }, 201);
 }
 

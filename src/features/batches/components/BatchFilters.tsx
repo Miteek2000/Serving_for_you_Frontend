@@ -12,7 +12,7 @@ type BatchFiltersProps = {
 
 export function BatchFilters({ tabs, active, onChange, query, onQueryChange }: BatchFiltersProps) {
   return (
-    <div className="flex w-full items-center justify-between rounded-lg bg-white p-4 card-soft">
+    <div className="flex w-full flex-col gap-3 rounded-lg bg-white p-4 card-soft md:flex-row md:items-center md:justify-between">
       <div className="flex flex-wrap items-center gap-1">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
@@ -35,7 +35,7 @@ export function BatchFilters({ tabs, active, onChange, query, onQueryChange }: B
           );
         })}
       </div>
-      <div className="relative w-[256px]">
+      <div className="relative w-full md:w-[256px]">
         <Funnel
           className="pointer-events-none absolute left-[11.33px] top-1/2 size-3 -translate-y-1/2 text-placeholder"
           aria-hidden

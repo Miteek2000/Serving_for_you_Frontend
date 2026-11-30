@@ -1,11 +1,6 @@
 import { PRODUCT_SIZES, PRODUCT_UNITS } from "../data/product-options";
-import type {
-  ProductCategoryOption,
-  ProductSizeOption,
-  ProductUnitOption,
-} from "../data/product-options";
-import type { EditProductValues } from "../schemas/product.schema";
-import type { CategoryId, Product } from "../types";
+import type { ProductSizeOption, ProductUnitOption } from "../data/product-options";
+import type { CategoryId, Product, ProductApi } from "../types";
 
 const UNIT_INFO: Record<ProductUnitOption, { category: CategoryId; label: string; priceUnit: string }> = {
   PZ: { category: "piezas", label: "PZ (Pieza)", priceUnit: "MXN / u" },
@@ -20,37 +15,39 @@ const SIZE_DOT_COLOR: Record<string, string> = {
 };
 const DEFAULT_DOT_COLOR = "#004cca";
 
-export function toProduct(
-  values: EditProductValues,
-  options: { id?: string; image?: string } = {},
-): Product {
-  const unit = UNIT_INFO[values.unidad_medida as ProductUnitOption];
-  const size = values.tamano;
-  const image = values.imagen ? URL.createObjectURL(values.imagen) : options.image;
-  if (!image) throw new Error("El producto necesita una imagen");
+const isUnit = (value: string): value is ProductUnitOption => PRODUCT_UNITS.some((unit) => unit.value === value);
+const isSize = (value: string | null): value is ProductSizeOption => PRODUCT_SIZES.some((size) => size.value === value);
+
+/** Producto de la API → el modelo que usan las vistas. */
+export function fromApi(api: ProductApi): Product {
+  const unit: ProductUnitOption = isUnit(api.unidad_medida) ? api.unidad_medida : "PZ";
+  const info = UNIT_INFO[unit];
+  const size = isSize(api.tamano) ? api.tamano : null;
 
   return {
-    id: options.id ?? crypto.randomUUID(),
-    categoria: values.categoria as ProductCategoryOption,
-    category: unit.category,
-    name: values.nombre,
-    description: values.descripcion_producto ?? "",
-    sizeLabel: size ?? values.unidad_medida,
+    id: api.id_producto,
+    categoria: api.categoria,
+    category: info.category,
+    name: api.nombre,
+    description: api.descripcion_producto ?? "",
+    sizeLabel: size ?? unit,
     sizeDotColor: (size && SIZE_DOT_COLOR[size]) || DEFAULT_DOT_COLOR,
-    unitLabel: unit.label,
-    price: `$${values.precio_unitario.toLocaleString("es-MX", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`,
-    priceUnit: unit.priceUnit,
-    image,
+    unitLabel: info.label,
+    price: `$${api.precio_unitario.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    priceUnit: info.priceUnit,
+    image: api.imagen_url,
+    unit,
+    size,
+    priceValue: api.precio_unitario,
+    active: api.activo,
+    stock: api.stock_disponible ?? 0,
+    code: api.codigo_generado,
   };
 }
 
-
 export type ProductFormDefaults = {
   nombre: string;
-  categoria: ProductCategoryOption | null;
+  categoria: string | null;
   unidad_medida: ProductUnitOption | null;
   tamano: ProductSizeOption | null;
   precio_unitario: string;
@@ -67,15 +64,12 @@ export const EMPTY_FORM_DEFAULTS: ProductFormDefaults = {
 };
 
 export function toFormDefaults(product: Product): ProductFormDefaults {
-  const unit = product.unitLabel.split(" ")[0];
-  const size = product.sizeLabel;
-
   return {
     nombre: product.name,
-    categoria: product.categoria ?? null,
-    unidad_medida: PRODUCT_UNITS.some((u) => u.value === unit) ? (unit as ProductUnitOption) : null,
-    tamano: PRODUCT_SIZES.some((s) => s.value === size) ? (size as ProductSizeOption) : null,
-    precio_unitario: product.price.replace(/[^0-9.]/g, ""),
+    categoria: product.categoria || null,
+    unidad_medida: product.unit,
+    tamano: product.size,
+    precio_unitario: String(product.priceValue),
     descripcion_producto: product.description,
   };
 }

@@ -6,8 +6,10 @@ export type BillingState =
   | "ANTICIPO_PENDIENTE"
   | "ANTICIPO_POR_CONFIRMAR"
   | "PENDIENTE_LIQUIDAR"
-  | "PAGADO";
-export type PaymentTab = "todos" | "anticipos_por_confirmar" | "pendiente_liquidar" | "pagados";
+  | "PAGADO"
+  | "REEMBOLSO_PENDIENTE"
+  | "REEMBOLSADO";
+export type PaymentTab = "todos" | "anticipos_por_confirmar" | "pendiente_liquidar" | "pagados" | "reembolsos";
 
 export type Payment = {
   type: PaymentType;
@@ -16,6 +18,8 @@ export type Payment = {
   method?: PaymentMethod;
   reference: string;
   proofName?: string;
+  proofUrl?: string;
+  refundProofUrl?: string;
   proofAt?: string;
   paidAt?: string;
   rejectionReason?: string;
@@ -30,6 +34,8 @@ export type CollectionOrder = {
   total: number;
   deliveryDate?: string;
   payments: Payment[];
+  billing: BillingState;
+  actions: { validate: boolean; reject: boolean; settle: boolean; refund: boolean };
 };
 
 export type PaymentTabInfo = {

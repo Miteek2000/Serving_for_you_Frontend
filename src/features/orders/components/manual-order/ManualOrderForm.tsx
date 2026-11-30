@@ -1,4 +1,5 @@
-import { Calendar, Plus, Store, Trash2 } from "lucide-react";
+import { MapPin, Plus, Store, Trash2 } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
@@ -11,8 +12,14 @@ const INPUT =
 const ICON = "pointer-events-none absolute top-1/2 size-[15px] -translate-y-1/2 text-placeholder";
 const REQUIRED = <span className="text-[#ba1a1a]">*</span>;
 
-export function ManualOrderForm({ onSaved }: { onSaved: () => void }) {
-  const form = useManualOrderForm(onSaved);
+export function ManualOrderForm({
+  onSaved,
+  onPendingChange,
+}: {
+  onSaved: () => void;
+  onPendingChange?: (pending: boolean) => void;
+}) {
+  const form = useManualOrderForm(onSaved, onPendingChange);
   const { errors } = form;
 
   return (
@@ -20,46 +27,73 @@ export function ManualOrderForm({ onSaved }: { onSaved: () => void }) {
       id={MANUAL_ORDER_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
-      className="flex w-full flex-col items-start gap-6 overflow-auto px-8 pb-6 pt-8"
+      className="flex w-full flex-col items-start gap-6 overflow-auto px-4 pb-6 pt-6 sm:px-8 sm:pt-8"
     >
-      <div className="grid w-full grid-cols-2 items-start gap-4">
+      <label className="flex w-full cursor-pointer items-center gap-2 text-[12px] font-semibold leading-[16px] text-ink">
+        <input
+          type="checkbox"
+          checked={form.counter}
+          onChange={(event) => form.toggleCounter(event.target.checked)}
+          className="size-[16px] accent-[#903f00]"
+        />
+        Venta en mostrador (cobro único, se entrega en el momento)
+      </label>
+
+      <div className="grid w-full grid-cols-1 items-start gap-4 sm:grid-cols-2">
         <div className="flex flex-col items-start gap-1">
-          <label htmlFor="cliente" className={LABEL}>
-            {"Cliente "}
-            {REQUIRED}
+          <label htmlFor="correo" className={LABEL}>
+            {form.counter ? "Correo del cliente (opcional)" : "Correo del cliente "}
+            {!form.counter && REQUIRED}
           </label>
           <div className="relative w-full">
             <Store className={`${ICON} left-[14px]`} aria-hidden />
             <input
-              id="cliente"
-              name="cliente"
-              maxLength={120}
-              placeholder="Nombre del cliente o negocio"
-              onChange={() => form.clearError("cliente")}
-              className={`${INPUT} pl-9 pr-4 ${errors.cliente ? INVALID : ""}`}
+              id="correo"
+              name="correo"
+              type="email"
+              maxLength={254}
+              placeholder="cliente@correo.com"
+              onChange={() => form.clearError("correo")}
+              className={`${INPUT} pl-9 pr-4 ${errors.correo ? INVALID : ""}`}
             />
           </div>
-          <FieldMessage message={errors.cliente} />
+          <FieldMessage message={errors.correo} />
         </div>
 
-        <div className="flex flex-col items-start gap-1">
-          <label htmlFor="fecha_entrega" className={LABEL}>
-            {"Fecha de entrega en el local "}
-            {REQUIRED}
-          </label>
-          <div className="relative w-full">
-            <Calendar className={`${ICON} left-[14px]`} aria-hidden />
-            <input
-              id="fecha_entrega"
-              name="fecha_entrega"
-              type="date"
-              min={form.today}
-              onChange={() => form.clearError("fecha_entrega")}
-              className={`${INPUT} pl-9 pr-4 ${errors.fecha_entrega ? INVALID : ""}`}
-            />
+        {form.counter ? (
+          <FormSelect
+            label="Método de pago"
+            name="metodo"
+            placeholder="Selecciona cómo pagó"
+            options={[
+              { value: "EFECTIVO", label: "Efectivo" },
+              { value: "TRANSFERENCIA", label: "Transferencia" },
+            ]}
+            value={form.metodo}
+            onChange={form.selectMetodo}
+            triggerClassName="h-[44px] px-4 text-[14px]"
+            error={errors.metodo}
+          />
+        ) : (
+          <div className="flex flex-col items-start gap-1">
+            <label htmlFor="direccion" className={LABEL}>
+              {"Dirección de entrega "}
+              {REQUIRED}
+            </label>
+            <div className="relative w-full">
+              <MapPin className={`${ICON} left-[14px]`} aria-hidden />
+              <input
+                id="direccion"
+                name="direccion"
+                maxLength={500}
+                placeholder="Calle, número, colonia y ciudad"
+                onChange={() => form.clearError("direccion")}
+                className={`${INPUT} pl-9 pr-4 ${errors.direccion ? INVALID : ""}`}
+              />
+            </div>
+            <FieldMessage message={errors.direccion} />
           </div>
-          <FieldMessage message={errors.fecha_entrega} />
-        </div>
+        )}
       </div>
 
       <div className="flex w-full flex-col items-start gap-2">
@@ -68,7 +102,7 @@ export function ManualOrderForm({ onSaved }: { onSaved: () => void }) {
           {REQUIRED}
         </p>
 
-        <div className="grid w-full grid-cols-[minmax(0,1fr)_120px_auto] items-start gap-2">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)_88px_auto] sm:grid-cols-[minmax(0,1fr)_120px_auto] items-start gap-2">
           <FormSelect
             label="Producto"
             name="id_producto"
@@ -140,6 +174,7 @@ export function ManualOrderForm({ onSaved }: { onSaved: () => void }) {
         )}
         <FieldMessage message={errors.lineas} />
       </div>
+      <FormAlert message={form.formError} />
     </form>
   );
 }

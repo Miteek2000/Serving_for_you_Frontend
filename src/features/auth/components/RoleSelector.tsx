@@ -29,7 +29,7 @@ export function RoleSelector({ value: selected, onChange }: RoleSelectorProps) {
       <p className="w-full text-[16px] font-normal uppercase leading-[24px] tracking-[0.8px] text-ink-muted">
         TIPO DE MEMBRESÍA OPERATIVA
       </p>
-      <div className="flex w-full items-start gap-4">
+      <div className="flex w-full flex-col items-stretch gap-4 sm:flex-row sm:items-start">
         {ROLES.map((role) => {
           const isSelected = role.id === selected;
           const Icon = role.icon;
@@ -39,7 +39,7 @@ export function RoleSelector({ value: selected, onChange }: RoleSelectorProps) {
               type="button"
               onClick={() => onChange(role.id)}
               aria-pressed={isSelected}
-              className={`flex flex-1 flex-col items-start rounded-lg border border-solid p-[21px] text-left drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] ${
+              className={`flex flex-1 flex-col items-start rounded-lg border border-solid p-4 sm:p-[21px] text-left drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] ${
                 isSelected
                   ? "border-[rgba(144,63,0,0.2)] bg-surface-low"
                   : "border-[rgba(221,193,179,0.4)] bg-white"
@@ -53,7 +53,7 @@ export function RoleSelector({ value: selected, onChange }: RoleSelectorProps) {
                     aria-hidden
                   />
                   <span
-                    className={`whitespace-nowrap text-[16px] font-semibold leading-[24px] ${
+                    className={`text-[16px] font-semibold leading-[24px] ${
                       isSelected ? "text-brand" : "text-ink"
                     }`}
                   >

@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useAvatar } from "@/shared/lib/avatar-store";
 
-type AvatarProps = { name: string; size?: number; className?: string };
+type AvatarProps = { name: string; src?: string | null; size?: number; className?: string };
 
 const initialsOf = (name: string) =>
   name
@@ -13,9 +12,9 @@ const initialsOf = (name: string) =>
     .map((part) => part[0]?.toUpperCase())
     .join("");
 
-/** Foto de perfil subida en el registro; si no hay, muestra las iniciales. */
-export function Avatar({ name, size = 36, className = "" }: AvatarProps) {
-  const photo = useAvatar();
+/** Foto o logo del perfil (imagen_url de la API); si no hay, muestra las iniciales. */
+export function Avatar({ name, src, size = 36, className = "" }: AvatarProps) {
+  const photo = src;
   return (
     <div
       style={{ width: size, height: size }}

@@ -5,7 +5,6 @@ import { ClientShell } from "@/shared/layout/ClientShell";
 import type { ClientNavKey } from "@/shared/layout/ClientHeader";
 import { formatMoney } from "@/shared/lib/money";
 import { useClientPortal } from "../context/ClientPortalProvider";
-import { STORE_PRODUCTS } from "../data/products";
 import { linesTotal } from "../services/cart.rules";
 
 type ClientFrameProps = { active: ClientNavKey; hideCart?: boolean; children: ReactNode };
@@ -27,7 +26,6 @@ export function ClientFrame({ active, hideCart = false, children }: ClientFrameP
     <ClientShell
       active={active}
       user={profile}
-      catalogCount={STORE_PRODUCTS.length}
       shippingCount={inRoute}
       cart={cartInfo}
     >

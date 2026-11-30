@@ -11,8 +11,8 @@ export function BatchPagination({ page, totalPages, onPageChange }: BatchPaginat
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
-    <div className="flex w-full items-center justify-end bg-surface-low p-6">
-      <div className="flex items-center gap-1">
+    <div className="flex w-full items-center justify-center bg-surface-low p-4 sm:justify-end sm:p-6">
+      <div className="flex flex-wrap items-center justify-center gap-1">
         <button
           type="button"
           disabled={page === 1}

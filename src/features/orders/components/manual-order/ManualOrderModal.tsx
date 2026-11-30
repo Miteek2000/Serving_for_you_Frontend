@@ -14,7 +14,9 @@ export function ManualOrderModal() {
 
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
-  const [isPending, startTransition] = useTransition();
+  const [isTransitioning, startTransition] = useTransition();
+  const [saving, setSaving] = useState(false);
+  const isPending = isTransitioning || saving;
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
@@ -26,17 +28,17 @@ export function ManualOrderModal() {
   return (
     <ModalBackdrop className="bg-[rgba(57,46,44,0.6)] p-4 backdrop-blur-[12px]">
       <div className="animate-modal-card motion-reduce:animate-none flex max-h-[92vh] min-w-px max-w-[672px] flex-1 flex-col items-start overflow-clip rounded-2xl bg-white shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)]">
-        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-8 pb-6 pt-8">
+        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-8">
           <div className="flex items-center gap-4">
             <div className="flex size-[48px] shrink-0 items-center justify-center rounded-lg bg-[#ffdbca] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
               <Store className="size-[18px] text-brand" strokeWidth={2} aria-hidden />
             </div>
             <div className="flex flex-col">
-              <h2 className="whitespace-nowrap text-[24px] font-bold leading-[32px] tracking-[-0.6px] text-ink">
+              <h2 className="text-[20px] sm:text-[24px] font-bold leading-[32px] tracking-[-0.6px] text-ink">
                 Generar Orden Manual
               </h2>
               <p className="text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink-muted">
-                Entrega directa en el local · sin envío
+                Pedido a nombre de un cliente registrado
               </p>
             </div>
           </div>
@@ -50,9 +52,9 @@ export function ManualOrderModal() {
           </Link>
         </div>
 
-        <ManualOrderForm key={formKey} onSaved={handleSaved} />
+        <ManualOrderForm key={formKey} onSaved={handleSaved} onPendingChange={setSaving} />
 
-        <div className="flex w-full shrink-0 items-center justify-end gap-2 px-8 pb-8">
+        <div className="flex w-full shrink-0 items-center justify-end gap-2 px-4 pb-5 sm:px-8 sm:pb-8">
           <Link
             href={"/pedidos" as Route}
             onClick={resetForm}

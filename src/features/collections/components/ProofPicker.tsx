@@ -17,7 +17,7 @@ export function ProofPicker({ file, onChange, error }: ProofPickerProps) {
           <span className="text-[#ba1a1a]">*</span>
         </span>
         <span className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
-          PDF, PNG, JPG hasta 5MB
+          PNG o JPG hasta 5MB
         </span>
       </div>
 
@@ -53,7 +53,7 @@ export function ProofPicker({ file, onChange, error }: ProofPickerProps) {
           Adjuntar comprobante
           <input
             type="file"
-            accept=".pdf,.png,.jpg,.jpeg"
+            accept=".png,.jpg,.jpeg"
             className="sr-only"
             onChange={(event) => onChange(event.target.files?.[0] ?? null)}
           />

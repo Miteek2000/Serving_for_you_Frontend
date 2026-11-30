@@ -17,7 +17,7 @@ type MetricProps = {
 function Metric({ label, whole, decimals, wholeColor, decimalsColor, icon, iconBox, iconLeft }: MetricProps) {
   const absolute = iconLeft !== undefined;
   return (
-    <article className="flex min-w-px flex-1 flex-col items-start overflow-clip rounded-lg bg-white p-6 card-raised">
+    <article className="flex min-w-px flex-1 flex-col items-start overflow-clip rounded-lg bg-white p-4 card-raised sm:p-6">
       <div
         className={`relative w-full ${absolute ? "h-[76px]" : "flex items-start justify-between"}`}
       >
@@ -60,7 +60,7 @@ export function CollectionMetrics({ summary }: { summary: CollectionSummary }) {
   const settled = splitMoney(summary.settledToday);
 
   return (
-    <section className="flex w-full items-start justify-center gap-6">
+    <section className="flex w-full flex-col items-stretch gap-4 lg:flex-row lg:items-start lg:justify-center lg:gap-6">
       <Metric
         label="TOTAL VENDIDO SEMANA"
         whole={sold.whole}

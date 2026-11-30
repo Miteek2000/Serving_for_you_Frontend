@@ -1,4 +1,5 @@
 import { CircleCheck, Clock } from "lucide-react";
+import { ProofLink } from "./ProofLink";
 import { formatMoney, formatStamp } from "../services/collection.format";
 import { advanceOf, advancePercent, billingState, finalOf } from "../services/collection.rules";
 import type { CollectionOrder, PaymentMethod } from "../types";
@@ -65,19 +66,19 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
   return (
     <>
       <div className="flex w-full flex-col gap-[6px]">
-        <div className="flex w-full items-center justify-between">
+        <div className="flex w-full flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-1">
             {advanceDone && !paid && (
               <CircleCheck className="size-[11.667px] text-[#065f46]" strokeWidth={2} aria-hidden />
             )}
-            <span className="whitespace-nowrap text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#065f46]">
+            <span className="text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#065f46] sm:whitespace-nowrap">
               {advanceLabel}
             </span>
           </div>
           <div className="flex items-center gap-1">
             {!paid && <Clock className="size-[11.667px] text-brand-accent" strokeWidth={2} aria-hidden />}
             <span
-              className={`whitespace-nowrap text-[11px] font-bold leading-[14px] tracking-[0.22px] ${
+              className={`text-[11px] font-bold leading-[14px] tracking-[0.22px] sm:whitespace-nowrap ${
                 paid ? "text-[#065f46]" : "text-brand-accent"
               }`}
             >
@@ -99,15 +100,15 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
         )}
       </div>
 
-      <div className="flex w-full items-start justify-center gap-4 pt-1">
+      <div className="flex w-full flex-col items-stretch justify-center gap-4 pt-1 sm:flex-row sm:items-start">
         <div
           className={`flex min-w-px flex-1 flex-col items-start gap-1 rounded-lg p-4 ${
             paid ? "bg-[rgba(236,253,245,0.5)]" : "bg-surface-low"
           }`}
         >
-          <div className="flex w-full items-center justify-between">
+          <div className="flex w-full flex-wrap items-center justify-between gap-1">
             <p
-              className={`whitespace-nowrap text-[11px] font-bold uppercase leading-[14px] tracking-[0.55px] ${
+              className={`text-[11px] font-bold uppercase leading-[14px] tracking-[0.55px] sm:whitespace-nowrap ${
                 paid ? "text-[#064e3b]" : "text-ink-muted"
               }`}
             >
@@ -126,6 +127,8 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
           <p className={`w-full text-[12px] leading-[16px] ${paid ? "text-[#065f46]" : "text-ink-muted"}`}>
             {advanceNote}
           </p>
+          <ProofLink url={advance?.proofUrl} />
+          <ProofLink url={advance?.refundProofUrl} label="Ver comprobante del reembolso" />
         </div>
 
         <div
@@ -133,9 +136,9 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
             paid ? "bg-[rgba(236,253,245,0.5)]" : "bg-[rgba(247,228,224,0.6)]"
           }`}
         >
-          <div className="flex w-full items-center justify-between">
+          <div className="flex w-full flex-wrap items-center justify-between gap-1">
             <p
-              className={`whitespace-nowrap text-[11px] font-bold uppercase leading-[14px] tracking-[0.55px] ${
+              className={`text-[11px] font-bold uppercase leading-[14px] tracking-[0.55px] sm:whitespace-nowrap ${
                 paid ? "text-[#064e3b]" : "text-ink-muted"
               }`}
             >
@@ -149,6 +152,7 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
             <Amount value={balanceAmount} color={paid ? "#231917" : "#903f00"} />
           </div>
           <p className="min-h-[16px] w-full text-[12px] font-medium leading-[16px] text-[#065f46]">{finalNote}</p>
+          <ProofLink url={final?.proofUrl} />
         </div>
       </div>
     </>

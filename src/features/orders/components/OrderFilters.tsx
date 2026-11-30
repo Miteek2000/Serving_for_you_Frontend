@@ -12,8 +12,8 @@ type OrderFiltersProps = {
 
 export function OrderFilters({ tabs, active, onChange, query, onQueryChange }: OrderFiltersProps) {
   return (
-    <section className="flex w-full items-center justify-between rounded-lg bg-white p-4 card-soft">
-      <div className="flex h-[32px] items-center gap-1">
+    <section className="flex w-full flex-col gap-3 rounded-lg bg-white p-4 card-soft lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-wrap items-center gap-1">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
           return (
@@ -29,7 +29,7 @@ export function OrderFilters({ tabs, active, onChange, query, onQueryChange }: O
           );
         })}
       </div>
-      <div className="relative w-[300px] shrink-0">
+      <div className="relative w-full shrink-0 lg:w-[300px]">
         <Search
           className="pointer-events-none absolute left-3 top-1/2 size-[13.5px] -translate-y-1/2 text-placeholder"
           aria-hidden

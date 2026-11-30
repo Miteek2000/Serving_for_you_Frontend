@@ -1,8 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import type { Route } from "next";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import { validateWithYup } from "@/shared/lib/validation";
 import type { FieldErrors } from "@/shared/lib/validation";
@@ -12,8 +10,7 @@ import { LOGIN_FIELD_ORDER, loginSchema } from "../schemas/login.schema";
 import { login } from "../services/auth.service";
 
 export function useLoginForm() {
-  const router = useRouter();
-  const [isNavigating, startTransition] = useTransition();
+  const [isNavigating, setNavigating] = useState(false);
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string>();
@@ -57,8 +54,10 @@ export function useLoginForm() {
       return;
     }
 
+    setNavigating(true);
+
     const next = safeNext(new URLSearchParams(window.location.search).get("next"));
-    startTransition(() => router.push((next ?? HOME_BY_ROLE[response.data.rol]) as Route));
+    window.location.assign(next ?? HOME_BY_ROLE[response.data.rol]);
   }
 
   return { errors, formError, clearError, submit, isPending: sending || isNavigating };

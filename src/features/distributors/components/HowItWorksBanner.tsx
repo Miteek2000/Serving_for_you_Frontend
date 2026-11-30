@@ -2,7 +2,7 @@ import { Network } from "lucide-react";
 
 export function HowItWorksBanner() {
   return (
-    <section className="flex w-full items-center gap-4 rounded-2xl bg-[#f7e4e0] p-8 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <section className="flex w-full items-center gap-4 rounded-2xl bg-[#f7e4e0] p-4 sm:p-8 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-accent drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
         <Network className="size-6 text-white" strokeWidth={1.75} aria-hidden />
       </span>

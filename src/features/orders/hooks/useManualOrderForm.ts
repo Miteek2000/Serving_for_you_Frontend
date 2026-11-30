@@ -2,27 +2,35 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Key } from "@heroui/react";
 import { useCatalog } from "@/features/catalog";
-import { useIsClient } from "@/shared/hooks/useIsClient";
+import { createCounterSale, createManualOrder } from "@/features/order-api";
 import { validateWithYup } from "@/shared/lib/validation";
 import type { FieldErrors } from "@/shared/lib/validation";
 import { useOrders } from "../context/OrdersProvider";
-import { manualLineSchema, manualOrderSchema } from "../schemas/manual-order.schema";
-import { todayInputValue } from "../services/order.dates";
-import { nextOrderId, toManualOrder } from "../services/manual-order.mapper";
-import type { ManualLine } from "../services/manual-order.mapper";
+import { counterSaleSchema, manualLineSchema, manualOrderSchema } from "../schemas/manual-order.schema";
 
-export function useManualOrderForm(onSaved: () => void) {
+type ManualLine = { productId: string; qty: number };
+
+const API_FIELDS: Record<string, string> = {
+  correo_cliente: "correo",
+  direccion_entrega: "direccion",
+  metodo: "metodo",
+  items: "lineas",
+};
+
+export function useManualOrderForm(onSaved: () => void, onPendingChange?: (pending: boolean) => void) {
   const { products } = useCatalog();
-  const { orders, addOrder } = useOrders();
-  const isClient = useIsClient();
+  const { addOrder } = useOrders();
 
+  const [counter, setCounter] = useState(false);
+  const [metodo, setMetodo] = useState<Key | null>(null);
   const [lines, setLines] = useState<ManualLine[]>([]);
   const [producto, setProducto] = useState<Key | null>(null);
   const [cantidad, setCantidad] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string>();
 
   const productOptions = products
-    .filter((product) => !lines.some((line) => line.productId === product.id))
+    .filter((product) => product.active && !lines.some((line) => line.productId === product.id))
     .map((product) => ({ value: product.id, label: product.name }));
 
   const detailed = lines.map((line) => ({
@@ -37,6 +45,17 @@ export function useManualOrderForm(onSaved: () => void) {
       delete next[field];
       return next;
     });
+  }
+
+  function toggleCounter(value: boolean) {
+    setCounter(value);
+    setErrors({});
+    setFormError(undefined);
+  }
+
+  function selectMetodo(value: Key | null) {
+    setMetodo(value);
+    clearError("metodo");
   }
 
   function selectProducto(value: Key | null) {
@@ -68,31 +87,48 @@ export function useManualOrderForm(onSaved: () => void) {
     setLines((current) => current.filter((line) => line.productId !== productId));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const correo = String(data.get("correo") ?? "").trim();
+    const direccion = String(data.get("direccion") ?? "").trim();
 
-    const result = validateWithYup(manualOrderSchema, {
-      cliente: data.get("cliente"),
-      fecha_entrega: data.get("fecha_entrega") || undefined,
-      lineas: lines,
-    });
+    const validation = counter
+      ? validateWithYup(counterSaleSchema, {
+          correo: correo || undefined,
+          metodo: metodo !== null ? String(metodo) : undefined,
+          lineas: lines,
+        })
+      : validateWithYup(manualOrderSchema, { correo, direccion, lineas: lines });
 
-    if (!result.ok) {
-      setErrors((current) => ({ ...current, ...result.errors }));
+    if (!validation.ok) {
+      setErrors((current) => ({ ...current, ...validation.errors }));
       return;
     }
 
     setErrors({});
-    addOrder(
-      toManualOrder({
-        id: nextOrderId(orders.map((order) => order.id)),
-        cliente: result.values.cliente,
-        fechaEntrega: result.values.fecha_entrega,
-        lines,
-        products,
-      }),
-    );
+    setFormError(undefined);
+    onPendingChange?.(true);
+    const items = lines.map((line) => ({ id_producto: line.productId, cantidad: line.qty }));
+    const result = counter
+      ? await createCounterSale({
+          correo_cliente: correo || null,
+          items,
+          metodo: String(metodo) as "EFECTIVO" | "TRANSFERENCIA",
+        })
+      : await createManualOrder({ correo_cliente: correo, direccion_entrega: direccion, items });
+    onPendingChange?.(false);
+
+    if (!result.ok) {
+      setFormError(result.message);
+      if (result.fields) {
+        const mapped: FieldErrors = {};
+        for (const [key, message] of Object.entries(result.fields)) mapped[API_FIELDS[key] ?? key] = message;
+        setErrors(mapped);
+      }
+      return;
+    }
+    addOrder(result.data);
     onSaved();
   }
 
@@ -105,8 +141,12 @@ export function useManualOrderForm(onSaved: () => void) {
     lines: detailed,
     addLine,
     removeLine,
-    today: isClient ? todayInputValue() : undefined,
+    counter,
+    toggleCounter,
+    metodo,
+    selectMetodo,
     errors,
+    formError,
     clearError,
     handleSubmit,
   };
