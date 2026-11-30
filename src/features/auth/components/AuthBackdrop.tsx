@@ -1,4 +1,4 @@
-import { Coffee, Cookie, Croissant, ShieldCheck, Snowflake, Truck, Wheat } from "lucide-react";
+import { Coffee, Cookie, Croissant, Wheat } from "lucide-react";
 import type { ReactNode } from "react";
 
 const DOTS = {
@@ -7,12 +7,6 @@ const DOTS = {
   maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
   WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
 } as const;
-
-const TRUST = [
-  { icon: ShieldCheck, label: "Operación segura" },
-  { icon: Truck, label: "Entregas programadas" },
-  { icon: Snowflake, label: "Cadena de frío" },
-];
 
 
 export function AuthBackdrop({ children }: { children: ReactNode }) {

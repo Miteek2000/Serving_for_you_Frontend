@@ -23,7 +23,7 @@ export function BatchForm({ onSaved, onPendingChange }: BatchFormProps) {
       id={CREATE_BATCH_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
-      className="flex w-full flex-col items-start gap-6 overflow-auto px-8 pb-6 pt-8"
+      className="flex w-full flex-col items-start gap-6 overflow-auto px-4 pb-6 pt-6 sm:px-8 sm:pt-8"
     >
       <FormSelect
         label="Producto de Repostería"
@@ -37,7 +37,7 @@ export function BatchForm({ onSaved, onPendingChange }: BatchFormProps) {
         error={errors.id_producto}
       />
 
-      <div className="grid w-full grid-cols-2 items-start gap-4">
+      <div className="grid w-full grid-cols-1 items-start gap-4 sm:grid-cols-2">
         <div className="flex flex-col items-start gap-1">
           <label htmlFor="codigo" className={LABEL}>
             {"Código de Lote (id_stock) "}

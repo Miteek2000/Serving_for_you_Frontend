@@ -24,6 +24,8 @@ export function useAdvanceForm({ initialOrderId, initialMode, onDone }: Options)
   const [pedido, setPedido] = useState<Key | null>(initialOrderId ?? null);
   const [mode, setMode] = useState<AdvanceMode>(initialMode);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [pending, setPending] = useState(false);
+  const [formError, setFormError] = useState<string>();
 
   const reviewable = orders.filter((order) => actionsOf(order).reviewAdvance);
   const options = reviewable.map((order) => ({
@@ -49,12 +51,15 @@ export function useAdvanceForm({ initialOrderId, initialMode, onDone }: Options)
   function changeMode(next: AdvanceMode) {
     setMode(next);
     setErrors({});
+    setFormError(undefined);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     const data = new FormData(event.currentTarget);
     const id = pedido !== null ? String(pedido) : undefined;
+    let message: string | null = null;
 
     if (mode === "validate") {
       const result = validateWithYup(validateAdvanceSchema, {
@@ -65,7 +70,9 @@ export function useAdvanceForm({ initialOrderId, initialMode, onDone }: Options)
         setErrors(result.errors);
         return;
       }
-      confirmAdvance(result.values.id_pedido, result.values.fecha_entrega_estimada);
+      setPending(true);
+      setFormError(undefined);
+      message = await confirmAdvance(result.values.id_pedido, result.values.fecha_entrega_estimada);
     } else {
       const result = validateWithYup(rejectAdvanceSchema, {
         id_pedido: id,
@@ -75,7 +82,14 @@ export function useAdvanceForm({ initialOrderId, initialMode, onDone }: Options)
         setErrors(result.errors);
         return;
       }
-      declineAdvance(result.values.id_pedido, result.values.motivo);
+      setPending(true);
+      setFormError(undefined);
+      message = await declineAdvance(result.values.id_pedido, result.values.motivo);
+    }
+    setPending(false);
+    if (message) {
+      setFormError(message);
+      return;
     }
     onDone();
   }
@@ -90,6 +104,8 @@ export function useAdvanceForm({ initialOrderId, initialMode, onDone }: Options)
     mode,
     changeMode,
     errors,
+    pending,
+    formError,
     clearError,
     today: isClient ? todayInputValue() : undefined,
     handleSubmit,

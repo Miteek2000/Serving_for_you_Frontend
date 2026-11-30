@@ -1,4 +1,4 @@
-import { boolean, number, object, string } from "yup";
+import { array, boolean, number, object, string } from "yup";
 
 const UNIDADES = ["KG", "L", "PZ"];
 const TAMANOS = ["PEQUEÑO", "MEDIANO", "GRANDE"];
@@ -74,3 +74,50 @@ export const loteUpdateSchema = object({
   stock: number().integer().min(0).max(1_000_000).nullable().optional(),
   caducidad: string().nullable().optional().test("date", "Fecha no válida", validDate),
 });
+
+const METODOS = ["EFECTIVO", "TRANSFERENCIA"];
+const comprobanteUrl = string().url().max(2083);
+
+const pedidoItem = object({
+  id_producto: string().uuid().required(),
+  cantidad: number().integer().moreThan(0).max(10_000).required(),
+});
+
+const pedidoItems = array().of(pedidoItem.required()).min(1).max(50).required();
+
+export const pedidoCreateSchema = object({
+  id_distribuidor: string().uuid().required(),
+  direccion_entrega: string().trim().min(1).max(500).required(),
+  items: pedidoItems,
+});
+
+export const pedidoManualSchema = object({
+  correo_cliente: string().trim().lowercase().email().max(254).required(),
+  direccion_entrega: string().trim().min(1).max(500).required(),
+  items: pedidoItems,
+});
+
+export const pedidoManualCobroUnicoSchema = object({
+  correo_cliente: string().trim().lowercase().email().max(254).nullable().optional(),
+  direccion_entrega: string().trim().min(1).max(500).optional(),
+  items: pedidoItems,
+  metodo: string().oneOf(METODOS).required(),
+  comprobante_url: comprobanteUrl.nullable().optional(),
+});
+
+export const cancelarSchema = object({ motivo: string().trim().max(500).nullable().optional() });
+
+export const comprobanteSchema = object({ comprobante_url: comprobanteUrl.required() });
+
+export const validarAnticipoSchema = object({
+  fecha_entrega_estimada: string().required().test("date", "Fecha no válida", validDate),
+});
+
+export const rechazarAnticipoSchema = object({ motivo: string().trim().min(1).max(500).required() });
+
+export const liquidacionSchema = object({
+  metodo: string().oneOf(METODOS).required(),
+  comprobante_url: comprobanteUrl.nullable().optional(),
+});
+
+export const cancelarProveedorSchema = object({ motivo: string().trim().min(1).max(500).required() });

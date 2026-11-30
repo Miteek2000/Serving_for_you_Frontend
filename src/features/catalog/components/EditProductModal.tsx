@@ -17,7 +17,7 @@ const BACK_TO_CATALOG = "/catalogo" as Route;
 
 function ProductNotFound() {
   return (
-      <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-6 backdrop-blur-[2px]">
+      <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
         <div className="animate-modal-card motion-reduce:animate-none flex max-w-[420px] flex-1 flex-col items-center gap-4 rounded-lg bg-white p-8 text-center shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
           <h2 className="text-[20px] font-semibold leading-[28px] text-ink">No encontramos este producto</h2>
           <p className="text-[14px] leading-[20px] text-ink-muted">
@@ -40,7 +40,7 @@ export function EditProductModal({ productId }: { productId: string }) {
 
   if (loading) {
     return (
-      <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-6 backdrop-blur-[2px]">
+      <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
         <div role="status" className="flex flex-1 items-center justify-center gap-3 text-[14px] text-white">
           <Spinner size="sm" color="current" />
           Cargando producto…
@@ -69,7 +69,7 @@ function EditProductDialog({ product }: { product: Product }) {
 
 
   return (
-    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-6 backdrop-blur-[2px]">
+    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
       <div className="animate-modal-card motion-reduce:animate-none flex max-h-[942px] min-w-px max-w-[768px] flex-1 flex-col items-start overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
 
         <div className="flex w-full shrink-0 items-center justify-between bg-surface-low px-6 py-4">
@@ -96,8 +96,8 @@ function EditProductDialog({ product }: { product: Product }) {
             {actions.error}
           </p>
         )}
-        <div className="flex w-full shrink-0 items-center justify-between bg-surface-low px-6 py-4">
-          <div className="flex items-center gap-2">
+        <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-2 bg-surface-low px-4 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               href={BACK_TO_CATALOG}
               onClick={resetForm}
@@ -130,7 +130,7 @@ function EditProductDialog({ product }: { product: Product }) {
             disabled={busy}
             aria-busy={busy}
             form={EDIT_PRODUCT_FORM_ID}
-            className="text-white disabled:opacity-90 relative flex items-center justify-center gap-1 rounded-lg bg-brand-accent px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
+            className="text-white disabled:opacity-90 relative flex items-center justify-center gap-1 rounded-lg bg-brand-accent px-6 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
           >
             {busy ? <Spinner size="sm" color="current" /> : <Save className="size-[13.5px] text-white" strokeWidth={2} aria-hidden />}
             <span className="whitespace-pre text-center text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white">

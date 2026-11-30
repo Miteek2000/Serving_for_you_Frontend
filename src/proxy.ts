@@ -2,10 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { HOME_BY_ROLE, ROLE_COOKIE, SESSION_COOKIE, isTokenFresh } from "@/features/auth/lib/cookies";
 
-/**
- * Guardia de rutas (Next 16: proxy.ts reemplaza a middleware.ts).
- * Es una comodidad de navegación: la seguridad real la aplica la API con el token en cada petición.
- */
+
 const AUTH_PAGES = ["/iniciar-sesion", "/crear-cuenta"];
 const DISTRIBUIDOR_ONLY = ["/catalogo", "/pedidos", "/lotes", "/cobranza", "/datos-de-cobro"];
 const CLIENTE_ONLY = ["/distribuidores", "/mis-pedidos"];
@@ -17,6 +14,11 @@ export function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const role = request.cookies.get(ROLE_COOKIE)?.value;
   const loggedIn = isTokenFresh(token) && (role === "cliente" || role === "distribuidor");
+
+  if (pathname === "/") {
+    const target = loggedIn ? HOME_BY_ROLE[role as "cliente" | "distribuidor"] : "/iniciar-sesion";
+    return NextResponse.redirect(new URL(target, request.url));
+  }
 
   if (matches(pathname, AUTH_PAGES)) {
     return loggedIn ? NextResponse.redirect(new URL(HOME_BY_ROLE[role as "cliente" | "distribuidor"], request.url)) : NextResponse.next();

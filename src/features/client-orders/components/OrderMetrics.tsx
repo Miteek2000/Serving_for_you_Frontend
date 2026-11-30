@@ -6,7 +6,7 @@ type OrderMetricsProps = { inRoute: number; assembling: number; balanceToday: nu
 
 function Metric({ label, value, icon, tone }: { label: string; value: string; icon: ReactNode; tone: string }) {
   return (
-    <article className="flex min-w-px flex-1 items-center gap-4 rounded-2xl bg-white p-6 card-raised">
+    <article className="flex min-w-px flex-1 items-center gap-4 rounded-2xl bg-white p-4 card-raised sm:p-6">
       <span className={`flex size-12 items-center justify-center rounded-lg ${tone}`}>{icon}</span>
       <div className="flex flex-col">
         <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.275px] text-ink-muted">{label}</p>
@@ -20,7 +20,7 @@ const pedidos = (count: number) => `${count} ${count === 1 ? "Pedido" : "Pedidos
 
 export function OrderMetrics({ inRoute, assembling, balanceToday }: OrderMetricsProps) {
   return (
-    <section className="flex w-full gap-4">
+    <section className="flex w-full flex-col gap-4 md:flex-row">
       <Metric
         label="EN RUTA"
         value={pedidos(inRoute)}

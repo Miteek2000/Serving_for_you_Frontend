@@ -1,6 +1,8 @@
 "use client";
 
+import { Spinner } from "@heroui/react";
 import { X } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { advanceAmount, advancePaid } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
 import { FieldMessage } from "@/shared/components/FieldMessage";
@@ -17,8 +19,8 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
   const form = useCancelForm(order.id, onClose);
 
   return (
-    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-6 backdrop-blur-[2px]">
-      <div className="animate-modal-card motion-reduce:animate-none flex w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
+    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
+      <div className="animate-modal-card motion-reduce:animate-none flex max-h-[92vh] w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
         <div className="flex items-center justify-between bg-surface-low px-6 py-4">
           <h2 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">{`Cancelar pedido ${order.id}`}</h2>
           <button
@@ -31,10 +33,10 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
           </button>
         </div>
 
-        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex flex-col items-start gap-2 p-6">
+        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex min-h-0 flex-col items-start gap-2 overflow-y-auto p-6">
           <p className="pb-2 text-[14px] leading-5 text-ink-muted">
             {advancePaid(order)
-              ? `Al cancelar, el anticipo de ${formatMoney(advanceAmount(order))} MXN no es reembolsable.`
+              ? `Al cancelar, el distribuidor te devolverá el anticipo de ${formatMoney(advanceAmount(order))} MXN.`
               : "Aún no se confirma tu anticipo, así que no habrá ningún cargo."}
           </p>
           <label htmlFor="motivo-cliente" className={`w-full ${LABEL}`}>
@@ -52,6 +54,7 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
             }`}
           />
           <FieldMessage message={form.error} />
+          <FormAlert message={form.formError} />
         </form>
 
         <div className="flex items-center justify-between bg-surface-low px-6 py-4">
@@ -65,8 +68,10 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
           <button
             type="submit"
             form={FORM_ID}
-            className="rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
+            disabled={form.pending}
+            className="flex items-center gap-2 rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
           >
+            {form.pending && <Spinner size="sm" color="current" />}
             Cancelar Pedido
           </button>
         </div>

@@ -27,16 +27,16 @@ export function ProductForm({ product, onSaved, onPendingChange }: ProductFormPr
       id={product ? EDIT_PRODUCT_FORM_ID : CREATE_PRODUCT_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
-      className="flex w-full flex-col items-start gap-6 overflow-auto p-6"
+      className="flex w-full flex-col items-start gap-6 overflow-auto p-4 sm:p-6"
     >
-      <div className="grid w-full grid-cols-12 gap-4">
+      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-12">
         <PhotoDropzone
           error={errors.imagen}
           onChange={form.changeImage}
           initialImage={product?.image}
         />
 
-        <div className="col-span-7 flex flex-col items-start gap-[11px] self-start">
+        <div className="flex w-full flex-col md:col-span-7 items-start gap-[11px] self-start">
           <div className="flex w-full flex-col items-start">
             <label htmlFor="nombre" className={`w-full pb-1 ${LABEL}`}>
               {"Nombre Comercial del Producto "}

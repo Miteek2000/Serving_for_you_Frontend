@@ -1,7 +1,7 @@
 import { mixed, object, string } from "yup";
 import { todayInputValue } from "../services/collection.format";
 
-export const PROOF_TYPES = ["application/pdf", "image/png", "image/jpeg"];
+export const PROOF_TYPES = ["image/png", "image/jpeg"];
 export const PROOF_MAX_BYTES = 5 * 1024 * 1024;
 
 const pedido = string().required("Selecciona el pedido");
@@ -28,7 +28,7 @@ export const settleSchema = object({
     then: (schema) =>
       schema
         .required("Adjunta el comprobante de la transferencia")
-        .test("type", "Solo PDF, PNG o JPG", (file) => !file || PROOF_TYPES.includes(file.type))
+        .test("type", "Solo PNG o JPG", (file) => !file || PROOF_TYPES.includes(file.type))
         .test("size", "El archivo no debe pasar de 5 MB", (file) => !file || file.size <= PROOF_MAX_BYTES),
   }),
 });

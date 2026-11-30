@@ -1,6 +1,7 @@
 "use client";
 
 import { Banknote, CircleCheck, Landmark, Paperclip, X } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
@@ -178,6 +179,7 @@ export function AdvanceModal({ initialOrderId, initialMode, onClose }: AdvanceMo
               <FieldMessage message={errors.fecha_entrega_estimada} />
             </div>
           )}
+          <FormAlert message={form.formError} />
         </form>
 
         <div className="flex w-full shrink-0 items-center justify-between bg-surface-low px-6 py-4">
@@ -199,12 +201,13 @@ export function AdvanceModal({ initialOrderId, initialMode, onClose }: AdvanceMo
             <button
               type="submit"
               form={FORM_ID}
+              disabled={form.pending}
               className={`flex items-center gap-2 rounded-lg px-6 py-[10px] text-[12px] font-bold leading-[16px] tracking-[0.12px] text-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97] ${
                 rejecting ? "bg-[#ba1a1a]" : "bg-brand"
-              }`}
+              } disabled:cursor-not-allowed disabled:opacity-60`}
             >
               <CircleCheck className="size-[15px]" strokeWidth={1.75} aria-hidden />
-              {rejecting ? "Rechazar Anticipo" : "Confirmar"}
+              {form.pending ? "Guardando…" : rejecting ? "Rechazar Anticipo" : "Confirmar"}
             </button>
           </div>
         </div>

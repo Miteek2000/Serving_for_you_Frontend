@@ -15,5 +15,3 @@ export const BANKS = [
 ] as const;
 
 export const BANK_OPTIONS = BANKS.map((bank) => ({ value: bank, label: bank }));
-
-export const OWN_DISTRIBUTOR_ID = "dist-madrilena";

@@ -1,19 +1,30 @@
-import { Search } from "lucide-react";
+"use client";
+
+import { Menu, Search } from "lucide-react";
 import { UserMenu } from "@/features/auth";
 
 type TopbarProps = {
   searchPlaceholder?: string;
   sidebarWidth: 256 | 288;
   compact?: boolean;
+  onMenu: () => void;
 };
 
-const LEFT_CLASS = { 256: "left-[256px]", 288: "left-[288px]" } as const;
+const LEFT_CLASS = { 256: "lg:left-[256px]", 288: "lg:left-[288px]" } as const;
 
-export function Topbar({ searchPlaceholder, sidebarWidth, compact = false }: TopbarProps) {
+export function Topbar({ searchPlaceholder, sidebarWidth, compact = false, onMenu }: TopbarProps) {
   return (
     <header
-      className={`fixed right-0 top-0 z-20 flex ${compact ? "h-[40px]" : "h-[64px]"} items-center bg-[rgba(255,248,246,0.9)] px-6 shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)] backdrop-blur-[12px] ${LEFT_CLASS[sidebarWidth]}`}
+      className={`fixed left-0 right-0 top-0 z-20 flex ${compact ? "h-[56px] lg:h-[40px]" : "h-[64px]"} items-center gap-3 bg-[rgba(255,248,246,0.9)] px-4 sm:px-6 shadow-[0px_1px_8px_0px_rgba(0,0,0,0.04)] backdrop-blur-[12px] ${LEFT_CLASS[sidebarWidth]}`}
     >
+      <button
+        type="button"
+        onClick={onMenu}
+        aria-label="Abrir menú"
+        className="flex size-10 shrink-0 items-center justify-center rounded-lg text-ink transition-colors hover:bg-surface-high lg:hidden"
+      >
+        <Menu className="size-5" strokeWidth={2} aria-hidden />
+      </button>
       {searchPlaceholder && (
         <div className="relative min-w-px max-w-[576px] flex-1">
           <Search
@@ -28,7 +39,7 @@ export function Topbar({ searchPlaceholder, sidebarWidth, compact = false }: Top
           />
         </div>
       )}
-      <div className="ml-auto">
+      <div className="ml-auto min-w-0">
         <UserMenu />
       </div>
     </header>

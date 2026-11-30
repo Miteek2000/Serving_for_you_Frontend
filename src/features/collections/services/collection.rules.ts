@@ -1,4 +1,4 @@
-import type { BillingState, CollectionOrder, CollectionSummary, Payment, PaymentTab } from "../types";
+import type { BillingState, CollectionOrder, Payment, PaymentTab } from "../types";
 
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
@@ -19,52 +19,25 @@ export function advancePercent(order: CollectionOrder) {
   return advance && order.total ? Math.round((advance.amount / order.total) * 100) : 0;
 }
 
-export function billingState(order: CollectionOrder): BillingState {
-  const advance = advanceOf(order);
-  if (!advance || advance.status === "PENDIENTE" || advance.status === "RECHAZADO") return "ANTICIPO_PENDIENTE";
-  if (advance.status === "POR_VALIDAR") return "ANTICIPO_POR_CONFIRMAR";
-  return balanceOf(order) > 0 ? "PENDIENTE_LIQUIDAR" : "PAGADO";
-}
+export const billingState = (order: CollectionOrder): BillingState => order.billing;
 
 export function actionsOf(order: CollectionOrder) {
-  const state = billingState(order);
   return {
-    reviewAdvance: state === "ANTICIPO_POR_CONFIRMAR",
-    settle: state === "PENDIENTE_LIQUIDAR" && (order.stage === "EN_ENVIO" || order.stage === "ENTREGADO"),
+    reviewAdvance: order.actions.validate || order.actions.reject,
+    settle: order.actions.settle,
+    refund: order.actions.refund,
   };
 }
 
-const TAB_STATE: Record<Exclude<PaymentTab, "todos">, BillingState> = {
-  anticipos_por_confirmar: "ANTICIPO_POR_CONFIRMAR",
-  pendiente_liquidar: "PENDIENTE_LIQUIDAR",
-  pagados: "PAGADO",
+const TAB_STATES: Record<Exclude<PaymentTab, "todos">, BillingState[]> = {
+  anticipos_por_confirmar: ["ANTICIPO_POR_CONFIRMAR"],
+  pendiente_liquidar: ["PENDIENTE_LIQUIDAR"],
+  pagados: ["PAGADO"],
+  reembolsos: ["REEMBOLSO_PENDIENTE", "REEMBOLSADO"],
 };
 
 export const matchesTab = (order: CollectionOrder, tab: PaymentTab) =>
-  tab === "todos" || billingState(order) === TAB_STATE[tab];
+  tab === "todos" || TAB_STATES[tab].includes(billingState(order));
 
 export const searchText = (order: CollectionOrder) =>
   [order.folio, order.storeName, order.branch, ...order.payments.map((payment) => payment.reference)].join(" ");
-
-export function summarize(orders: CollectionOrder[], today?: string): CollectionSummary {
-  const active = orders.filter((order) => order.stage !== "CANCELADO");
-  const payments = active.flatMap((order) => order.payments);
-
-  return {
-    totalSold: sum(active.map((order) => order.total)),
-    advancesCollected: sum(
-      payments.filter((p) => p.type === "ANTICIPO" && p.status === "CONFIRMADO").map((p) => p.amount),
-    ),
-    pendingBalances: sum(
-      active.filter((order) => billingState(order) === "PENDIENTE_LIQUIDAR").map((order) => balanceOf(order)),
-    ),
-        settledToday: sum(
-      payments
-        .filter(
-          (p) =>
-            !!today && p.type === "FINAL" && p.status === "CONFIRMADO" && p.paidAt?.startsWith(today),
-        )
-        .map((p) => p.amount),
-    ),
-  };
-}

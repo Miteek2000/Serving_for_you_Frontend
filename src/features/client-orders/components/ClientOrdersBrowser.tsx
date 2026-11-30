@@ -1,10 +1,11 @@
 "use client";
 
-import { ClipboardList, Store } from "lucide-react";
+import { ClipboardList, SearchX, Store } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
 import { useState, useTransition } from "react";
 import { EmptyState } from "@/shared/components/EmptyState";
+import { LoadingRegion, Skeleton, SkeletonCard } from "@/shared/components/Skeleton";
 import { summarize, useClientPortal } from "@/features/client-portal";
 import { useOrderTabs } from "../hooks/useOrderTabs";
 import { CancelModal } from "./CancelModal";
@@ -32,7 +33,7 @@ const EMPTY = {
 } as const;
 
 export function ClientOrdersBrowser() {
-  const { orders } = useClientPortal();
+  const { orders, ordersLoading, ordersError, reloadOrders } = useClientPortal();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const goToDistributors = () => startTransition(() => router.push("/distribuidores" as Route));
@@ -46,12 +47,12 @@ export function ClientOrdersBrowser() {
 
   return (
     <>
-      <div className="flex w-full items-end justify-between gap-6">
+      <div className="flex w-full flex-col items-start justify-between gap-4 lg:flex-row lg:items-end lg:gap-6">
         <div className="flex max-w-[672px] flex-col gap-1">
-          <h1 className="text-[32px] font-bold leading-10 tracking-[-0.8px] text-ink">
+          <h1 className="text-[24px] font-bold leading-8 tracking-[-0.8px] text-ink sm:text-[32px] sm:leading-10">
             Mis Pedidos y Monitoreo de Entregas
           </h1>
-          <p className="text-[16px] leading-6 text-ink-muted">
+          <p className="text-[14px] leading-[22px] text-ink-muted sm:text-[16px] sm:leading-6">
             Consulta la preparación, tránsito de repartidores y estado de anticipos/liquidación.
           </p>
         </div>
@@ -60,8 +61,25 @@ export function ClientOrdersBrowser() {
 
       <OrderMetrics inRoute={summary.inRoute} assembling={summary.assembling} balanceToday={summary.balanceToday} />
 
-      <div className="flex w-full flex-col gap-8">
-        {visible.length > 0 ? (
+      <div className="flex w-full flex-col gap-6 sm:gap-8">
+        {ordersLoading && orders.length === 0 ? (
+          <LoadingRegion label="Cargando tus pedidos" className="flex w-full flex-col gap-6">
+            {Array.from({ length: 2 }, (_, index) => (
+              <SkeletonCard key={index} className="flex flex-col gap-4 rounded-3xl p-6">
+                <Skeleton className="h-8 w-[40%]" />
+                <Skeleton className="h-[96px] w-full rounded-2xl" />
+                <Skeleton className="h-[160px] w-full rounded-2xl" />
+              </SkeletonCard>
+            ))}
+          </LoadingRegion>
+        ) : ordersError ? (
+          <EmptyState
+            icon={SearchX}
+            title="No pudimos cargar tus pedidos"
+            description={ordersError}
+            action={{ label: "Reintentar", onPress: reloadOrders }}
+          />
+        ) : visible.length > 0 ? (
           visible.map((order) => (
             <ClientOrderCard
               key={order.id}

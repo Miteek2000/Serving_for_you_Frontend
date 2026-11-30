@@ -79,12 +79,15 @@ export async function forwardAuthed(request: Request, options: ForwardOptions) {
 }
 
 /** Sube una imagen (multipart: archivo) a POST /imagenes con un tipo fijo decidido por el servidor. */
-export async function handleTypedImageUpload(request: Request, tipo: "producto") {
+export async function handleTypedImageUpload(request: Request, tipo: "producto" | "comprobante") {
   if (!isSameOrigin(request)) return fail(403, "Solicitud no permitida.");
   const form = await request.formData().catch(() => null);
   const file = form?.get("archivo");
   if (!(file instanceof File) || !(await isAllowedImage(file))) {
     return fail(422, "Usa una imagen JPG, PNG o WebP de máximo 5 MB.", { imagen: "Usa una imagen JPG, PNG o WebP de máximo 5 MB." });
+  }
+  if (tipo === "comprobante" && file.type === "image/webp") {
+    return fail(422, "El comprobante debe ser JPG o PNG.", { imagen: "El comprobante debe ser JPG o PNG." });
   }
   const outgoing = new FormData();
   outgoing.append("tipo", tipo);
