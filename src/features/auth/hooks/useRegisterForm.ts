@@ -1,8 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import type { Route } from "next";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import { validateWithYup } from "@/shared/lib/validation";
 import type { FieldErrors } from "@/shared/lib/validation";
@@ -24,8 +22,7 @@ const API_FIELD_TO_FORM: Record<string, string> = {
 };
 
 export function useRegisterForm() {
-  const router = useRouter();
-  const [isNavigating, startTransition] = useTransition();
+  const [isNavigating, setNavigating] = useState(false);
   const [sending, setSending] = useState(false);
   const [role, setRoleState] = useState<RegisterRole>("cafeteria");
   const [imagen, setImagen] = useState<File | null>(null);
@@ -112,7 +109,8 @@ export function useRegisterForm() {
       return;
     }
 
-    startTransition(() => router.push((response.data.rol === "distribuidor" ? "/datos-de-cobro" : HOME_BY_ROLE.cliente) as Route));
+    setNavigating(true);
+    window.location.assign(response.data.rol === "distribuidor" ? "/datos-de-cobro" : HOME_BY_ROLE.cliente);
   }
 
   return { role, setRole, imagen, setImagen, errors, formError, clearError, submit, isPending: sending || isNavigating };

@@ -40,7 +40,7 @@ export function Topbar({ searchPlaceholder, sidebarWidth, compact = false, onMen
         </div>
       )}
       <div className="ml-auto min-w-0">
-        <UserMenu />
+        <UserMenu role="distribuidor" />
       </div>
     </header>
   );

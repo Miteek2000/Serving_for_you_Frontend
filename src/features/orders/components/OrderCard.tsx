@@ -82,8 +82,12 @@ function CardHead({ order }: { order: Order }) {
                 {"ENTREGADO "}
               </span>
             </span>
-            <span className="rounded-[2px] bg-[#d1fae5] px-2 py-[2px] text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#065f46]">
-              Pago: 100% Liquidado
+            <span
+              className={`rounded-[2px] px-2 py-[2px] text-[11px] font-bold leading-[14px] tracking-[0.22px] ${
+                order.settled ? "bg-[#d1fae5] text-[#065f46]" : "bg-[#fef3c7] text-[#92400e]"
+              }`}
+            >
+              {order.settled ? "Pago: 100% Liquidado" : "Pago: Pendiente de liquidar"}
             </span>
           </>
         )}
@@ -338,9 +342,9 @@ function ActionsColumn({ order, onRequestCancel, onRequestTotal }: ActionsColumn
         <div className="flex w-full flex-col gap-1">
           <p className={SECTION_LABEL}>LIQUIDACIÓN CONTABLE</p>
           <div className="flex w-full items-center gap-2 pt-1">
-            <span className="size-3 rounded-xl bg-[#059669]" />
+            <span className={`size-3 rounded-xl ${order.settled ? "bg-[#059669]" : "bg-[#d97706]"}`} />
             <span className="whitespace-nowrap text-[12px] font-bold leading-[16px] tracking-[0.12px] text-ink">
-              Cobro Liquidado
+              {order.settled ? "Cobro Liquidado" : "Liquidación pendiente"}
             </span>
           </div>
         </div>

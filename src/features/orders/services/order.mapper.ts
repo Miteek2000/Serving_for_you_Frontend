@@ -52,6 +52,7 @@ export function orderFromApi(pedido: PedidoApi): Order {
       deliver: pedido.acciones.confirmar_entrega,
       cancel: pedido.acciones.cancelar_proveedor,
     },
+    settled: pedido.estado_cobro === "PAGADO",
     status,
     storeName: pedido.cliente.nombre,
     branch: `Tel. ${pedido.cliente.telefono}`,

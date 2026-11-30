@@ -18,6 +18,7 @@ export type Order = {
   apiId: string;
   total: number;
   actions: OrderActions;
+  settled: boolean;
   status: OrderStatus;
   storeName: string;
   branch: string;

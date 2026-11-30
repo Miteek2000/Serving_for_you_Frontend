@@ -1,4 +1,5 @@
 import { CircleCheck, Clock } from "lucide-react";
+import { ProofLink } from "./ProofLink";
 import { formatMoney, formatStamp } from "../services/collection.format";
 import { advanceOf, advancePercent, billingState, finalOf } from "../services/collection.rules";
 import type { CollectionOrder, PaymentMethod } from "../types";
@@ -126,6 +127,8 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
           <p className={`w-full text-[12px] leading-[16px] ${paid ? "text-[#065f46]" : "text-ink-muted"}`}>
             {advanceNote}
           </p>
+          <ProofLink url={advance?.proofUrl} />
+          <ProofLink url={advance?.refundProofUrl} label="Ver comprobante del reembolso" />
         </div>
 
         <div
@@ -149,6 +152,7 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
             <Amount value={balanceAmount} color={paid ? "#231917" : "#903f00"} />
           </div>
           <p className="min-h-[16px] w-full text-[12px] font-medium leading-[16px] text-[#065f46]">{finalNote}</p>
+          <ProofLink url={final?.proofUrl} />
         </div>
       </div>
     </>

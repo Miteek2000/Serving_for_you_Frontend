@@ -19,6 +19,7 @@ export type Payment = {
   reference: string;
   proofName?: string;
   proofUrl?: string;
+  refundProofUrl?: string;
   proofAt?: string;
   paidAt?: string;
   rejectionReason?: string;
