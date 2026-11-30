@@ -16,14 +16,14 @@ export function PageHeader({ title, description, action }: PageHeaderProps) {
         <div className="absolute right-[-48px] top-[-96px] size-[384px] rounded-xl bg-[rgba(255,219,202,0.2)] blur-[32px]" />
         <div className="absolute left-[33.33%] right-[33.88%] top-[48px] h-[320px] rounded-xl bg-[rgba(254,215,203,0.25)] blur-[32px]" />
       </div>
-      <div className="relative flex items-end justify-between pt-1">
+      <div className="relative flex flex-col items-start justify-between gap-4 pt-1 sm:flex-row sm:items-end">
         <div className="flex max-w-[672px] flex-col items-start">
           <div className="h-[6px] w-full pb-2" />
-          <h1 className="whitespace-nowrap text-[32px] font-bold leading-[40px] tracking-[-0.8px] text-ink">
+          <h1 className="text-[24px] font-bold leading-[32px] tracking-[-0.8px] text-ink sm:text-[32px] sm:leading-[40px]">
             {title}
           </h1>
             {description && (
-            <p className="w-full pt-1 text-[16px] font-normal leading-[24px] text-ink-muted">{description}</p>
+            <p className="w-full pt-1 text-[14px] font-normal leading-[22px] text-ink-muted sm:text-[16px] sm:leading-[24px]">{description}</p>
           )}
         </div>
         {action}

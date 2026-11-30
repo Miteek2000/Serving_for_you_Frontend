@@ -15,11 +15,11 @@ const HEAD_CELL = "text-[11px] font-semibold uppercase leading-[14px] tracking-[
 function BatchRow({ batch }: { batch: Batch }) {
   const tone = TONE[batch.tone];
   return (
-    <div className="flex w-full items-start justify-center gap-8 py-6 pl-6 pr-4">
-      <div className="flex w-[126.23px] shrink-0 flex-col items-start">
+    <div className="flex w-full flex-col items-start gap-4 border-t border-surface-high px-4 py-5 first:border-t-0 lg:flex-row lg:justify-center lg:gap-8 lg:border-t-0 lg:py-6 lg:pl-6 lg:pr-4">
+      <div className="flex shrink-0 flex-col items-start lg:w-[126.23px]">
         <p className="w-full text-[14px] font-bold leading-[20px] text-ink">{batch.id}</p>
       </div>
-      <div className="flex w-[312.47px] shrink-0 items-center pl-2">
+      <div className="flex w-full shrink-0 items-center lg:w-[312.47px] lg:pl-2">
         <div className="flex min-w-0 flex-col items-start">
           <p className="whitespace-pre-line text-[16px] font-semibold leading-[20px] tracking-[-0.08px] text-ink">
             {batch.productName}
@@ -29,7 +29,7 @@ function BatchRow({ batch }: { batch: Batch }) {
           </p>
         </div>
       </div>
-      <div className="flex w-[164.72px] shrink-0 flex-col items-start gap-[6px]">
+      <div className="flex shrink-0 flex-col items-start gap-[6px] lg:w-[164.72px]">
         <span
           className={`whitespace-nowrap rounded-xl px-3 py-1 text-[11px] font-bold leading-[14px] tracking-[0.22px] ${tone.pill}`}
         >
@@ -39,7 +39,7 @@ function BatchRow({ batch }: { batch: Batch }) {
           {batch.expiryText}
         </p>
       </div>
-      <div className="flex w-[204.58px] shrink-0 flex-col items-start gap-[6px]">
+      <div className="flex w-full shrink-0 flex-col items-start gap-[6px] lg:w-[204.58px]">
         <div className="flex w-full items-start justify-between gap-2">
           <p className="whitespace-pre-line text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink">
             {batch.availableText}
@@ -71,7 +71,7 @@ export function BatchTable({ batches, page, totalPages, onPageChange, onClear }:
   return (
     <div className="flex w-full flex-col items-start overflow-clip rounded-lg bg-white card-soft">
       <div className="flex w-full flex-col items-start overflow-auto">
-        <div className="flex w-full items-start justify-center bg-surface-low">
+        <div className="hidden w-full items-start justify-center bg-surface-low lg:flex">
           <div className="flex w-[174.23px] shrink-0 flex-col items-start px-6 py-4">
             <p className={HEAD_CELL}>
               IDENTIFICADOR DE

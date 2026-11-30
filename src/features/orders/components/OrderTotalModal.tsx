@@ -12,7 +12,7 @@ type OrderTotalModalProps = {
 
 export function OrderTotalModal({ order, onClose }: OrderTotalModalProps) {
   return (
-    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-6 backdrop-blur-[2px]">
+    <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
       <div className="animate-modal-card motion-reduce:animate-none flex w-full max-w-[480px] flex-col items-start overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
         <div className="flex w-full items-center justify-between bg-surface-low px-6 py-4">
           <div className="flex flex-col">

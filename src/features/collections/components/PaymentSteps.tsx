@@ -99,7 +99,7 @@ export function PaymentSteps({ order }: { order: CollectionOrder }) {
         )}
       </div>
 
-      <div className="flex w-full items-start justify-center gap-4 pt-1">
+      <div className="flex w-full flex-col items-stretch justify-center gap-4 pt-1 sm:flex-row sm:items-start">
         <div
           className={`flex min-w-px flex-1 flex-col items-start gap-1 rounded-lg p-4 ${
             paid ? "bg-[rgba(236,253,245,0.5)]" : "bg-surface-low"

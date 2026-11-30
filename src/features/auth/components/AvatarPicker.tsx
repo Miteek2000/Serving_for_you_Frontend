@@ -39,13 +39,13 @@ export function AvatarPicker({ file, onChange, error }: AvatarPickerProps) {
       <p className="w-full text-[16px] font-normal uppercase leading-[24px] tracking-[0.8px] text-ink-muted">
         FOTO DE PERFIL
       </p>
-      <div className="flex w-full items-center gap-5 rounded-lg bg-surface-low p-4">
+      <div className="flex w-full flex-col items-start gap-4 rounded-lg bg-surface-low p-4 sm:flex-row sm:items-center sm:gap-5">
         <Avatar name="Tu perfil" src={preview} size={80} />
         <div className="flex min-w-px flex-1 flex-col gap-2">
           <p className="text-[14px] leading-5 text-ink-muted">
             Esta imagen se mostrará en tu perfil dentro del portal. Opcional · JPG, PNG o WebP · máx. 5 MB.
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => inputRef.current?.click()}

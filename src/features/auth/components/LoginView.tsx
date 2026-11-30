@@ -8,7 +8,7 @@ export function LoginView() {
       <main className="flex min-w-px max-w-[448px] flex-1 flex-col items-start">
         <div className="flex w-full flex-col items-start justify-center">
           <div className="flex w-full max-w-[448px] flex-col items-center">
-            <div className="relative flex w-full flex-col items-start overflow-clip rounded-xl border border-solid border-[rgba(221,193,179,0.4)] bg-white p-8 pt-9 shadow-[0px_24px_48px_-12px_rgba(144,63,0,0.25),0px_4px_10px_rgba(35,25,23,0.06)]">
+            <div className="relative flex w-full flex-col items-start overflow-clip rounded-xl border border-solid border-[rgba(221,193,179,0.4)] bg-white p-5 pt-8 sm:p-8 sm:pt-9 shadow-[0px_24px_48px_-12px_rgba(144,63,0,0.25),0px_4px_10px_rgba(35,25,23,0.06)]">
               <div aria-hidden className="absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-[#903f00] via-[#b45309] to-[#e0914f]" />
               <div aria-hidden className="absolute -right-16 -top-16 size-[160px] rounded-full bg-[rgba(144,63,0,0.06)] blur-[24px]" />
 
@@ -17,10 +17,10 @@ export function LoginView() {
                   <Croissant className="size-[24px] text-brand" strokeWidth={2} aria-hidden />
                 </div>
                 <div className="flex flex-col items-center pt-2">
-                  <p className="whitespace-nowrap text-center text-[16px] font-normal uppercase leading-[24px] tracking-[1.6px] text-brand">
+                  <p className="text-center text-[14px] font-normal uppercase sm:text-[16px]  leading-[24px] tracking-[1.6px] text-brand">
                     PORTAL MAYORISTA
                   </p>
-                  <h1 className="whitespace-nowrap pt-[2px] text-center text-[32px] font-bold leading-[40px] tracking-[-0.8px] text-ink">
+                  <h1 className="pt-[2px] text-center text-[26px] font-bold leading-[34px] sm:text-[32px] sm:leading-[40px] tracking-[-0.8px] text-ink">
                     Serving for You
                   </h1>
                   <p className="max-w-[280px] px-[21.17px] pt-1 text-center text-[16px] font-normal leading-[22px] text-ink-muted">

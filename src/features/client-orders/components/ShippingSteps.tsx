@@ -46,8 +46,8 @@ export function ShippingSteps({ order }: { order: ClientOrder }) {
   const steps = stepsOf(order);
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl bg-surface-low p-6">
-      <div className="flex items-center justify-between">
+    <section className="flex flex-col gap-4 rounded-2xl bg-surface-low p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-[12px] font-bold uppercase leading-4 tracking-[0.6px] text-ink">
           <Truck className="size-4 text-brand" strokeWidth={1.75} aria-hidden />
           Estatus de Envío
@@ -71,14 +71,14 @@ export function ShippingSteps({ order }: { order: ClientOrder }) {
         </div>
       )}
 
-      <ol className="flex gap-4 pt-2">
+      <ol className="flex gap-4 overflow-x-auto pb-2 pt-2">
         {steps.map((step, index) => {
           const position = index + 1;
           const done = delivered || position < current;
           const active = !delivered && position === current;
           const Icon = done ? Check : ICONS[index];
           return (
-            <li key={step.title} className="flex min-w-px flex-1 flex-col gap-1">
+            <li key={step.title} className="flex min-w-[132px] flex-1 flex-col gap-1">
               <div className="flex items-center gap-1">
                 <span
                   className={`flex size-8 shrink-0 items-center justify-center rounded-xl ${

@@ -32,7 +32,7 @@ export function PhotoDropzone({ onChange, error, initialImage }: PhotoDropzonePr
   }
 
   return (
-    <div className="col-span-5 flex flex-col items-start self-start">
+    <div className="md:col-span-5 flex flex-col items-start self-start">
       <p className={`w-full pb-1 ${LABEL}`}>
         {"Fotografía del Producto "}
         <span className="text-[#ba1a1a]">*</span>

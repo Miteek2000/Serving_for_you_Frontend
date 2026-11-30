@@ -20,9 +20,9 @@ export function ManualOrderForm({ onSaved }: { onSaved: () => void }) {
       id={MANUAL_ORDER_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
-      className="flex w-full flex-col items-start gap-6 overflow-auto px-8 pb-6 pt-8"
+      className="flex w-full flex-col items-start gap-6 overflow-auto px-4 pb-6 pt-6 sm:px-8 sm:pt-8"
     >
-      <div className="grid w-full grid-cols-2 items-start gap-4">
+      <div className="grid w-full grid-cols-1 items-start gap-4 sm:grid-cols-2">
         <div className="flex flex-col items-start gap-1">
           <label htmlFor="cliente" className={LABEL}>
             {"Cliente "}
@@ -68,7 +68,7 @@ export function ManualOrderForm({ onSaved }: { onSaved: () => void }) {
           {REQUIRED}
         </p>
 
-        <div className="grid w-full grid-cols-[minmax(0,1fr)_120px_auto] items-start gap-2">
+        <div className="grid w-full grid-cols-[minmax(0,1fr)_88px_auto] sm:grid-cols-[minmax(0,1fr)_120px_auto] items-start gap-2">
           <FormSelect
             label="Producto"
             name="id_producto"

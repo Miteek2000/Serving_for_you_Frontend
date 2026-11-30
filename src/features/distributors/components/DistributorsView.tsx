@@ -18,10 +18,10 @@ export function DistributorsView() {
       <ClientMain>
         <section className="flex w-full flex-col gap-6">
           <div className="flex max-w-[768px] flex-col gap-1">
-            <h1 className="text-[32px] font-bold leading-10 tracking-[-0.8px] text-ink">
+            <h1 className="text-[24px] font-bold leading-8 tracking-[-0.8px] text-ink sm:text-[32px] sm:leading-10">
               Distribuidores y Talleres de Repostería Mayorista
             </h1>
-            <p className="text-[16px] leading-6 text-ink-muted">
+            <p className="text-[14px] leading-[22px] text-ink-muted sm:text-[16px] sm:leading-6">
               Encuentra proveedores artesanales certificados para tu cafetería.
             </p>
           </div>

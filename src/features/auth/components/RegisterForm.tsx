@@ -23,7 +23,7 @@ export function RegisterForm() {
       <AvatarPicker file={imagen} onChange={setImagen} error={errors.imagen} />
 
       <div className="flex flex-col gap-6">
-        <div className="flex items-start gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6">
           <RegisterField
             label="Negocio *"
             name="negocio"
@@ -46,7 +46,7 @@ export function RegisterForm() {
           />
         </div>
 
-        <div className="flex items-start gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6">
           <RegisterField
             label="Correo *"
             name="correo"
@@ -84,7 +84,7 @@ export function RegisterForm() {
           maxLength={500}
         />
 
-        <div className="flex items-start gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6">
           <div className="flex min-w-px flex-1 flex-col items-start gap-2">
             <label htmlFor="password" className={REGISTER_LABEL}>
               Contraseña *

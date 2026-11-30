@@ -33,12 +33,12 @@ export function CatalogHeader({
   }
 
   return (
-    <div className="relative h-[224px] w-full shrink-0 overflow-clip">
+    <div className="relative flex w-full shrink-0 flex-col-reverse gap-6 overflow-clip pb-6">
       <div className="absolute right-[-48px] top-[-96px] size-[384px] rounded-xl bg-[rgba(255,219,202,0.2)] blur-[32px]" />
       <div className="absolute left-[33.33%] right-[33.88%] top-[48px] h-[320px] rounded-xl bg-[rgba(254,215,203,0.25)] blur-[32px]" />
 
-      <div className="absolute left-0 right-0 top-[130px] flex items-center justify-between rounded-lg bg-white p-4 card-soft">
-        <div className="flex h-[32px] items-center gap-1">
+      <div className="relative flex flex-col gap-3 rounded-lg bg-white p-4 card-soft lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-1">
           {categories.map((category) => {
             const isActive = category.id === activeCategory;
             return (
@@ -54,7 +54,7 @@ export function CatalogHeader({
             );
           })}
         </div>
-        <div className="relative w-[256px] shrink-0">
+        <div className="relative w-full shrink-0 lg:w-[256px]">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 size-[13.5px] -translate-y-1/2 text-placeholder"
             aria-hidden
@@ -70,15 +70,14 @@ export function CatalogHeader({
         </div>
       </div>
 
-      <div className="absolute left-0 right-0 top-0 flex items-end justify-between pb-8 pt-1">
+      <div className="relative flex flex-col items-start justify-between gap-4 pt-1 sm:flex-row sm:items-end">
         <div className="flex max-w-[672px] flex-col items-start">
           <div className="h-[6px] w-full pb-2" />
-          <h1 className="whitespace-nowrap text-[32px] font-bold leading-[40px] tracking-[-0.8px] text-ink">
+          <h1 className="text-[24px] font-bold leading-[32px] tracking-[-0.8px] text-ink sm:text-[32px] sm:leading-[40px]">
             Catálogo de Repostería y Mayoreo
           </h1>
-          <p className="w-full pt-1 text-[16px] font-normal leading-[24px] text-ink-muted">
-            Gestiona tu catálogo de productos y precios base para cafeterías y<br />
-            cadenas asociadas.
+          <p className="w-full pt-1 text-[14px] font-normal leading-[22px] text-ink-muted sm:text-[16px] sm:leading-[24px]">
+            Gestiona tu catálogo de productos y precios base para cafeterías y cadenas asociadas.
           </p>
         </div>
         <Button

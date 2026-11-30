@@ -53,7 +53,7 @@ const TAG_CLASS =
 function CardHead({ order }: { order: Order }) {
   const style = STATUS_STYLE[order.status];
   return (
-    <div className={`flex w-full items-center justify-between rounded-lg px-4 pb-2 pt-4 ${style.headBg}`}>
+    <div className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-lg px-4 pb-2 pt-4 ${style.headBg}`}>
       <div className="flex flex-wrap items-center gap-4">
         <p className="whitespace-nowrap text-[16px] font-bold leading-[24px] tracking-[-0.4px] text-ink">
           {order.id}
@@ -119,13 +119,13 @@ function CardHead({ order }: { order: Order }) {
 function StoreColumn({ order }: { order: Order }) {
   const style = STATUS_STYLE[order.status];
   return (
-    <div className="col-span-4 flex flex-col items-start gap-4 self-start">
+    <div className="lg:col-span-4 flex flex-col items-start gap-4 self-start">
       <div className="flex w-full items-start gap-2">
         <div className={`flex size-[48px] shrink-0 items-center justify-center rounded-lg ${style.storeIconBg}`}>
           {style.storeIcon}
         </div>
         <div className="flex flex-col items-start">
-          <h2 className="whitespace-nowrap text-[16px] font-bold leading-[20px] tracking-[-0.08px] text-ink">
+          <h2 className="text-[16px] font-bold leading-[20px] tracking-[-0.08px] text-ink">
             {order.storeName}
           </h2>
           <p className={`whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] ${style.branchColor}`}>
@@ -191,7 +191,7 @@ function ItemRow({ item, muted }: { item: OrderItem; muted: boolean }) {
 function ManifestColumn({ order }: { order: Order }) {
   const muted = STATUS_STYLE[order.status].muted;
   return (
-    <div className="col-span-5 flex flex-col items-start gap-2 self-start">
+    <div className="lg:col-span-5 flex flex-col items-start gap-2 self-start">
       <div className="flex w-full items-center justify-between pb-1">
         <p
           className={`whitespace-pre text-[12px] font-bold uppercase leading-[16px] tracking-[0.6px] ${
@@ -234,7 +234,7 @@ type ActionsColumnProps = {
 function ActionsColumn({ order, onRequestCancel, onRequestTotal }: ActionsColumnProps) {
   const { completeAssembly, confirmDelivery, deliverAtLocal } = useOrders();
   const base =
-    "col-span-3 flex flex-col items-start gap-[7px] self-start rounded-lg bg-[rgba(255,240,237,0.3)] p-4";
+    "lg:col-span-3 flex flex-col items-start gap-[7px] self-start rounded-lg bg-[rgba(255,240,237,0.3)] p-4";
 
   if (order.status === "preparacion" && isPickup(order)) {
     return (
@@ -349,9 +349,9 @@ type OrderCardProps = {
 
 export function OrderCard({ order, onRequestCancel, onRequestTotal }: OrderCardProps) {
   return (
-    <article className="flex w-full flex-col items-start gap-6 rounded-lg bg-white p-6 card-soft">
+    <article className="flex w-full flex-col items-start gap-6 rounded-lg bg-white p-4 card-soft sm:p-6">
       <CardHead order={order} />
-      <div className="grid w-full grid-cols-12 gap-6">
+      <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12">
         <StoreColumn order={order} />
         <ManifestColumn order={order} />
         <ActionsColumn order={order} onRequestCancel={onRequestCancel} onRequestTotal={onRequestTotal} />

@@ -71,7 +71,7 @@ export function CatalogBrowser() {
             action={{ label: "Reintentar", onPress: reloadCatalog }}
           />
         ) : visibleProducts.length > 0 ? (
-          <div className="grid w-full auto-rows-[500px] grid-cols-3 gap-6">
+          <div className="grid w-full auto-rows-[500px] grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visibleProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

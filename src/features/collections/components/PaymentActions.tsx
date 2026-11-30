@@ -17,7 +17,7 @@ export function PaymentActions({ order, onReview, onSettle }: PaymentActionsProp
 
   if (state === "ANTICIPO_POR_CONFIRMAR") {
     return (
-      <div className="flex w-full items-center gap-2 pt-1">
+      <div className="flex w-full flex-wrap items-center gap-2 pt-1">
         <button
           type="button"
           onClick={() => onReview("validate")}

@@ -29,7 +29,7 @@ export function CreateProductModal() {
     <ModalBackdrop className="bg-[rgba(31,22,20,0.48)] p-4 backdrop-blur-[3px]">
       <div className="animate-modal-card motion-reduce:animate-none flex max-h-[942px] min-w-px max-w-[768px] flex-1 flex-col items-start overflow-clip rounded-2xl bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
 
-        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-6 pb-4 pt-6">
+        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-4 sm:px-6 pb-4 pt-6">
           <div className="flex items-start gap-4">
             <div className="flex size-[48px] shrink-0 items-center justify-center rounded-2xl bg-[#fed7cb] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
               <Croissant className="size-[21px] text-brand" strokeWidth={2} aria-hidden />
@@ -58,7 +58,7 @@ export function CreateProductModal() {
 
           <ProductForm key={formKey} onSaved={handleCreated} onPendingChange={setSaving} />
 
-        <div className="flex w-full shrink-0 items-center justify-between bg-[rgba(255,240,237,0.9)] px-6 py-4 shadow-[0px_-2px_10px_0px_rgba(0,0,0,0.03)] backdrop-blur-[2px]">
+        <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-2 bg-[rgba(255,240,237,0.9)] px-4 py-4 sm:px-6 shadow-[0px_-2px_10px_0px_rgba(0,0,0,0.03)] backdrop-blur-[2px]">
           <div className="h-[14px] w-0" />
           <div className="flex items-center gap-2">
             <Link

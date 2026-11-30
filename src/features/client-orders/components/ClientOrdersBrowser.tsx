@@ -46,12 +46,12 @@ export function ClientOrdersBrowser() {
 
   return (
     <>
-      <div className="flex w-full items-end justify-between gap-6">
+      <div className="flex w-full flex-col items-start justify-between gap-4 lg:flex-row lg:items-end lg:gap-6">
         <div className="flex max-w-[672px] flex-col gap-1">
-          <h1 className="text-[32px] font-bold leading-10 tracking-[-0.8px] text-ink">
+          <h1 className="text-[24px] font-bold leading-8 tracking-[-0.8px] text-ink sm:text-[32px] sm:leading-10">
             Mis Pedidos y Monitoreo de Entregas
           </h1>
-          <p className="text-[16px] leading-6 text-ink-muted">
+          <p className="text-[14px] leading-[22px] text-ink-muted sm:text-[16px] sm:leading-6">
             Consulta la preparación, tránsito de repartidores y estado de anticipos/liquidación.
           </p>
         </div>
@@ -60,7 +60,7 @@ export function ClientOrdersBrowser() {
 
       <OrderMetrics inRoute={summary.inRoute} assembling={summary.assembling} balanceToday={summary.balanceToday} />
 
-      <div className="flex w-full flex-col gap-8">
+      <div className="flex w-full flex-col gap-6 sm:gap-8">
         {visible.length > 0 ? (
           visible.map((order) => (
             <ClientOrderCard

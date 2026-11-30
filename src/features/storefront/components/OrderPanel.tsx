@@ -15,7 +15,7 @@ export function OrderPanel() {
   const count = cart.lines.length;
 
   return (
-    <aside className="sticky top-[88px] flex w-full flex-col gap-4 self-start overflow-clip rounded-lg bg-white p-6 card-soft">
+    <aside className="flex lg:sticky lg:top-[88px] w-full flex-col gap-4 self-start overflow-clip rounded-lg bg-white p-4 card-soft sm:p-6">
       <div className="flex items-center justify-between border-b border-solid border-surface-high pb-[5px] pt-1">
         <div className="flex items-center gap-1">
           <span className="flex size-7 items-center justify-center rounded-[4px] bg-brand-accent">

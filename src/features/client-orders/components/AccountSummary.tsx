@@ -12,7 +12,7 @@ export function AccountSummary({ order }: { order: ClientOrder }) {
   const percent = order.advance.percent;
 
   return (
-    <aside className="flex flex-col gap-5 self-start rounded-2xl bg-surface-low p-6 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <aside className="flex flex-col gap-5 self-start rounded-2xl bg-surface-low p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:p-6">
       <div className="flex items-center justify-between pb-1">
         <h3 className="text-[16px] font-semibold leading-6 tracking-[-0.08px] text-ink">Resumen de cuenta</h3>
         <span className="rounded-xl bg-[#ffdbcf] px-2 py-[2px] text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#2b160f]">

@@ -24,8 +24,8 @@ export function PaymentCard({ order, onReview, onSettle }: PaymentCardProps) {
   const paid = state === "PAGADO";
 
   return (
-    <article className="flex w-full flex-col items-start gap-4 rounded-lg bg-white p-6 card-soft">
-      <div className="flex w-full items-center justify-between pb-2">
+    <article className="flex w-full flex-col items-start gap-4 rounded-lg bg-white p-4 card-soft sm:p-6">
+      <div className="flex w-full flex-col items-start justify-between gap-3 pb-2 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
           <div
             className={`flex size-[48px] items-center justify-center rounded-lg ${
@@ -39,7 +39,7 @@ export function PaymentCard({ order, onReview, onSettle }: PaymentCardProps) {
             )}
           </div>
           <div className="flex flex-col items-start">
-            <h2 className="whitespace-nowrap text-[16px] font-bold leading-[24px] tracking-[-0.08px] text-ink">
+            <h2 className="text-[16px] font-bold leading-[24px] tracking-[-0.08px] text-ink">
               {order.storeName}
             </h2>
             <p className="whitespace-nowrap text-[12px] leading-[16px] text-placeholder">
@@ -47,8 +47,8 @@ export function PaymentCard({ order, onReview, onSettle }: PaymentCardProps) {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-6">
-          <div className="flex flex-col items-end">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-col items-start sm:items-end">
             <p className="whitespace-nowrap text-right text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
               {paid ? "Monto Total Liquidado" : "Monto Total"}
             </p>
