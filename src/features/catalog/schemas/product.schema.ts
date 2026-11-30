@@ -1,6 +1,7 @@
 import { mixed, number, object, string } from "yup";
 import type { InferType } from "yup";
 import { PRODUCT_SIZES, PRODUCT_UNITS } from "../data/product-options";
+import { SAFE_MULTILINE, SAFE_TEXT, SAFE_TEXT_MSG } from "@/shared/lib/safe-text";
 
 const MAX_PRICE = 1_000_000;
 
@@ -8,7 +9,7 @@ export const createProductSchema = object({
   nombre: string()
     .trim()
     .required("Escribe el nombre del producto")
-    .max(255, "Máximo 255 caracteres"),
+    .max(255, "Máximo 255 caracteres").matches(SAFE_TEXT, SAFE_TEXT_MSG),
   // Las categorías válidas las define la API (GET /categorias); aquí solo se exige elegir una.
   categoria: string().required("Selecciona una categoría"),
   unidad_medida: string()
@@ -29,7 +30,7 @@ export const createProductSchema = object({
     .required("Escribe el precio")
     .moreThan(0, "El precio debe ser mayor a 0")
     .max(MAX_PRICE, "El precio máximo es $1,000,000"),
-  descripcion_producto: string().trim().max(1000, "Máximo 1000 caracteres").optional(),
+  descripcion_producto: string().trim().max(1000, "Máximo 1000 caracteres").matches(SAFE_MULTILINE, SAFE_TEXT_MSG).optional(),
   imagen: mixed<File>().required("Agrega una fotografía del producto"),
 });
 

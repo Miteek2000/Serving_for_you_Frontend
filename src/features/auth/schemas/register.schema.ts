@@ -1,4 +1,5 @@
 import { boolean, object, ref, string } from "yup";
+import { SAFE_MULTILINE, SAFE_TEXT, SAFE_TEXT_MSG } from "@/shared/lib/safe-text";
 
 export const REGISTER_ROLES = ["cafeteria", "distribuidor"] as const;
 export type RegisterRole = (typeof REGISTER_ROLES)[number];
@@ -23,7 +24,7 @@ export const registerSchema = object({
     .trim()
     .required("Escribe el nombre de tu negocio")
     .min(2, "Escribe al menos 2 caracteres")
-    .max(120, "Máximo 120 caracteres"),
+    .max(120, "Máximo 120 caracteres").matches(SAFE_TEXT, SAFE_TEXT_MSG),
   titular: string()
     .trim()
     .required("Escribe el nombre del responsable")
@@ -44,10 +45,11 @@ export const registerSchema = object({
     .trim()
     .required("Escribe la dirección de entrega")
     .min(10, "Incluye calle, número, código postal y zona")
-    .max(500, "Máximo 500 caracteres"),
+    .max(500, "Máximo 500 caracteres").matches(SAFE_MULTILINE, SAFE_TEXT_MSG),
   password: string()
     .required("Escribe una contraseña")
     .min(8, "Mínimo 8 caracteres")
+    .max(128, "Máximo 128 caracteres")
     .matches(/\d/, "Incluye al menos un número")
     .matches(/[^A-Za-z0-9\s]/, "Incluye al menos un símbolo, por ejemplo ! # $ %"),
   confirmar: string()

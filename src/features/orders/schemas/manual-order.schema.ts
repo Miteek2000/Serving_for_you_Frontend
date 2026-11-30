@@ -1,4 +1,5 @@
 import { array, number, object, string } from "yup";
+import { SAFE_MULTILINE, SAFE_TEXT_MSG } from "@/shared/lib/safe-text";
 
 export const manualLineSchema = object({
   id_producto: string().required("Selecciona el producto"),
@@ -18,7 +19,7 @@ const lineas = array()
 
 export const manualOrderSchema = object({
   correo: string().trim().required("Escribe el correo del cliente").email("Correo no válido").max(254, "Máximo 254 caracteres"),
-  direccion: string().trim().required("Escribe la dirección de entrega").max(500, "Máximo 500 caracteres"),
+  direccion: string().trim().required("Escribe la dirección de entrega").max(500, "Máximo 500 caracteres").matches(SAFE_MULTILINE, SAFE_TEXT_MSG),
   lineas,
 });
 
