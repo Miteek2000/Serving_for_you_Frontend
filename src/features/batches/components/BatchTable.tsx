@@ -1,6 +1,6 @@
 import type { Batch, BatchTone } from "../types";
 import { BatchPagination } from "./BatchPagination";
-import { SearchX } from "lucide-react";
+import { Pencil, SearchX } from "lucide-react";
 import { EmptyState } from "@/shared/components/EmptyState";
 
 const TONE: Record<BatchTone, { pill: string; date: string; bar: string }> = {
@@ -12,7 +12,7 @@ const TONE: Record<BatchTone, { pill: string; date: string; bar: string }> = {
 
 const HEAD_CELL = "text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted";
 
-function BatchRow({ batch }: { batch: Batch }) {
+function BatchRow({ batch, onEdit }: { batch: Batch; onEdit: (batch: Batch) => void }) {
   const tone = TONE[batch.tone];
   return (
     <div className="flex w-full flex-col items-start gap-4 border-t border-surface-high px-4 py-5 first:border-t-0 lg:flex-row lg:justify-center lg:gap-8 lg:border-t-0 lg:py-6 lg:pl-6 lg:pr-4">
@@ -55,6 +55,17 @@ function BatchRow({ batch }: { batch: Batch }) {
           />
         </div>
       </div>
+      <div className="flex shrink-0 items-center lg:w-[96px]">
+        <button
+          type="button"
+          onClick={() => onEdit(batch)}
+          aria-label={`Editar lote ${batch.id}`}
+          className="flex items-center gap-1 rounded-lg bg-surface-high px-3 py-2 text-[12px] font-semibold leading-4 tracking-[0.12px] text-ink transition-transform active:scale-[0.97]"
+        >
+          <Pencil className="size-[13px]" strokeWidth={1.75} aria-hidden />
+          Editar
+        </button>
+      </div>
     </div>
   );
 }
@@ -65,9 +76,10 @@ type BatchTableProps = {
   totalPages: number;
   onPageChange: (page: number) => void;
   onClear: () => void;
+  onEdit: (batch: Batch) => void;
 };
 
-export function BatchTable({ batches, page, totalPages, onPageChange, onClear }: BatchTableProps) {
+export function BatchTable({ batches, page, totalPages, onPageChange, onClear, onEdit }: BatchTableProps) {
   return (
     <div className="flex w-full flex-col items-start overflow-clip rounded-lg bg-white card-soft">
       <div className="flex w-full flex-col items-start overflow-auto">
@@ -88,10 +100,13 @@ export function BatchTable({ batches, page, totalPages, onPageChange, onClear }:
           <div className="flex min-w-[200px] w-[236.58px] shrink-0 flex-col items-start px-4 pb-[23.5px] pt-[22.5px]">
             <p className={`whitespace-nowrap ${HEAD_CELL}`}>DISPONIBILIDAD</p>
           </div>
+          <div className="flex w-[120px] shrink-0 flex-col items-start px-4 pb-[23.5px] pt-[22.5px]">
+            <p className={`whitespace-nowrap ${HEAD_CELL}`}>ACCIÓN</p>
+          </div>
         </div>
         <div className="flex w-full flex-col items-start">
           {batches.length > 0 ? (
-            batches.map((batch) => <BatchRow key={batch.id} batch={batch} />)
+            batches.map((batch) => <BatchRow key={batch.apiId} batch={batch} onEdit={onEdit} />)
           ) : (
             <div className="w-full p-6">
               <EmptyState

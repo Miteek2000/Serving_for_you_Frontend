@@ -15,3 +15,17 @@ export const createBatch = (input: { id_producto: string; stock: number; caducid
     method: "POST",
     body: { id_producto: input.id_producto, stock: input.stock, caducidad: caducidadToIso(input.caducidad) },
   });
+
+
+export const fetchBatch = (id: string) => request<BatchApi>(`/api/lotes/${id}`);
+
+export const updateBatch = (id: string, input: { stock?: number; caducidad?: string }) =>
+  request<BatchApi>(`/api/lotes/${id}`, {
+    method: "PATCH",
+    body: {
+      ...(input.stock !== undefined ? { stock: input.stock } : {}),
+      ...(input.caducidad !== undefined ? { caducidad: caducidadToIso(input.caducidad) } : {}),
+    },
+  });
+
+export const deleteBatch = (id: string) => request<{ ok: true }>(`/api/lotes/${id}`, { method: "DELETE" });

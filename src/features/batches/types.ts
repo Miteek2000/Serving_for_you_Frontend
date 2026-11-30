@@ -2,6 +2,7 @@ export type BatchTone = "critical" | "rapid" | "fresh" | "long";
 
 export type Batch = {
   id: string;
+  apiId: string;
   productName: string;
   spec: string;
   tone: BatchTone;
