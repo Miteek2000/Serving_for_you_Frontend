@@ -9,6 +9,7 @@ import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { useAdvanceForm } from "../hooks/useAdvanceForm";
 import type { AdvanceMode } from "../hooks/useAdvanceForm";
 import { formatMoney, formatStamp } from "../services/collection.format";
+import { ProofLink } from "./ProofLink";
 
 const FORM_ID = "validar-anticipo";
 
@@ -136,6 +137,7 @@ export function AdvanceModal({ initialOrderId, initialMode, onClose }: AdvanceMo
                           ? `Enviado por el cliente • ${formatStamp(advance.proofAt, true)}`
                           : "Enviado por el cliente"}
                       </span>
+                      <ProofLink url={advance.proofUrl} />
                     </div>
                   </div>
                 )}

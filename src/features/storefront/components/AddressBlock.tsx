@@ -33,7 +33,10 @@ export function AddressBlock({ address, onChange, error }: AddressBlockProps) {
             rows={3}
             maxLength={500}
             value={address}
-            onChange={(event) => onChange(event.target.value)}
+            onChange={(event) => {
+              setEditing(true);
+              onChange(event.target.value);
+            }}
             aria-label="Dirección de entrega"
             placeholder="Calle, número, colonia, alcaldía y ciudad"
             className={`w-full resize-none rounded-[4px] bg-white p-2 text-[12px] leading-4 text-ink outline-none placeholder:text-placeholder ${

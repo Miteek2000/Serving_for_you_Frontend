@@ -31,6 +31,7 @@ function paymentFromApi(pago: PedidoApi["pagos"][number]): Payment {
     reference: pago.referencia,
     proofName: fileName(pago.comprobante_url),
     proofUrl: pago.comprobante_url ?? undefined,
+    refundProofUrl: pago.comprobante_reembolso_url ?? undefined,
     proofAt: pago.fecha_comprobante ? toLocalStamp(pago.fecha_comprobante) : undefined,
     paidAt: pago.fecha_validacion ? toLocalStamp(pago.fecha_validacion) : undefined,
     rejectionReason: pago.motivo_rechazo ?? undefined,
