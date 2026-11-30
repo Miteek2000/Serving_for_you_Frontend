@@ -1,29 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import type { Key } from "@heroui/react";
-import { useCatalog } from "@/features/catalog";
+import { reloadCatalog, useCatalog } from "@/features/catalog";
 import { useIsClient } from "@/shared/hooks/useIsClient";
 import { validateWithYup } from "@/shared/lib/validation";
 import type { FieldErrors } from "@/shared/lib/validation";
-import { useBatches } from "../context/BatchesProvider";
 import { createBatchSchema } from "../schemas/batch.schema";
+import { createBatch } from "../services/batch.api";
 import { todayInputValue } from "../services/batch.dates";
-import { nextBatchCode, toBatch, unitBadge } from "../services/batch.mapper";
+import { unitBadge } from "../services/batch.mapper";
 
-export function useBatchForm(onSaved: () => void) {
-  const { products } = useCatalog();
-  const { batches, addBatch } = useBatches();
+type Options = { onSaved: () => void; onPendingChange?: (pending: boolean) => void };
+
+export function useBatchForm({ onSaved, onPendingChange }: Options) {
+  const { products, loading: loadingProducts } = useCatalog();
   const isClient = useIsClient();
 
   const [producto, setProducto] = useState<Key | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string>();
+  const [pending, setPending] = useState(false);
 
-  const selected = products.find((product) => product.id === producto);
-  const productOptions = products.map((product) => ({ value: product.id, label: product.name }));
-  const code = isClient ? nextBatchCode(batches.map((batch) => batch.id)) : "";
+  useEffect(() => {
+    onPendingChange?.(pending);
+  }, [pending, onPendingChange]);
+
+  // Solo se registran lotes de productos activos.
+  const available = products.filter((product) => product.active);
+  const selected = available.find((product) => product.id === producto);
+  const productOptions = available.map((product) => ({ value: product.id, label: product.name }));
   const today = isClient ? todayInputValue() : undefined;
 
   function clearError(field: string) {
+    setFormError(undefined);
     setErrors((current) => {
       if (!(field in current)) return current;
       const next = { ...current };
@@ -37,8 +46,9 @@ export function useBatchForm(onSaved: () => void) {
     clearError("id_producto");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     const data = new FormData(event.currentTarget);
 
     const result = validateWithYup(createBatchSchema, {
@@ -52,32 +62,30 @@ export function useBatchForm(onSaved: () => void) {
       return;
     }
 
-    const product = products.find((item) => item.id === result.values.id_producto);
-    if (!product) {
-      setErrors({ id_producto: "Producto no encontrado" });
+    setErrors({});
+    setFormError(undefined);
+    setPending(true);
+    const response = await createBatch(result.values);
+    setPending(false);
+
+    if (!response.ok) {
+      setErrors(response.fields ?? {});
+      setFormError(response.message);
       return;
     }
-
-    setErrors({});
-    addBatch(
-      toBatch({
-        product,
-        stock: result.values.stock,
-        caducidad: result.values.caducidad,
-        code: nextBatchCode(batches.map((batch) => batch.id)),
-      }),
-    );
+    reloadCatalog(); // el stock disponible de los productos cambió
     onSaved();
   }
 
   return {
     productOptions,
+    loadingProducts,
     producto,
     selectProducto,
-    code,
     today,
     unit: unitBadge(selected),
     errors,
+    formError,
     clearError,
     handleSubmit,
   };

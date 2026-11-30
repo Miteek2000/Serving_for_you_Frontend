@@ -1,5 +1,8 @@
 import { boolean, number, object, string } from "yup";
 
+const UNIDADES = ["KG", "L", "PZ"];
+const TAMANOS = ["PEQUEÑO", "MEDIANO", "GRANDE"];
+
 
 const correo = string().trim().lowercase().email().required().max(254);
 const contrasena = string().required().min(8).max(128);
@@ -30,4 +33,44 @@ export const registroDistribuidorSchema = object({
   titular: string().trim().max(200).nullable().optional(),
   clabe: string().matches(/^[0-9]{18}$/, "La CLABE debe tener 18 dígitos").nullable().optional(),
   porcentaje_anticipo: number().moreThan(0).max(100).optional(),
+});
+
+export const datosBancariosSchema = object({
+  banco: string().trim().required().max(100),
+  titular: string().trim().required().max(200),
+  clabe: string().matches(/^[0-9]{18}$/, "La CLABE debe tener 18 dígitos").required(),
+});
+
+const validDate = (value?: string | null) => !value || !Number.isNaN(Date.parse(value));
+
+export const productoCreateSchema = object({
+  nombre: string().trim().required().max(255),
+  unidad_medida: string().oneOf(UNIDADES).required(),
+  tamano: string().oneOf(TAMANOS).nullable().optional(),
+  precio_unitario: number().moreThan(0).max(1_000_000).required(),
+  categoria: string().trim().required().max(100),
+  descripcion_producto: string().trim().max(1000).nullable().optional(),
+  imagen_url: string().url().max(2083).required(),
+});
+
+export const productoUpdateSchema = object({
+  nombre: string().trim().min(1).max(255).nullable().optional(),
+  unidad_medida: string().oneOf(UNIDADES).nullable().optional(),
+  tamano: string().oneOf(TAMANOS).nullable().optional(),
+  precio_unitario: number().moreThan(0).max(1_000_000).nullable().optional(),
+  categoria: string().trim().max(100).nullable().optional(),
+  descripcion_producto: string().trim().max(1000).nullable().optional(),
+  imagen_url: string().url().max(2083).nullable().optional(),
+  activo: boolean().nullable().optional(),
+});
+
+export const loteCreateSchema = object({
+  id_producto: string().uuid().required(),
+  stock: number().integer().moreThan(0).max(1_000_000).required(),
+  caducidad: string().required().test("date", "Fecha no válida", validDate),
+});
+
+export const loteUpdateSchema = object({
+  stock: number().integer().min(0).max(1_000_000).nullable().optional(),
+  caducidad: string().nullable().optional().test("date", "Fecha no válida", validDate),
 });

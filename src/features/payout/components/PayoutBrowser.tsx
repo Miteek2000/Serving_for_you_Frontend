@@ -29,9 +29,10 @@ export function PayoutBrowser() {
             key={editing ? "edit" : "new"}
             initial={account}
             onCancel={account ? () => setEditing(false) : undefined}
-            onSave={(data) => {
-              save(data);
-              setEditing(false);
+            onSave={async (data) => {
+              const result = await save(data);
+              if (result.ok) setEditing(false);
+              return result;
             }}
           />
         )}

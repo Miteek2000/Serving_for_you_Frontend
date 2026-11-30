@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png"];
+export const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 export const MAX_IMAGE_MB = 5;
 
 
@@ -27,7 +27,7 @@ export function useImageUpload(onChange: (file: File | null) => void) {
     const selected = files?.[0];
     if (!selected) return;
     if (!ACCEPTED_IMAGE_TYPES.includes(selected.type)) {
-      setError("Solo se permiten imágenes JPG o PNG.");
+      setError("Solo se permiten imágenes JPG, PNG o WebP.");
       return;
     }
     if (selected.size > MAX_IMAGE_MB * 1024 * 1024) {

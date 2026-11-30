@@ -11,7 +11,6 @@ import { REGISTER_FIELD_ORDER, registerSchema } from "../schemas/register.schema
 import type { RegisterRole } from "../schemas/register.schema";
 import { registerCliente, registerDistribuidor } from "../services/auth.service";
 
-/** Nombre del campo en la API → nombre del campo en el formulario. */
 const API_FIELD_TO_FORM: Record<string, string> = {
   nombre: "negocio",
   nombre_marca: "negocio",
@@ -21,6 +20,7 @@ const API_FIELD_TO_FORM: Record<string, string> = {
   direccion_local: "direccion",
   contrasena: "password",
   terminos_condiciones: "terminos",
+  imagen: "imagen",
 };
 
 export function useRegisterForm() {
@@ -28,6 +28,7 @@ export function useRegisterForm() {
   const [isNavigating, startTransition] = useTransition();
   const [sending, setSending] = useState(false);
   const [role, setRoleState] = useState<RegisterRole>("cafeteria");
+  const [imagen, setImagen] = useState<File | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string>();
 
@@ -87,13 +88,13 @@ export function useRegisterForm() {
             telefono: v.telefono,
             direccion_local: v.direccion,
             terminos_condiciones: v.terminos,
-          })
+          }, imagen)
         : await registerCliente({
             nombre: v.negocio,
             correo: v.correo,
             contrasena: v.password,
             telefono: v.telefono,
-          });
+          }, imagen);
     setSending(false);
 
     if (!response.ok) {
@@ -111,9 +112,8 @@ export function useRegisterForm() {
       return;
     }
 
-    // Si por alguna razón no abrió sesión, el proxy lo manda a iniciar sesión.
     startTransition(() => router.push((response.data.rol === "distribuidor" ? "/datos-de-cobro" : HOME_BY_ROLE.cliente) as Route));
   }
 
-  return { role, setRole, errors, formError, clearError, submit, isPending: sending || isNavigating };
+  return { role, setRole, imagen, setImagen, errors, formError, clearError, submit, isPending: sending || isNavigating };
 }
