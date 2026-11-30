@@ -3,18 +3,20 @@
 import { CirclePlus, Layers } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { EmptyState } from "@/shared/components/EmptyState";
 import { LoadingRegion } from "@/shared/components/Skeleton";
 import { TableSkeleton } from "@/shared/components/skeletons";
 import { useBatchList } from "../hooks/useBatchList";
 import { BatchFilters } from "./BatchFilters";
 import { BatchTable } from "./BatchTable";
+import { EditBatchModal } from "./EditBatchModal";
 
 export function BatchesBrowser() {
   const filters = useBatchList();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const isFiltering = filters.filter !== "todos" || filters.query.trim() !== "";
   const firstLoad = filters.loading && filters.batches.length === 0 && !filters.error;
@@ -69,7 +71,18 @@ export function BatchesBrowser() {
           filters.changeFilter("todos");
           filters.changeQuery("");
         }}
+        onEdit={(batch) => setEditingId(batch.apiId)}
       />
+      )}
+      {editingId && (
+        <EditBatchModal
+          apiId={editingId}
+          onClose={() => setEditingId(null)}
+          onChanged={() => {
+            setEditingId(null);
+            filters.reload();
+          }}
+        />
       )}
     </>
   );

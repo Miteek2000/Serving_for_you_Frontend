@@ -10,6 +10,7 @@ import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { useCatalog } from "../context/catalog-store";
 import { useProductActions } from "../hooks/useProductActions";
 import type { Product } from "../types";
+import { ProductBatches } from "./ProductBatches";
 import { EDIT_PRODUCT_FORM_ID, ProductForm } from "./create-product/ProductForm";
 
 const BACK_TO_CATALOG = "/catalogo" as Route;
@@ -90,6 +91,10 @@ function EditProductDialog({ product }: { product: Product }) {
         </div>
 
         <ProductForm key={formKey} product={product} onSaved={handleSaved} onPendingChange={setSaving} />
+
+        <div className="max-h-[40vh] w-full overflow-y-auto">
+          <ProductBatches productId={product.id} />
+        </div>
 
         {actions.error && (
           <p role="alert" className="w-full bg-surface-low px-6 pb-2 text-[12px] font-semibold text-[#ba1a1a]">

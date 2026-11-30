@@ -39,6 +39,7 @@ export function fromApi(api: BatchApi): Batch {
 
   return {
     id: api.codigo_lote,
+    apiId: api.id_stock,
     productName: `${api.producto.nombre}${size}`,
     spec: api.producto.descripcion_producto || api.producto.codigo_generado,
     tone: vigencia.tone,
@@ -49,6 +50,10 @@ export function fromApi(api: BatchApi): Batch {
     percent: api.porcentaje_disponible,
   };
 }
+
+export const unitNoun = (unidad: string) => (UNIT[unidad] ?? UNIT.PZ).noun;
+
+export const caducidadToInput = (iso: string) => toDateInputValue(new Date(iso));
 
 /** La fecha elegida (AAAA-MM-DD) se manda como fin de ese día, en formato ISO UTC. */
 export function caducidadToIso(value: string) {
