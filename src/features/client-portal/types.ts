@@ -2,7 +2,14 @@ export type OrderStage = "PENDIENTE" | "POR_VALIDAR" | "EN_PROCESO" | "EN_ENVIO"
 export type AdvanceStatus = "PENDIENTE" | "POR_VALIDAR" | "CONFIRMADO" | "RECHAZADO";
 export type OrderTab = "activos" | "entregados" | "cancelados";
 
-export type DistributorRef = { id: string; name: string; advancePercent: number; manager?: string; address?: string };
+export type DistributorRef = {
+  id: string;
+  name: string;
+  advancePercent: number;
+  manager?: string;
+  address?: string;
+  image?: string;
+};
 
 export type DistributorApi = {
   id_distribuidor: string;
@@ -10,6 +17,7 @@ export type DistributorApi = {
   nombre_encargado: string;
   porcentaje_anticipo: number;
   direccion_local: string;
+  imagen_url?: string | null;
 };
 
 export type DistributorsPageApi = {

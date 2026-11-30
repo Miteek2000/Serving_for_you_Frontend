@@ -14,6 +14,7 @@ export const distributorFromApi = (api: DistributorApi): DistributorRef => ({
   advancePercent: api.porcentaje_anticipo,
   manager: api.nombre_encargado,
   address: api.direccion_local,
+  image: api.imagen_url ?? undefined,
 });
 
 export function storeProductFromApi(api: StoreProductApi, distributorId: string): StoreProduct {

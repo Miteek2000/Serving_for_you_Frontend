@@ -44,7 +44,7 @@ export function StorefrontView({ distributorId }: { distributorId: string }) {
   return (
     <ClientFrame active="catalogo" hideCart>
       <ClientMain>
-        <ActiveDistributorCard name={distributor.name} />
+        <ActiveDistributorCard name={distributor.name} image={distributor.image} />
 
         {hasProducts || products.length > 0 ? (
           <>
