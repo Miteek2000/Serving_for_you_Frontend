@@ -11,12 +11,8 @@
 {$SITE_ADDRESS::80} {
 	encode zstd gzip
 
-	# /api/loquesea -> http://BACKEND_UPSTREAM/loquesea (EC2 B por la red privada)
-	handle_path /api/* {
-		reverse_proxy {$BACKEND_UPSTREAM}
-	}
-
-	# Todo lo demás: el servidor de Next.js (contenedor "web")
+	# Todo va al servidor de Next.js (contenedor "web"), también /api/*: esas rutas son de
+	# Next (guardan la sesión en una cookie y llaman al backend por la red privada).
 	handle {
 		reverse_proxy web:3000
 	}

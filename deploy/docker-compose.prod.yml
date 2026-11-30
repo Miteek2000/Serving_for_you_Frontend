@@ -8,6 +8,11 @@ services:
     restart: unless-stopped
     expose:
       - "3000"
+    environment:
+      # Las rutas /api de Next llaman al backend directo por la red privada (EC2 B)
+      API_BASE_URL: http://${BACKEND_UPSTREAM:?Define BACKEND_UPSTREAM en /opt/sfy/.env}
+      # Origen que el backend permite (ALLOWED_ORIGINS)
+      APP_ORIGIN: https://${SITE_ADDRESS:?Define SITE_ADDRESS en /opt/sfy/.env}
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
       interval: 15s
