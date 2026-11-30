@@ -16,7 +16,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    const noStore = [{ key: "Cache-Control", value: "no-store" }];
+    const privatePaths = ["catalogo", "pedidos", "lotes", "cobranza", "datos-de-cobro", "distribuidores", "mis-pedidos"];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...privatePaths.map((path) => ({ source: `/${path}/:rest*`, headers: noStore })),
+    ];
   },
   /* config options here */
   experimental: {

@@ -1,19 +1,19 @@
 "use client";
 
 import { Camera, LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-import type { Route } from "next";
 import { useRef, useState, useTransition } from "react";
 import { Avatar } from "@/shared/components/Avatar";
 import { IMAGE_TYPES, validateImageFile } from "@/shared/lib/image-file";
 import { useMe } from "../hooks/useMe";
+import { useRoleGuard } from "../hooks/useRoleGuard";
 import { changeImage, logout } from "../services/auth.service";
+import type { Rol } from "../types/auth.types";
 
 const ICON_BUTTON =
   "flex size-9 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/70 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60";
 
-export function UserMenu({ fallbackName }: { fallbackName?: string }) {
-  const router = useRouter();
+export function UserMenu({ role, fallbackName }: { role: Rol; fallbackName?: string }) {
+  useRoleGuard(role);
   const { perfil, loading } = useMe();
   const [isPending, startTransition] = useTransition();
   const [uploading, setUploading] = useState(false);
@@ -24,8 +24,7 @@ export function UserMenu({ fallbackName }: { fallbackName?: string }) {
   function signOut() {
     startTransition(async () => {
       await logout();
-      router.replace("/iniciar-sesion" as Route);
-      router.refresh();
+      window.location.replace("/iniciar-sesion");
     });
   }
 

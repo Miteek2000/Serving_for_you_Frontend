@@ -81,7 +81,7 @@ export function ClientHeader({ active, user, shippingCount, cart }: ClientHeader
               {cart.label}
             </Link>
           )}
-          <UserMenu fallbackName={user.name} />
+          <UserMenu role="cliente" fallbackName={user.name} />
         </div>
       </div>
     </header>
