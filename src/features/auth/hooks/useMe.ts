@@ -2,17 +2,25 @@
 
 import { useEffect, useState } from "react";
 import { fetchMe } from "../services/auth.service";
-import type { Perfil } from "../types/auth.types";
+import type { Perfil, ServiceResult } from "../types/auth.types";
 
 type State = { perfil: Perfil | null; loading: boolean };
 
-/** Perfil de la sesión (GET /me) para los encabezados. Se pide una sola vez por montaje. */
+/** Una sola petición a /me compartida por todos los componentes; se reinicia al entrar o salir. */
+let inflight: Promise<ServiceResult<Perfil>> | null = null;
+
+export function resetMe() {
+  inflight = null;
+}
+
+/** Perfil de la sesión (GET /me). */
 export function useMe(): State {
   const [state, setState] = useState<State>({ perfil: null, loading: true });
 
   useEffect(() => {
     let active = true;
-    fetchMe().then((result) => {
+    inflight ??= fetchMe();
+    inflight.then((result) => {
       if (active) setState({ perfil: result.ok ? result.data : null, loading: false });
     });
     return () => {

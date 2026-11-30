@@ -2,10 +2,10 @@ import "server-only";
 
 const API_BASE_URL = (process.env.API_BASE_URL ?? "").replace(/\/+$/, "");
 const TIMEOUT_MS = 10_000;
+const APP_ORIGIN = process.env.APP_ORIGIN ?? "";
 
 export type BackendResponse = { status: number; data: unknown };
 
-/** Única puerta hacia la API: solo se usa desde Route Handlers (servidor). */
 export async function backendFetch(
   path: string,
   init: { method: "GET" | "POST"; body?: unknown; token?: string | null },
@@ -20,6 +20,7 @@ export async function backendFetch(
       method: init.method,
       headers: {
         Accept: "application/json",
+        ...(APP_ORIGIN ? { Origin: APP_ORIGIN } : {}),
         ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
         ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
       },
@@ -37,7 +38,6 @@ export async function backendFetch(
 
 type ValidationIssue = { loc?: unknown[]; msg?: unknown };
 
-/** Convierte la respuesta de error de la API en un mensaje para el usuario y errores por campo. */
 export function toErrorPayload(status: number, data: unknown) {
   const detail = (data as { detail?: unknown } | null)?.detail;
 

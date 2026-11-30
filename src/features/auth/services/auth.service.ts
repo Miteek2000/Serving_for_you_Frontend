@@ -6,6 +6,7 @@ import type {
   Rol,
   ServiceResult,
 } from "../types/auth.types";
+import { resetMe } from "../hooks/useMe";
 
 /** El navegador solo habla con /api/auth/* (mismo origen); el token vive en una cookie httpOnly. */
 async function request<T>(path: string, init?: { method?: "GET" | "POST"; body?: unknown }): Promise<ServiceResult<T>> {
@@ -33,14 +34,26 @@ async function request<T>(path: string, init?: { method?: "GET" | "POST"; body?:
   }
 }
 
-export const login = (body: LoginBody) => request<{ rol: Rol }>("/api/auth/login", { method: "POST", body });
+/** Después de entrar, registrarse o salir, el perfil guardado en memoria ya no sirve. */
+async function withFreshProfile<T>(call: Promise<ServiceResult<T>>) {
+  const result = await call;
+  resetMe();
+  return result;
+}
+
+export const login = (body: LoginBody) =>
+  withFreshProfile(request<{ rol: Rol }>("/api/auth/login", { method: "POST", body }));
 
 export const registerCliente = (body: RegistroClienteBody) =>
-  request<{ rol: Rol; sessionStarted: boolean }>("/api/auth/registro/cliente", { method: "POST", body });
+  withFreshProfile(
+    request<{ rol: Rol; sessionStarted: boolean }>("/api/auth/registro/cliente", { method: "POST", body }),
+  );
 
 export const registerDistribuidor = (body: RegistroDistribuidorBody) =>
-  request<{ rol: Rol; sessionStarted: boolean }>("/api/auth/registro/distribuidor", { method: "POST", body });
+  withFreshProfile(
+    request<{ rol: Rol; sessionStarted: boolean }>("/api/auth/registro/distribuidor", { method: "POST", body }),
+  );
 
 export const fetchMe = () => request<Perfil>("/api/auth/me");
 
-export const logout = () => request<{ ok: true }>("/api/auth/logout", { method: "POST" });
+export const logout = () => withFreshProfile(request<{ ok: true }>("/api/auth/logout", { method: "POST" }));
