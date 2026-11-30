@@ -15,6 +15,8 @@ export function CreateBatchModal() {
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
   const [isPending, startTransition] = useTransition();
+  const [saving, setSaving] = useState(false);
+  const busy = isPending || saving;
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
@@ -45,7 +47,7 @@ export function CreateBatchModal() {
           </Link>
         </div>
 
-        <BatchForm key={formKey} onSaved={handleSaved} />
+        <BatchForm key={formKey} onSaved={handleSaved} onPendingChange={setSaving} />
 
         <div className="flex w-full shrink-0 items-center justify-end gap-2 px-8 pb-8">
           <Link
@@ -57,14 +59,14 @@ export function CreateBatchModal() {
           </Link>
           <button
             type="submit"
-            disabled={isPending}
-            aria-busy={isPending}
+            disabled={busy}
+            aria-busy={busy}
             form={CREATE_BATCH_FORM_ID}
             className="text-white disabled:opacity-90 flex items-center gap-1 rounded-lg bg-brand px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
           >
-            {isPending ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[15px] text-white" strokeWidth={1.75} aria-hidden />}
+            {busy ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[15px] text-white" strokeWidth={1.75} aria-hidden />}
             <span className="whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white">
-              Guardar
+              {saving ? "Guardando…" : "Guardar"}
             </span>
           </button>
         </div>

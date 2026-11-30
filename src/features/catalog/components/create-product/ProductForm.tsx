@@ -1,7 +1,9 @@
 import { FieldMessage } from "@/shared/components/FieldMessage";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
-import { CATEGORY_OPTIONS, SIZE_OPTIONS, UNIT_OPTIONS } from "../../data/product-options";
+import { SIZE_OPTIONS, UNIT_OPTIONS } from "../../data/product-options";
+import { useCategories } from "../../hooks/useCategories";
 import { useProductForm } from "../../hooks/useProductForm";
 import type { Product } from "../../types";
 import { PhotoDropzone } from "./PhotoDropzone";
@@ -12,10 +14,12 @@ export const EDIT_PRODUCT_FORM_ID = "editar-producto";
 type ProductFormProps = {
   product?: Product;
   onSaved: () => void;
+  onPendingChange?: (pending: boolean) => void;
 };
 
-export function ProductForm({ product, onSaved }: ProductFormProps) {
-  const form = useProductForm({ product, onSaved });
+export function ProductForm({ product, onSaved, onPendingChange }: ProductFormProps) {
+  const form = useProductForm({ product, onSaved, onPendingChange });
+  const { options: categoryOptions, error: categoriesError } = useCategories();
   const { errors, defaults } = form;
 
   return (
@@ -57,11 +61,11 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             required
             name="categoria"
             placeholder="Selecciona una categoría"
-            options={CATEGORY_OPTIONS}
+            options={categoryOptions}
             value={form.categoria}
             onChange={form.selectCategoria}
             triggerClassName="h-[44px] px-4 text-[14px]"
-            error={errors.categoria}
+            error={errors.categoria ?? categoriesError}
           />
 
           <div className="flex w-full items-start justify-center gap-2">
@@ -150,6 +154,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
         <FieldMessage message={errors.descripcion_producto} />
       </div>
+      <FormAlert message={form.formError} />
     </form>
   );
 }

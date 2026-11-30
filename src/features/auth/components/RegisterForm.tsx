@@ -15,12 +15,12 @@ const PASSWORD_INPUT = REGISTER_INPUT.replace("pl-[45px] pr-[17px]", "px-[45px]"
 const ICON = "pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted";
 
 export function RegisterForm() {
-  const { role, setRole, errors, formError, clearError, submit, isPending } = useRegisterForm();
+  const { role, setRole, imagen, setImagen, errors, formError, clearError, submit, isPending } = useRegisterForm();
 
   return (
     <form noValidate onSubmit={submit} className="relative flex w-full flex-col gap-[30px]">
       <RoleSelector value={role} onChange={setRole} />
-      <AvatarPicker name="" />
+      <AvatarPicker file={imagen} onChange={setImagen} error={errors.imagen} />
 
       <div className="flex flex-col gap-6">
         <div className="flex items-start gap-6">

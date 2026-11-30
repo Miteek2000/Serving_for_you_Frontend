@@ -8,7 +8,7 @@ export type BackendResponse = { status: number; data: unknown };
 
 export async function backendFetch(
   path: string,
-  init: { method: "GET" | "POST"; body?: unknown; token?: string | null },
+  init: { method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown; token?: string | null },
 ): Promise<BackendResponse> {
   if (!API_BASE_URL) {
     console.error("[auth] Falta API_BASE_URL en .env.local");
@@ -21,10 +21,11 @@ export async function backendFetch(
       headers: {
         Accept: "application/json",
         ...(APP_ORIGIN ? { Origin: APP_ORIGIN } : {}),
-        ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(init.body !== undefined && !(init.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),
         ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
       },
-      body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
+      body:
+        init.body === undefined ? undefined : init.body instanceof FormData ? init.body : JSON.stringify(init.body),
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.timeout(TIMEOUT_MS),

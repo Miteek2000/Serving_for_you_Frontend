@@ -13,10 +13,6 @@ export function fail(status: number, message: string, fields?: Record<string, st
   return json({ message, ...(fields ? { fields } : {}) }, status);
 }
 
-/**
- * Defensa CSRF: solo aceptamos peticiones que vengan de nuestro propio sitio.
- * Se suma a SameSite=Lax en las cookies.
- */
 export function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
@@ -41,6 +37,36 @@ export async function readBody<T>(request: Request, schema: Schema<T>) {
   try {
     const body = schema.validateSync(raw, { abortEarly: false, stripUnknown: true }) as T;
     return { body } as const;
+  } catch (error) {
+    if (!(error instanceof ValidationError)) throw error;
+    const fields: Record<string, string> = {};
+    for (const issue of error.inner) if (issue.path && !(issue.path in fields)) fields[issue.path] = issue.message;
+    return { error: fail(422, "Revisa los campos marcados.", fields) } as const;
+  }
+}
+
+export async function readForm<T>(request: Request, schema: Schema<T>, imageField: string) {
+  if (!isSameOrigin(request)) return { error: fail(403, "Solicitud no permitida.") } as const;
+  if (!request.headers.get("content-type")?.includes("multipart/form-data")) {
+    return { error: fail(415, "Formato no soportado.") } as const;
+  }
+
+  const form = await request.formData().catch(() => null);
+  if (!form) return { error: fail(400, "Solicitud no válida.") } as const;
+
+  const raw: Record<string, unknown> = {};
+  let file: File | null = null;
+  for (const [key, value] of form.entries()) {
+    if (value instanceof File) {
+      if (key === imageField && value.size > 0) file = value;
+    } else {
+      raw[key] = value;
+    }
+  }
+
+  try {
+    const body = schema.validateSync(raw, { abortEarly: false, stripUnknown: true }) as T;
+    return { body, file } as const;
   } catch (error) {
     if (!(error instanceof ValidationError)) throw error;
     const fields: Record<string, string> = {};

@@ -1,6 +1,8 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
+import type { ServiceResult } from "@/shared/lib/http";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
@@ -11,7 +13,7 @@ import type { PayoutAccount } from "../types";
 
 type PayoutFormProps = {
   initial?: PayoutAccount;
-  onSave: (account: PayoutAccount) => void;
+  onSave: (account: PayoutAccount) => Promise<ServiceResult<unknown>>;
   onCancel?: () => void;
 };
 
@@ -75,11 +77,14 @@ export function PayoutForm({ initial, onSave, onCancel }: PayoutFormProps) {
         <FieldMessage message={errors.clabe} />
       </div>
 
+      <FormAlert message={form.formError} />
+
       <div className="flex w-full items-center justify-end gap-2">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
+            disabled={form.pending}
             className="rounded-lg bg-surface-high px-6 py-[10px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink transition-transform active:scale-[0.97]"
           >
             Cancelar
@@ -87,9 +92,11 @@ export function PayoutForm({ initial, onSave, onCancel }: PayoutFormProps) {
         )}
         <Button
           type="submit"
-          className="rounded-lg bg-brand px-8 py-[10px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]"
+          isPending={form.pending}
+          className="flex items-center gap-2 rounded-lg bg-brand px-8 py-[10px] text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white disabled:opacity-90"
         >
-          Guardar cuenta
+          {form.pending ? <Spinner size="sm" color="current" className="text-white" /> : null}
+          {form.pending ? "Guardando…" : "Guardar cuenta"}
         </Button>
       </div>
     </form>

@@ -66,7 +66,7 @@ export function PhotoDropzone({ onChange, error, initialImage }: PhotoDropzonePr
                 src={shownImage}
                 alt="Fotografía del producto"
                 fill
-                unoptimized={shownImage.startsWith("blob:")}
+                unoptimized
                 sizes="310px"
                 className="object-cover"
               />
@@ -89,7 +89,7 @@ export function PhotoDropzone({ onChange, error, initialImage }: PhotoDropzonePr
               </p>
               <div className="pt-1">
                 <span className="whitespace-pre rounded-[2px] bg-[rgba(241,223,219,0.6)] px-2 py-[2px] text-center text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
-                  {"JPG, PNG "}
+                  {"JPG, PNG, WebP "}
                 </span>
               </div>
             </>
