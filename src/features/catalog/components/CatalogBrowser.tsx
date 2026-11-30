@@ -10,6 +10,7 @@ import { reloadCatalog } from "../context/catalog-store";
 import { ProductGridSkeleton } from "@/shared/components/skeletons";
 import { LoadingRegion } from "@/shared/components/Skeleton";
 import { CATALOG_CATEGORIES } from "../data/products";
+import { useCategories } from "../hooks/useCategories";
 import type { CategoryFilter } from "../types";
 import { CatalogHeader } from "./CatalogHeader";
 import { ProductCard } from "./ProductCard";
@@ -23,6 +24,19 @@ export function CatalogBrowser() {
   const [isPending, startTransition] = useTransition();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("todos");
   const [query, setQuery] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const { categories: apiCategories } = useCategories();
+
+  const categoriaOptions = useMemo(() => {
+    const names = new Set([...apiCategories, ...products.map((product) => product.categoria)]);
+    return [...names]
+      .filter(Boolean)
+      .map((name) => ({
+        value: name,
+        label: name,
+        count: products.filter((product) => product.categoria === name).length,
+      }));
+  }, [apiCategories, products]);
 
   const categories = useMemo(
     () =>
@@ -45,9 +59,10 @@ export function CatalogBrowser() {
         normalize(
           `${product.id} ${product.name} ${product.description} ${product.categoria ?? ""} ${product.unitLabel}`,
         ).includes(search);
-      return matchesCategory && matchesSearch;
+      const matchesCategoria = categoria === "" || product.categoria === categoria;
+      return matchesCategory && matchesSearch && matchesCategoria;
     });
-  }, [products, activeCategory, query]);
+  }, [products, activeCategory, query, categoria]);
 
   return (
     <>
@@ -57,6 +72,9 @@ export function CatalogBrowser() {
         onCategoryChange={setActiveCategory}
         query={query}
         onQueryChange={setQuery}
+        categoria={categoria}
+        categoriaOptions={categoriaOptions}
+        onCategoriaChange={setCategoria}
       />
       <div className="flex w-full flex-col items-start pb-8">
         {loading ? (
@@ -99,6 +117,7 @@ export function CatalogBrowser() {
                 onPress: () => {
                   setActiveCategory("todos");
                   setQuery("");
+                  setCategoria("");
                 },
               }}
             />

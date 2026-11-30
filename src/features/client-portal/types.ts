@@ -2,19 +2,62 @@ export type OrderStage = "PENDIENTE" | "POR_VALIDAR" | "EN_PROCESO" | "EN_ENVIO"
 export type AdvanceStatus = "PENDIENTE" | "POR_VALIDAR" | "CONFIRMADO" | "RECHAZADO";
 export type OrderTab = "activos" | "entregados" | "cancelados";
 
-export type DistributorRef = { id: string; name: string; advancePercent: number };
+export type DistributorRef = { id: string; name: string; advancePercent: number; manager?: string; address?: string };
+
+export type DistributorApi = {
+  id_distribuidor: string;
+  nombre_marca: string;
+  nombre_encargado: string;
+  porcentaje_anticipo: number;
+  direccion_local: string;
+};
+
+export type DistributorsPageApi = {
+  distribuidores: DistributorApi[];
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
+};
+
+export type StoreProductApi = {
+  id_producto: string;
+  nombre: string;
+  tamano: string | null;
+  descripcion_producto: string | null;
+  unidad_medida: string;
+  precio_unitario: number;
+  imagen_url: string;
+  stock_disponible: number;
+};
+
+export type StoreCountsApi = {
+  todos: number;
+  por_unidad: Record<string, number>;
+  por_categoria: Record<string, number>;
+};
+
+export type StoreProductsPageApi = {
+  distribuidor: DistributorApi;
+  productos: StoreProductApi[];
+  conteos: StoreCountsApi;
+  page: number;
+  page_size: number;
+  total: number;
+  total_pages: number;
+};
 
 export type StoreProduct = {
   id: string;
   distributorId: string;
   name: string;
   description: string;
-  category: string;
   sizeLabel: string;
   unitLabel: string;
   priceUnit: string;
   price: number;
   image?: string;
+  stock: number;
 };
 
 export type CartLine = {
@@ -31,6 +74,7 @@ export type Cart = { distributor: DistributorRef | null; lines: CartLine[] };
 export type Advance = {
   status: AdvanceStatus;
   percent: number;
+  amount?: number;
   confirmedAt?: string;
   reference?: string;
   proofName?: string;
@@ -39,6 +83,13 @@ export type Advance = {
 
 export type ClientOrder = {
   id: string;
+  apiId: string;
+  actions: {
+    uploadProof: boolean;
+    cancel: boolean;
+  };
+  refundPending: boolean;
+  distributorBank?: { bank: string; holder: string; clabe: string };
   distributorId: string;
   distributorName: string;
   stage: OrderStage;

@@ -11,15 +11,18 @@ const STATUS_LABEL: Record<BillingState, string> = {
   ANTICIPO_POR_CONFIRMAR: "Anticipo por Validar",
   PENDIENTE_LIQUIDAR: "Liquidación Pendiente",
   PAGADO: "100% CONCILIADO",
+  REEMBOLSO_PENDIENTE: "Reembolso Pendiente",
+  REEMBOLSADO: "Reembolsado",
 };
 
 type PaymentCardProps = {
   order: CollectionOrder;
   onReview: (mode: AdvanceMode) => void;
   onSettle: () => void;
+  onRefund: () => void;
 };
 
-export function PaymentCard({ order, onReview, onSettle }: PaymentCardProps) {
+export function PaymentCard({ order, onReview, onSettle, onRefund }: PaymentCardProps) {
   const state = billingState(order);
   const paid = state === "PAGADO";
 
@@ -80,7 +83,7 @@ export function PaymentCard({ order, onReview, onSettle }: PaymentCardProps) {
       </div>
 
       <PaymentSteps order={order} />
-      <PaymentActions order={order} onReview={onReview} onSettle={onSettle} />
+      <PaymentActions order={order} onReview={onReview} onSettle={onSettle} onRefund={onRefund} />
     </article>
   );
 }

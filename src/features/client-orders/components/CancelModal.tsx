@@ -1,6 +1,8 @@
 "use client";
 
+import { Spinner } from "@heroui/react";
 import { X } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { advanceAmount, advancePaid } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
 import { FieldMessage } from "@/shared/components/FieldMessage";
@@ -52,6 +54,7 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
             }`}
           />
           <FieldMessage message={form.error} />
+          <FormAlert message={form.formError} />
         </form>
 
         <div className="flex items-center justify-between bg-surface-low px-6 py-4">
@@ -65,8 +68,10 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
           <button
             type="submit"
             form={FORM_ID}
-            className="rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
+            disabled={form.pending}
+            className="flex items-center gap-2 rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
           >
+            {form.pending && <Spinner size="sm" color="current" />}
             Cancelar Pedido
           </button>
         </div>

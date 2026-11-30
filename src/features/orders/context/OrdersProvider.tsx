@@ -1,48 +1,111 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { ORDERS } from "../data/orders";
-import { cancelByProvider, deliverAtLocal, markDelivered, startShipping } from "../services/order.transitions";
+import {
+  cancelByProvider,
+  completeAssembly as completeAssemblyRequest,
+  confirmDelivery as confirmDeliveryRequest,
+  fetchPedidosDistribuidor,
+} from "@/features/order-api";
+import type { PedidoApi } from "@/features/order-api";
+import type { ServiceResult } from "@/shared/lib/http";
+import { orderFromApi } from "../services/order.mapper";
 import type { Order } from "../types";
 
 type OrdersContextValue = {
   orders: Order[];
-  completeAssembly: (id: string) => void;
-  confirmDelivery: (id: string) => void;
-  cancelOrder: (id: string, motivo: string) => void;
-  addOrder: (order: Order) => void;
-  deliverAtLocal: (id: string) => void;
+  loading: boolean;
+  error?: string;
+  reload: () => void;
+  busyId: string | null;
+  actionError?: string;
+  clearActionError: () => void;
+  completeAssembly: (id: string) => Promise<boolean>;
+  confirmDelivery: (id: string) => Promise<boolean>;
+  cancelOrder: (id: string, motivo: string) => Promise<boolean>;
+  addOrder: (pedido: PedidoApi) => void;
 };
 
 const OrdersContext = createContext<OrdersContextValue | null>(null);
 
 export function OrdersProvider({ children }: { children: ReactNode }) {
-  const [orders, setOrders] = useState<Order[]>(ORDERS);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string>();
+  const [attempt, setAttempt] = useState(0);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string>();
 
-  const update = useCallback((id: string, change: (order: Order) => Order) => {
-    setOrders((current) => current.map((order) => (order.id === id ? change(order) : order)));
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    void fetchPedidosDistribuidor().then((result) => {
+      if (!active) return;
+      if (result.ok) {
+        setOrders(result.data.map(orderFromApi));
+        setError(undefined);
+      } else {
+        setError(result.message);
+      }
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+
+  const reload = useCallback(() => setAttempt((value) => value + 1), []);
+
+  const upsert = useCallback((pedido: PedidoApi) => {
+    const next = orderFromApi(pedido);
+    setOrders((current) =>
+      current.some((order) => order.apiId === next.apiId)
+        ? current.map((order) => (order.apiId === next.apiId ? next : order))
+        : [next, ...current],
+    );
   }, []);
 
- 
-  const completeAssembly = useCallback((id: string) => update(id, startShipping), [update]);
-
-
-  const confirmDelivery = useCallback((id: string) => update(id, markDelivered), [update]);
-
- 
-  const cancelOrder = useCallback(
-    (id: string, motivo: string) => update(id, (order) => cancelByProvider(order, motivo)),
-    [update],
+  const run = useCallback(
+    async (folio: string, action: (apiId: string) => Promise<ServiceResult<PedidoApi>>) => {
+      const target = orders.find((order) => order.id === folio);
+      if (!target) return false;
+      setBusyId(folio);
+      setActionError(undefined);
+      const result = await action(target.apiId);
+      setBusyId(null);
+      if (!result.ok) {
+        setActionError(result.message);
+        return false;
+      }
+      upsert(result.data);
+      return true;
+    },
+    [orders, upsert],
   );
 
-  const addOrder = useCallback((order: Order) => setOrders((current) => [order, ...current]), []);
-
-  const confirmLocalDelivery = useCallback((id: string) => update(id, deliverAtLocal), [update]);
+  const completeAssembly = useCallback((id: string) => run(id, completeAssemblyRequest), [run]);
+  const confirmDelivery = useCallback((id: string) => run(id, confirmDeliveryRequest), [run]);
+  const cancelOrder = useCallback(
+    (id: string, motivo: string) => run(id, (apiId) => cancelByProvider(apiId, motivo)),
+    [run],
+  );
 
   const value = useMemo(
-    () => ({ orders, completeAssembly, confirmDelivery, cancelOrder, addOrder, deliverAtLocal: confirmLocalDelivery }),
-    [orders, completeAssembly, confirmDelivery, cancelOrder, addOrder, confirmLocalDelivery],
+    () => ({
+      orders,
+      loading,
+      error,
+      reload,
+      busyId,
+      actionError,
+      clearActionError: () => setActionError(undefined),
+      completeAssembly,
+      confirmDelivery,
+      cancelOrder,
+      addOrder: upsert,
+    }),
+    [orders, loading, error, reload, busyId, actionError, completeAssembly, confirmDelivery, cancelOrder, upsert],
   );
 
   return <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>;

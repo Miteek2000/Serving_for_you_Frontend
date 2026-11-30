@@ -15,7 +15,7 @@ export function OrderLines({ lines }: { lines: CartLine[] }) {
           <div className="flex min-w-px items-center gap-4">
             <div className="relative size-14 shrink-0 overflow-clip rounded-lg bg-surface-high shadow-[inset_0px_2px_4px_0px_rgba(0,0,0,0.05)]">
               {line.image ? (
-                <Image src={line.image} alt={line.name} fill sizes="56px" className="object-cover" />
+                <Image src={line.image} alt={line.name} fill unoptimized sizes="56px" className="object-cover" />
               ) : (
                 <span className="flex size-full items-center justify-center">
                   <Croissant className="size-5 text-brand/40" strokeWidth={1.5} aria-hidden />

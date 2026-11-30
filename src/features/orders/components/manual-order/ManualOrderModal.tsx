@@ -14,7 +14,9 @@ export function ManualOrderModal() {
 
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
-  const [isPending, startTransition] = useTransition();
+  const [isTransitioning, startTransition] = useTransition();
+  const [saving, setSaving] = useState(false);
+  const isPending = isTransitioning || saving;
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
@@ -32,11 +34,11 @@ export function ManualOrderModal() {
               <Store className="size-[18px] text-brand" strokeWidth={2} aria-hidden />
             </div>
             <div className="flex flex-col">
-              <h2 className="whitespace-nowrap text-[24px] font-bold leading-[32px] tracking-[-0.6px] text-ink">
+              <h2 className="text-[20px] sm:text-[24px] font-bold leading-[32px] tracking-[-0.6px] text-ink">
                 Generar Orden Manual
               </h2>
               <p className="text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-ink-muted">
-                Entrega directa en el local · sin envío
+                Pedido a nombre de un cliente registrado
               </p>
             </div>
           </div>
@@ -50,7 +52,7 @@ export function ManualOrderModal() {
           </Link>
         </div>
 
-        <ManualOrderForm key={formKey} onSaved={handleSaved} />
+        <ManualOrderForm key={formKey} onSaved={handleSaved} onPendingChange={setSaving} />
 
         <div className="flex w-full shrink-0 items-center justify-end gap-2 px-4 pb-5 sm:px-8 sm:pb-8">
           <Link

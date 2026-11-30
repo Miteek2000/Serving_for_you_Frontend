@@ -1,10 +1,11 @@
 "use client";
 
-import { ClipboardList, Store } from "lucide-react";
+import { ClipboardList, SearchX, Store } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
 import { useState, useTransition } from "react";
 import { EmptyState } from "@/shared/components/EmptyState";
+import { LoadingRegion, Skeleton, SkeletonCard } from "@/shared/components/Skeleton";
 import { summarize, useClientPortal } from "@/features/client-portal";
 import { useOrderTabs } from "../hooks/useOrderTabs";
 import { CancelModal } from "./CancelModal";
@@ -32,7 +33,7 @@ const EMPTY = {
 } as const;
 
 export function ClientOrdersBrowser() {
-  const { orders } = useClientPortal();
+  const { orders, ordersLoading, ordersError, reloadOrders } = useClientPortal();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const goToDistributors = () => startTransition(() => router.push("/distribuidores" as Route));
@@ -61,7 +62,24 @@ export function ClientOrdersBrowser() {
       <OrderMetrics inRoute={summary.inRoute} assembling={summary.assembling} balanceToday={summary.balanceToday} />
 
       <div className="flex w-full flex-col gap-6 sm:gap-8">
-        {visible.length > 0 ? (
+        {ordersLoading && orders.length === 0 ? (
+          <LoadingRegion label="Cargando tus pedidos" className="flex w-full flex-col gap-6">
+            {Array.from({ length: 2 }, (_, index) => (
+              <SkeletonCard key={index} className="flex flex-col gap-4 rounded-3xl p-6">
+                <Skeleton className="h-8 w-[40%]" />
+                <Skeleton className="h-[96px] w-full rounded-2xl" />
+                <Skeleton className="h-[160px] w-full rounded-2xl" />
+              </SkeletonCard>
+            ))}
+          </LoadingRegion>
+        ) : ordersError ? (
+          <EmptyState
+            icon={SearchX}
+            title="No pudimos cargar tus pedidos"
+            description={ordersError}
+            action={{ label: "Reintentar", onPress: reloadOrders }}
+          />
+        ) : visible.length > 0 ? (
           visible.map((order) => (
             <ClientOrderCard
               key={order.id}

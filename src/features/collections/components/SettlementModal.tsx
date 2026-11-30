@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { useSettlementForm } from "../hooks/useSettlementForm";
 import { balanceOf, advanceOf } from "../services/collection.rules";
@@ -85,6 +86,8 @@ export function SettlementModal({ orderId, onClose }: Props) {
             />
           )}
 
+          <FormAlert message={form.formError} />
+
           <p className="rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-500">
             Esta acción queda registrada en la bitácora de auditoría y marca el
             pedido como pagado por completo.
@@ -101,9 +104,10 @@ export function SettlementModal({ orderId, onClose }: Props) {
           </button>
           <Button
             type="submit"
+            isDisabled={form.pending}
             className="bg-[#065f46] px-5 font-semibold text-white"
           >
-            Completar
+            {form.pending ? "Guardando…" : "Completar"}
           </Button>
         </footer>
       </form>

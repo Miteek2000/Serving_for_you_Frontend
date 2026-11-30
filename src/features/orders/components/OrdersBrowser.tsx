@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import type { Route } from "next";
 import { useState, useTransition } from "react";
 import { EmptyState } from "@/shared/components/EmptyState";
+import { FormAlert } from "@/shared/components/FormAlert";
+import { LoadingRegion, Skeleton, SkeletonCard } from "@/shared/components/Skeleton";
 import { useOrders } from "../context/OrdersProvider";
 import { useOrderFilters } from "../hooks/useOrderFilters";
 import type { Order } from "../types";
@@ -15,7 +17,7 @@ import { OrderMetrics } from "./OrderMetrics";
 import { OrderTotalModal } from "./OrderTotalModal";
 
 export function OrdersBrowser() {
-  const { orders, cancelOrder } = useOrders();
+  const { orders, cancelOrder, loading, error, reload, actionError } = useOrders();
   const filters = useOrderFilters(orders);
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -24,12 +26,37 @@ export function OrdersBrowser() {
 
   function handleConfirmCancel(motivo: string) {
     if (!orderToCancel) return;
-    cancelOrder(orderToCancel.id, motivo);
+    void cancelOrder(orderToCancel.id, motivo);
     setOrderToCancel(null);
+  }
+
+  if (loading && orders.length === 0) {
+    return (
+      <LoadingRegion label="Cargando pedidos" className="flex w-full flex-col gap-6">
+        {Array.from({ length: 2 }, (_, index) => (
+          <SkeletonCard key={index} className="flex flex-col gap-4 p-6">
+            <Skeleton className="h-8 w-[40%]" />
+            <Skeleton className="h-[120px] w-full rounded-lg" />
+          </SkeletonCard>
+        ))}
+      </LoadingRegion>
+    );
+  }
+
+  if (error) {
+    return (
+      <EmptyState
+        icon={SearchX}
+        title="No pudimos cargar tus pedidos"
+        description={error}
+        action={{ label: "Reintentar", onPress: reload }}
+      />
+    );
   }
 
   return (
     <>
+      <FormAlert message={actionError} />
       <OrderMetrics orders={orders} />
       <OrderFilters
         tabs={filters.tabs}

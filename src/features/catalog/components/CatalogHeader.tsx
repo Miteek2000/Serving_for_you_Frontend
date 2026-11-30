@@ -16,6 +16,9 @@ type CatalogHeaderProps = {
   onCategoryChange: (id: CategoryFilter) => void;
   query: string;
   onQueryChange: (value: string) => void;
+  categoria: string;
+  categoriaOptions: { value: string; label: string; count: number }[];
+  onCategoriaChange: (value: string) => void;
 };
 
 export function CatalogHeader({
@@ -24,6 +27,9 @@ export function CatalogHeader({
   onCategoryChange,
   query,
   onQueryChange,
+  categoria,
+  categoriaOptions,
+  onCategoriaChange,
 }: CatalogHeaderProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -54,6 +60,20 @@ export function CatalogHeader({
             );
           })}
         </div>
+        <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
+        <select
+          value={categoria}
+          onChange={(event) => onCategoriaChange(event.target.value)}
+          aria-label="Filtrar por categoría"
+          className="h-[36px] w-full rounded-lg bg-surface-low px-3 text-[12px] text-ink shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] outline-none sm:w-[200px]"
+        >
+          <option value="">Todas las categorías</option>
+          {categoriaOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {`${option.label} (${option.count})`}
+            </option>
+          ))}
+        </select>
         <div className="relative w-full shrink-0 lg:w-[256px]">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 size-[13.5px] -translate-y-1/2 text-placeholder"
@@ -67,6 +87,7 @@ export function CatalogHeader({
             placeholder="Filtrar por SKU o receta..."
             className="h-[36px] w-full rounded-lg bg-surface-low pl-9 pr-2 text-[12px] text-ink shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] outline-none placeholder:text-placeholder"
           />
+        </div>
         </div>
       </div>
 

@@ -232,30 +232,57 @@ type ActionsColumnProps = {
 };
 
 function ActionsColumn({ order, onRequestCancel, onRequestTotal }: ActionsColumnProps) {
-  const { completeAssembly, confirmDelivery, deliverAtLocal } = useOrders();
+  const { completeAssembly, confirmDelivery, busyId } = useOrders();
+  const busy = busyId === order.id;
   const base =
     "lg:col-span-3 flex flex-col items-start gap-[7px] self-start rounded-lg bg-[rgba(255,240,237,0.3)] p-4";
 
-  if (order.status === "preparacion" && isPickup(order)) {
+  if (order.status === "preparacion" && order.actions.deliver && !order.actions.assemble) {
     return (
       <div className={base}>
         <p className={SECTION_LABEL}>ENTREGA EN LOCAL</p>
         <div className="flex w-full flex-col gap-1 pt-2">
           <button
             type="button"
-            onClick={() => deliverAtLocal(order.id)}
-            className={`${ACTION_BASE} bg-brand-accent font-bold text-white`}
+            onClick={() => confirmDelivery(order.id)}
+            disabled={busy}
+            className={`${ACTION_BASE} bg-brand-accent font-bold text-white disabled:opacity-60`}
           >
             Confirmar Entrega en Local
           </button>
-          <button
-            type="button"
-            onClick={() => onRequestCancel(order)}
-            className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
-          >
-            Cancelar Pedido
-          </button>
+          {order.actions.cancel && (
+            <button
+              type="button"
+              onClick={() => onRequestCancel(order)}
+              className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
+            >
+              Cancelar Pedido
+            </button>
+          )}
         </div>
+      </div>
+    );
+  }
+
+  if (order.status === "preparacion" && !order.actions.assemble) {
+    return (
+      <div className={base}>
+        <p className={SECTION_LABEL}>ESTATUS ADMINISTRATIVO</p>
+        <div className="flex w-full items-center gap-2 pt-1">
+          <span className="size-3 rounded-xl bg-[#d9a441]" />
+          <span className="text-[12px] font-bold leading-[16px] tracking-[0.12px] text-ink">Esperando anticipo</span>
+        </div>
+        {order.actions.cancel && (
+          <div className="flex w-full flex-col pt-2">
+            <button
+              type="button"
+              onClick={() => onRequestCancel(order)}
+              className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
+            >
+              Cancelar Pedido
+            </button>
+          </div>
+        )}
       </div>
     );
   }
@@ -268,17 +295,20 @@ function ActionsColumn({ order, onRequestCancel, onRequestTotal }: ActionsColumn
           <button
             type="button"
             onClick={() => completeAssembly(order.id)}
-            className={`${ACTION_BASE} bg-brand-accent font-bold text-white`}
+            disabled={busy}
+            className={`${ACTION_BASE} bg-brand-accent font-bold text-white disabled:opacity-60`}
           >
             Completar Armado
           </button>
-          <button
-            type="button"
-            onClick={() => onRequestCancel(order)}
-            className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
-          >
-            Cancelar Pedido
-          </button>
+          {order.actions.cancel && (
+            <button
+              type="button"
+              onClick={() => onRequestCancel(order)}
+              className={`${ACTION_BASE} bg-surface-high font-semibold text-ink`}
+            >
+              Cancelar Pedido
+            </button>
+          )}
         </div>
       </div>
     );
@@ -292,7 +322,8 @@ function ActionsColumn({ order, onRequestCancel, onRequestTotal }: ActionsColumn
           <button
             type="button"
             onClick={() => confirmDelivery(order.id)}
-            className={`${ACTION_BASE} bg-[#004cca] font-bold text-white`}
+            disabled={busy}
+            className={`${ACTION_BASE} bg-[#004cca] font-bold text-white disabled:opacity-60`}
           >
             Confirmar Entrega en Sucursal
           </button>

@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
+import { formatMoney } from "@/shared/lib/money";
 import { countPieces } from "../services/order.transitions";
 import type { Order } from "../types";
 
@@ -53,7 +54,7 @@ export function OrderTotalModal({ order, onClose }: OrderTotalModalProps) {
           </div>
           <div className="flex w-full items-center justify-between">
             <span className="text-[12px] font-semibold leading-[16px] text-ink-muted">Importe total</span>
-            <span className="text-[12px] italic leading-[16px] text-placeholder">(pendiente)</span>
+            <span className="text-[14px] font-bold leading-[20px] text-ink">{`${formatMoney(order.total)} MXN`}</span>
           </div>
         </div>
       </div>

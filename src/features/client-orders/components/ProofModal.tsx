@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Spinner } from "@heroui/react";
 import { X } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { ProofPicker } from "@/features/collections";
-import { formatClabe, usePayoutAccount } from "@/features/payout";
+import { formatClabe } from "@/features/payout";
 import { advanceAmount, orderTotal } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
@@ -16,7 +18,7 @@ type ProofModalProps = { order: ClientOrder; onClose: () => void };
 
 export function ProofModal({ order, onClose }: ProofModalProps) {
   const form = useProofForm(order.id, onClose);
-  const account = usePayoutAccount(order.distributorId);
+  const account = order.distributorBank;
   const [copied, setCopied] = useState(false);
 
   const copyClabe = async () => {
@@ -77,6 +79,7 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
             </div>
           )}
           <ProofPicker file={form.file} onChange={form.changeFile} error={form.error} />
+          <FormAlert message={form.formError} />
         </form>
 
         <div className="flex items-center justify-between bg-surface-low px-6 py-4">
@@ -90,8 +93,10 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
           <button
             type="submit"
             form={FORM_ID}
-            className="rounded-lg bg-brand px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
+            disabled={form.pending}
+            className="flex items-center gap-2 rounded-lg bg-brand px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
           >
+            {form.pending && <Spinner size="sm" color="current" />}
             Enviar comprobante
           </button>
         </div>
