@@ -97,6 +97,9 @@ export type ClientOrder = {
     cancel: boolean;
   };
   refundPending: boolean;
+  refundAmount: number;
+  /** Saldo que falta por pagar (lo calcula el backend; 0 si ya se liquidó o se canceló). */
+  balance: number;
   distributorBank?: { bank: string; holder: string; clabe: string };
   distributorId: string;
   distributorName: string;

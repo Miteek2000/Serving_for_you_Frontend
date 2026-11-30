@@ -49,10 +49,12 @@ export function collectionOrderFromApi(pedido: PedidoApi): CollectionOrder {
     deliveryDate: pedido.fecha_entrega_estimada ?? undefined,
     payments: pedido.pagos.filter((pago) => pago.estado !== "ANULADO").map(paymentFromApi),
     billing: BILLING[pedido.estado_cobro],
+    refundAmount: pedido.monto_por_reembolsar,
     actions: {
       validate: pedido.acciones.validar_anticipo,
       reject: pedido.acciones.rechazar_anticipo,
       settle: pedido.acciones.registrar_liquidacion,
+      settleCash: pedido.acciones.liquidar_en_efectivo,
       refund: pedido.acciones.registrar_reembolso,
     },
   };

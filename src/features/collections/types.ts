@@ -35,7 +35,8 @@ export type CollectionOrder = {
   deliveryDate?: string;
   payments: Payment[];
   billing: BillingState;
-  actions: { validate: boolean; reject: boolean; settle: boolean; refund: boolean };
+  refundAmount: number;
+  actions: { validate: boolean; reject: boolean; settle: boolean; settleCash: boolean; refund: boolean };
 };
 
 export type PaymentTabInfo = {
@@ -48,4 +49,4 @@ export type CollectionSummary = {
   advancesCollected: number;
   pendingBalances: number;
   settledToday: number;
-};
+};

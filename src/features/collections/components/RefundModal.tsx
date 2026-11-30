@@ -7,7 +7,6 @@ import { FormAlert } from "@/shared/components/FormAlert";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
 import { useCollections } from "../context/CollectionsProvider";
 import { formatMoney } from "../services/collection.format";
-import { collectedOf } from "../services/collection.rules";
 import { ProofPicker } from "./ProofPicker";
 
 type Props = { orderId: string; onClose: () => void };
@@ -51,7 +50,7 @@ export function RefundModal({ orderId, onClose }: Props) {
         <div className="flex flex-col gap-5 p-6">
           <header className="flex flex-col gap-2">
             <span className="w-fit rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#78350f]">
-              Pedido cancelado • Reembolso del anticipo
+              Pedido cancelado • Reembolso de lo cobrado
             </span>
             <h2 className="text-2xl font-bold text-slate-900">Registrar Reembolso</h2>
           </header>
@@ -67,7 +66,7 @@ export function RefundModal({ orderId, onClose }: Props) {
               <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-wide text-slate-500">
                 Monto a reembolsar
               </p>
-              <p className="text-3xl font-bold text-[#903f00]">{formatMoney(collectedOf(order))}</p>
+              <p className="text-3xl font-bold text-[#903f00]">{formatMoney(order.refundAmount)}</p>
             </div>
           </section>
 

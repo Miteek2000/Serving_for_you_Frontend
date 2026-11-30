@@ -3,7 +3,8 @@
 import { Button } from "@heroui/react";
 import { FormAlert } from "@/shared/components/FormAlert";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
-import { useSettlementForm } from "../hooks/useSettlementForm";
+import { FieldMessage } from "@/shared/components/FieldMessage";
+import { CASH_LOCKED, useSettlementForm } from "../hooks/useSettlementForm";
 import { balanceOf, advanceOf } from "../services/collection.rules";
 import { formatMoney } from "../services/collection.format";
 import { MethodCards } from "./MethodCards";
@@ -76,6 +77,7 @@ export function SettlementModal({ orderId, onClose }: Props) {
             value={form.values.metodo}
             onChange={form.setMetodo}
             error={form.errors.metodo}
+            disabled={form.cashAllowed ? {} : { EFECTIVO: CASH_LOCKED }}
           />
 
           {form.values.metodo === "TRANSFERENCIA" && (
@@ -86,11 +88,34 @@ export function SettlementModal({ orderId, onClose }: Props) {
             />
           )}
 
+          {!form.delivered && (
+            <div className="flex flex-col gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="text-sm font-semibold text-[#78350f]">
+                El pedido aún no se entrega
+              </p>
+              <p className="text-xs leading-5 text-[#78350f]">
+                Registrar el pago final ahora lo marca como pagado al 100%, pero sigue
+                pendiente de entrega. Si después se cancela, lo cobrado quedará como
+                reembolso pendiente.
+              </p>
+              <label className="flex cursor-pointer items-start gap-2 text-xs font-medium text-[#78350f]">
+                <input
+                  type="checkbox"
+                  checked={form.values.confirmado}
+                  onChange={(event) => form.setConfirmado(event.target.checked)}
+                  className="mt-0.5 size-4 accent-[#065f46]"
+                />
+                Recibí el pago antes de la entrega; registrar el pago final de todos modos
+              </label>
+              <FieldMessage message={form.errors.confirmar} />
+            </div>
+          )}
+
           <FormAlert message={form.formError} />
 
           <p className="rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-500">
             Esta acción queda registrada en la bitácora de auditoría y marca el
-            pedido como pagado por completo.
+            pedido como pagado por completo. No cambia su estado de entrega.
           </p>
         </div>
 
@@ -113,4 +138,4 @@ export function SettlementModal({ orderId, onClose }: Props) {
       </form>
     </ModalBackdrop>
   );
-}
+}

@@ -23,9 +23,11 @@ type MethodCardsProps = {
   value: PaymentMethod | null;
   onChange: (value: PaymentMethod) => void;
   error?: string;
+  /** Métodos que no se pueden usar todavía, con el motivo que se muestra en la tarjeta. */
+  disabled?: Partial<Record<PaymentMethod, string>>;
 };
 
-export function MethodCards({ value, onChange, error }: MethodCardsProps) {
+export function MethodCards({ value, onChange, error, disabled = {} }: MethodCardsProps) {
   return (
     <div className="flex w-full flex-col items-start gap-[6px]">
       <p className="text-[12px] font-bold leading-[16px] tracking-[0.12px] text-ink">
@@ -39,10 +41,14 @@ export function MethodCards({ value, onChange, error }: MethodCardsProps) {
       >
         {OPTIONS.map((option) => {
           const checked = value === option.value;
+          const blocked = disabled[option.value];
           return (
             <label
               key={option.value}
-              className={`flex cursor-pointer flex-col gap-1 rounded-lg p-2 transition-transform active:scale-[0.98] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${
+              aria-disabled={blocked ? true : undefined}
+              className={`flex flex-col gap-1 rounded-lg p-2 transition-transform has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${
+                blocked ? "cursor-not-allowed opacity-50" : "cursor-pointer active:scale-[0.98]"
+              } ${
                 checked
                   ? "bg-[rgba(255,219,202,0.2)] shadow-[0px_0px_0px_2px_#903f00,0px_1px_2px_0px_rgba(0,0,0,0.05)]"
                   : "bg-surface-low"
@@ -53,6 +59,7 @@ export function MethodCards({ value, onChange, error }: MethodCardsProps) {
                 name="metodo"
                 value={option.value}
                 checked={checked}
+                disabled={Boolean(blocked)}
                 onChange={() => onChange(option.value)}
                 className="sr-only"
               />
@@ -69,7 +76,7 @@ export function MethodCards({ value, onChange, error }: MethodCardsProps) {
               <span className="pt-1 text-[12px] font-bold leading-[16px] tracking-[0.12px] text-ink">
                 {option.title}
               </span>
-              <span className="text-[12px] leading-[16px] text-ink-muted">{option.hint}</span>
+              <span className="text-[12px] leading-[16px] text-ink-muted">{blocked ?? option.hint}</span>
             </label>
           );
         })}
@@ -77,4 +84,4 @@ export function MethodCards({ value, onChange, error }: MethodCardsProps) {
       <FieldMessage message={error} />
     </div>
   );
-}
+}

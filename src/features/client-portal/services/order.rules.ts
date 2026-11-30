@@ -10,10 +10,9 @@ export const advanceAmount = (order: ClientOrder) =>
 
 export const advancePaid = (order: ClientOrder) => order.advance.status === "CONFIRMADO";
 
-export function balanceOf(order: ClientOrder) {
-  if (order.stage === "CANCELADO" || order.stage === "ENTREGADO") return 0;
-  return advancePaid(order) ? round2(orderTotal(order) - advanceAmount(order)) : orderTotal(order);
-}
+// El pago y la entrega van por separado: un pedido entregado puede deber saldo y uno en
+// preparación puede estar ya liquidado. El saldo viene del backend.
+export const balanceOf = (order: ClientOrder) => order.balance;
 
 export const refundPending = (order: ClientOrder) => order.refundPending;
 

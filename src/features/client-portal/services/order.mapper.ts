@@ -53,6 +53,8 @@ export function clientOrderFromApi(pedido: PedidoApi): ClientOrder {
     apiId: pedido.id_pedido,
     actions: { uploadProof: pedido.acciones.subir_comprobante, cancel: pedido.acciones.cancelar_cliente },
     refundPending: pedido.reembolso_pendiente,
+    refundAmount: pedido.monto_por_reembolsar,
+    balance: pedido.saldo_restante,
     distributorBank:
       bank.clabe && bank.banco && bank.titular ? { bank: bank.banco, holder: bank.titular, clabe: bank.clabe } : undefined,
     distributorId: bank.id_distribuidor,

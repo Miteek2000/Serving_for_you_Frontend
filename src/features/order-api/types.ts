@@ -46,6 +46,7 @@ export type AccionesApi = {
   confirmar_entrega: boolean;
   cancelar_proveedor: boolean;
   registrar_liquidacion: boolean;
+  liquidar_en_efectivo: boolean;
   registrar_reembolso: boolean;
 };
 
@@ -78,6 +79,7 @@ export type PedidoApi = {
   saldo_restante: number;
   cancelable_por_cliente: boolean;
   reembolso_pendiente: boolean;
+  monto_por_reembolsar: number;
   monto_cobrado: number;
   estado_cobro: EstadoCobroApi;
   acciones: AccionesApi;

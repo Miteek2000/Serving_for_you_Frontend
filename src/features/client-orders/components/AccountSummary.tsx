@@ -1,6 +1,6 @@
 import { CreditCard, Undo2 } from "lucide-react";
 import { formatMoney, round2 } from "@/shared/lib/money";
-import { advanceAmount, advancePaid, orderTotal, refundPending } from "@/features/client-portal";
+import { advanceAmount, advancePaid, balanceOf, orderTotal, refundPending } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
 import { BalancePayment } from "./BalancePayment";
 
@@ -8,8 +8,9 @@ export function AccountSummary({ order }: { order: ClientOrder }) {
   const total = orderTotal(order);
   const advance = advanceAmount(order);
   const paid = advancePaid(order);
-  const open = order.stage !== "CANCELADO" && order.stage !== "ENTREGADO";
+  const balance = balanceOf(order);
   const percent = order.advance.percent;
+  const settled = Boolean(order.settlement) && order.stage !== "CANCELADO";
 
   return (
     <aside className="flex flex-col gap-5 self-start rounded-2xl bg-surface-low p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:p-6">
@@ -53,24 +54,30 @@ export function AccountSummary({ order }: { order: ClientOrder }) {
         </p>
       </div>
 
-      {open && (
+      {balance > 0 && (
         <div className="flex flex-col gap-1 rounded-lg bg-surface-high p-4">
           <div className="flex items-center justify-between">
-            <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">Restante Contra Entrega</p>
-            <p className="text-[16px] font-bold leading-6 text-ink">{`${formatMoney(round2(total - advance))} MXN`}</p>
+            <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">
+              {order.stage === "ENTREGADO" ? "Saldo pendiente de liquidar" : "Restante Contra Entrega"}
+            </p>
+            <p className="text-[16px] font-bold leading-6 text-ink">{`${formatMoney(balance)} MXN`}</p>
           </div>
           <p className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
-            Se liquida al recibir en sucursal, en efectivo o por transferencia
+            {order.stage === "ENTREGADO"
+              ? "El pedido ya se entregó; falta registrar el pago del saldo"
+              : "Se liquida al recibir en sucursal, en efectivo o por transferencia"}
           </p>
         </div>
       )}
 
-      {(order.stage === "EN_PROCESO" || order.stage === "EN_ENVIO") && <BalancePayment order={order} />}
+      {balance > 0 && order.stage !== "PENDIENTE" && order.stage !== "POR_VALIDAR" && <BalancePayment order={order} />}
 
-      {order.stage === "ENTREGADO" && (
+      {settled && (
         <div className="flex flex-col gap-1 rounded-lg bg-[#d1fae5] p-4">
           <div className="flex items-center justify-between">
-            <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-[#065f46]">Saldo liquidado al recibir</p>
+            <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-[#065f46]">
+              {order.stage === "ENTREGADO" ? "Saldo liquidado" : "Saldo liquidado antes de la entrega"}
+            </p>
             <p className="text-[16px] font-bold leading-6 text-[#065f46]">{`${formatMoney(round2(total - advance))} MXN`}</p>
           </div>
           <p className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-[#065f46]/80">
@@ -88,10 +95,10 @@ export function AccountSummary({ order }: { order: ClientOrder }) {
               <Undo2 className="size-[15px] text-brand" strokeWidth={1.75} aria-hidden />
               Reembolso pendiente
             </p>
-            <p className="text-[16px] font-bold leading-6 text-ink">{`${formatMoney(advance)} MXN`}</p>
+            <p className="text-[16px] font-bold leading-6 text-ink">{`${formatMoney(order.refundAmount)} MXN`}</p>
           </div>
           <p className="text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
-            El distribuidor te devolverá tu anticipo íntegro
+            El distribuidor te devolverá íntegro lo que pagaste
           </p>
         </div>
       )}
