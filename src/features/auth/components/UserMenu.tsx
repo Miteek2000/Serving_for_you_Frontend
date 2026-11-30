@@ -41,11 +41,11 @@ export function UserMenu({ fallbackName }: { fallbackName?: string }) {
   }
 
   return (
-    <div className="relative flex items-center gap-2 pl-1">
+    <div className="relative flex min-w-0 items-center gap-2 pl-1">
       {loading && !name ? (
         <span className="h-4 w-24 animate-pulse rounded bg-[rgba(221,193,179,0.45)]" aria-hidden />
       ) : (
-        <p className="whitespace-nowrap text-[14px] font-bold leading-[17.5px] text-ink">{name}</p>
+        <p className="max-w-[96px] truncate whitespace-nowrap text-[14px] font-bold leading-[17.5px] text-ink sm:max-w-[240px]">{name}</p>
       )}
       <button
         type="button"

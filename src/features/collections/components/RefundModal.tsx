@@ -45,7 +45,7 @@ export function RefundModal({ orderId, onClose }: Props) {
       <form
         noValidate
         onSubmit={submit}
-        className="animate-modal-card w-full max-w-[560px] overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="animate-modal-card max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-2xl bg-white shadow-2xl"
       >
         <div className="h-1.5 bg-gradient-to-r from-[#903f00] to-[#f59e0b]" />
         <div className="flex flex-col gap-5 p-6">

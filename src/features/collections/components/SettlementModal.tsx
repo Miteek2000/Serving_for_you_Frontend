@@ -22,7 +22,7 @@ export function SettlementModal({ orderId, onClose }: Props) {
       <form
         noValidate
         onSubmit={form.submit}
-        className="animate-modal-card w-full max-w-[560px] overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="animate-modal-card max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-2xl bg-white shadow-2xl"
       >
         <div className="h-1.5 bg-gradient-to-r from-[#065f46] to-[#34d399]" />
 

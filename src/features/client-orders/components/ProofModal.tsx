@@ -34,7 +34,7 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
 
   return (
     <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
-      <div className="animate-modal-card motion-reduce:animate-none flex w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
+      <div className="animate-modal-card motion-reduce:animate-none flex max-h-[92vh] w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
         <div className="flex items-center justify-between bg-surface-low px-6 py-4">
           <h2 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">
             {`Comprobante de anticipo ${order.id}`}
@@ -49,7 +49,7 @@ export function ProofModal({ order, onClose }: ProofModalProps) {
           </button>
         </div>
 
-        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex flex-col gap-4 p-6">
+        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex min-h-0 flex-col gap-4 overflow-y-auto p-6">
           <div className="flex items-center justify-between rounded-lg bg-surface-low p-4">
             <div className="flex flex-col">
               <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted">

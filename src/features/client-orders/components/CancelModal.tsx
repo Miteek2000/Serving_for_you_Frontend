@@ -20,7 +20,7 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
 
   return (
     <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
-      <div className="animate-modal-card motion-reduce:animate-none flex w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
+      <div className="animate-modal-card motion-reduce:animate-none flex max-h-[92vh] w-full max-w-[480px] flex-col overflow-clip rounded-lg bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
         <div className="flex items-center justify-between bg-surface-low px-6 py-4">
           <h2 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">{`Cancelar pedido ${order.id}`}</h2>
           <button
@@ -33,10 +33,10 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
           </button>
         </div>
 
-        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex flex-col items-start gap-2 p-6">
+        <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex min-h-0 flex-col items-start gap-2 overflow-y-auto p-6">
           <p className="pb-2 text-[14px] leading-5 text-ink-muted">
             {advancePaid(order)
-              ? `Al cancelar, el anticipo de ${formatMoney(advanceAmount(order))} MXN no es reembolsable.`
+              ? `Al cancelar, el distribuidor te devolverá el anticipo de ${formatMoney(advanceAmount(order))} MXN.`
               : "Aún no se confirma tu anticipo, así que no habrá ningún cargo."}
           </p>
           <label htmlFor="motivo-cliente" className={`w-full ${LABEL}`}>

@@ -8,7 +8,6 @@ export type ClientNavKey = "catalogo" | "pedidos";
 export type ClientHeaderProps = {
   active: ClientNavKey;
   user: { name: string; role: string };
-  catalogCount?: number;
   shippingCount?: number;
   cart?: { label: string; href: string } | null;
 };

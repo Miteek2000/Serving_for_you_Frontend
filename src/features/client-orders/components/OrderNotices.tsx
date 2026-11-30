@@ -78,7 +78,7 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
               <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">Acción de Gestión de Pedido</p>
               <p className="text-[12px] leading-4 text-ink-muted">
                 {advancePaid(order)
-                  ? "Puedes cancelar antes de que salga a ruta; el anticipo no es reembolsable."
+                  ? "Puedes cancelar antes de que salga a ruta; el distribuidor te devolverá el anticipo."
                   : "Como aún no se confirma tu anticipo, puedes cancelar este pedido sin ningún cargo."}
               </p>
             </div>
