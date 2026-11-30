@@ -1,4 +1,4 @@
-import type { Order, OrderFilter, OrderFilterTab, OrderStatus } from "../types";
+import type { OrderFilter, OrderFilterTab, OrderStatus } from "../types";
 
 export const ORDER_TABS: OrderFilterTab[] = [
   { id: "todos", label: "Todos" },

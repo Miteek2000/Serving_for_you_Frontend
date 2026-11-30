@@ -14,17 +14,22 @@ type AvatarPickerProps = {
 
 export function AvatarPicker({ file, onChange, error }: AvatarPickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState<{ file: File; url: string } | null>(null);
+  const preview = file && loaded?.file === file ? loaded.url : null;
   const [localError, setLocalError] = useState<string>();
 
   useEffect(() => {
-    if (!file) {
-      setPreview(null);
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
+    if (!file) return;
+    let active = true;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (active) setLoaded({ file, url: String(reader.result) });
+    };
+    reader.readAsDataURL(file);
+    return () => {
+      active = false;
+      reader.abort();
+    };
   }, [file]);
 
   function pick(selected?: File) {

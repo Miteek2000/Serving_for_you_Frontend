@@ -9,9 +9,11 @@ export function useDistributorSearch() {
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [distributors, setDistributors] = useState<DistributorRef[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [settled, setSettled] = useState<string>();
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const requestKey = `${debounced}|${attempt}`;
+  const loading = settled !== requestKey;
 
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(query.trim()), 300);
@@ -20,7 +22,6 @@ export function useDistributorSearch() {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     void fetchDistributors(debounced).then((result) => {
       if (!active) return;
       if (result.ok) {
@@ -29,12 +30,12 @@ export function useDistributorSearch() {
       } else {
         setError(result.message);
       }
-      setLoading(false);
+      setSettled(requestKey);
     });
     return () => {
       active = false;
     };
-  }, [debounced, attempt]);
+  }, [debounced, attempt, requestKey]);
 
   return { query, setQuery, visible: distributors, loading, error, reload: () => setAttempt((value) => value + 1) };
 }

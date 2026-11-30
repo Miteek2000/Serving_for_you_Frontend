@@ -31,15 +31,15 @@ const OrdersContext = createContext<OrdersContextValue | null>(null);
 
 export function OrdersProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [settled, setSettled] = useState(-1);
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const loading = settled !== attempt;
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string>();
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     void fetchPedidosDistribuidor().then((result) => {
       if (!active) return;
       if (result.ok) {
@@ -48,7 +48,7 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
       } else {
         setError(result.message);
       }
-      setLoading(false);
+      setSettled(attempt);
     });
     return () => {
       active = false;

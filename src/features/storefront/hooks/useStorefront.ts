@@ -21,9 +21,11 @@ export function useStorefront(distributorId: string) {
   const [data, setData] = useState<Loaded | null>(null);
   const [categories, setCategories] = useState<string[]>([]);
   const [hasProducts, setHasProducts] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [settled, setSettled] = useState<string>();
   const [error, setError] = useState<{ status: number; message: string }>();
   const [attempt, setAttempt] = useState(0);
+  const requestKey = `${distributorId}|${category}|${debounced}|${attempt}`;
+  const loading = settled !== requestKey;
 
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(query.trim()), 300);
@@ -32,7 +34,6 @@ export function useStorefront(distributorId: string) {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     void fetchStorefront(distributorId, {
       categoria: category === ALL ? undefined : category,
       q: debounced || undefined,
@@ -40,7 +41,7 @@ export function useStorefront(distributorId: string) {
       if (!active) return;
       if (!result.ok) {
         setError({ status: result.status, message: result.message });
-        setLoading(false);
+        setSettled(requestKey);
         return;
       }
       const { distributor, products, counts } = result.data;
@@ -59,12 +60,12 @@ export function useStorefront(distributorId: string) {
         return names.length > 0 || current.length === 0 ? names : current;
       });
       if (products.length > 0 && category === ALL && !debounced) setHasProducts(true);
-      setLoading(false);
+      setSettled(requestKey);
     });
     return () => {
       active = false;
     };
-  }, [distributorId, category, debounced, attempt]);
+  }, [distributorId, category, debounced, attempt, requestKey]);
 
   const options = useMemo(() => categories, [categories]);
 

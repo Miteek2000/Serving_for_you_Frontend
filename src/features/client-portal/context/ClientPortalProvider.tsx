@@ -36,15 +36,15 @@ const ClientPortalContext = createContext<ClientPortalValue | null>(null);
 
 export function ClientPortalProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<ClientOrder[]>([]);
-  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [settled, setSettled] = useState(-1);
   const [ordersError, setOrdersError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const ordersLoading = settled !== attempt;
   const [cart, setCart] = useState<Cart>(EMPTY_CART);
   const [address, setAddress] = useState("");
 
   useEffect(() => {
     let active = true;
-    setOrdersLoading(true);
     void fetchMisPedidos().then((result) => {
       if (!active) return;
       if (result.ok) {
@@ -53,7 +53,7 @@ export function ClientPortalProvider({ children }: { children: ReactNode }) {
       } else {
         setOrdersError(result.message);
       }
-      setOrdersLoading(false);
+      setSettled(attempt);
     });
     return () => {
       active = false;

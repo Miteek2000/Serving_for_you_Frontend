@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
 import { useEffect } from "react";
-import { Boxes, CalendarClock, ClipboardList, Landmark, Lock, Wallet, Croissant, type LucideIcon } from "lucide-react";
+import { Lock, Croissant } from "lucide-react";
 import { usePayoutLock } from "@/features/payout/hooks/usePayoutLock";
 import { NAV_ITEMS, type NavKey } from "./nav-items";
 
@@ -16,14 +15,6 @@ type SidebarProps = {
 };
 
 const WIDTH_CLASS = { 256: "w-[256px]", 288: "w-[288px]" } as const;
-
-const ICONS: Record<NavKey, LucideIcon> = {
-  catalogo: Boxes,
-  pedidos: ClipboardList,
-  lotes: CalendarClock,
-  cobranza: Wallet,
-  cobro: Landmark,
-};
 
 export function Sidebar({ active, width, open, onClose }: SidebarProps) {
   const locked = usePayoutLock();

@@ -40,13 +40,13 @@ const CollectionsContext = createContext<CollectionsContextValue | null>(null);
 export function CollectionsProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState<CollectionOrder[]>([]);
   const [summary, setSummary] = useState<CollectionSummary>(EMPTY_SUMMARY);
-  const [loading, setLoading] = useState(true);
+  const [settled, setSettled] = useState(-1);
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const loading = settled !== attempt;
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
     void fetchCobranza().then((result) => {
       if (!active) return;
       if (result.ok) {
@@ -56,11 +56,11 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       } else {
         setError(result.message);
       }
-      setLoading(false);
+      setSettled(attempt);
     }).catch((reason: unknown) => {
       if (!active) return;
       setError(reason instanceof Error ? reason.message : "No pudimos procesar la cobranza");
-      setLoading(false);
+      setSettled(attempt);
     });
     return () => {
       active = false;

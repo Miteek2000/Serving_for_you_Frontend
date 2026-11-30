@@ -22,8 +22,10 @@ export function useBatchList() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
+  const requestKey = `${ownerId}|${filter}|${search}|${page}|${reloadKey}`;
   const [data, setData] = useState<Data>({ batches: [], counts: EMPTY_COUNTS, totalPages: 1 });
-  const [loading, setLoading] = useState(true);
+  const [settled, setSettled] = useState<string>();
+  const loading = settled !== requestKey;
   const [error, setError] = useState<string>();
 
   // Espera a que dejes de escribir antes de buscar.
@@ -38,10 +40,9 @@ export function useBatchList() {
   useEffect(() => {
     if (!ownerId) return;
     let active = true;
-    setLoading(true);
     void fetchBatches({ estado: filter, q: search, page, pageSize: PAGE_SIZE }).then((result) => {
       if (!active) return;
-      setLoading(false);
+      setSettled(requestKey);
       if (!result.ok) return setError(result.message);
       setError(undefined);
       setData({
@@ -53,7 +54,7 @@ export function useBatchList() {
     return () => {
       active = false;
     };
-  }, [ownerId, filter, search, page, reloadKey]);
+  }, [ownerId, filter, search, page, reloadKey, requestKey]);
 
   const tabs = BATCH_TABS.map((tab) => ({ ...tab, count: data.counts[tab.id] ?? 0 }));
 
