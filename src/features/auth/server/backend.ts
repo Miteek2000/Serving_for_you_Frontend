@@ -1,10 +1,28 @@
 import "server-only";
+import { isIP } from "node:net";
+import { headers } from "next/headers";
 
 const API_BASE_URL = (process.env.API_BASE_URL ?? "").replace(/\/+$/, "");
 const TIMEOUT_MS = 10_000;
 const APP_ORIGIN = process.env.APP_ORIGIN ?? "";
 
 export type BackendResponse = { status: number; data: unknown };
+
+/**
+ * IP real de quien hace la petición. Caddy la pone en X-Forwarded-For (sobrescribe lo que mande el
+ * cliente). Se reenvía al backend: sin esto, todas las peticiones llegan con la IP de este servidor
+ * y el límite de peticiones (login, registros, listados…) se agota entre todos los usuarios juntos.
+ * Se toma la última IP de la cadena: es la que añadió el proxy más cercano, no la que inventa el cliente.
+ */
+async function clientIp(): Promise<string | null> {
+  try {
+    const forwarded = (await headers()).get("x-forwarded-for");
+    const last = forwarded?.split(",").pop()?.trim();
+    return last && isIP(last) ? last : null;
+  } catch {
+    return null; // fuera de una petición (compilación, pruebas): no hay IP que reenviar
+  }
+}
 
 export async function backendFetch(
   path: string,
@@ -15,11 +33,14 @@ export async function backendFetch(
     return { status: 500, data: { detail: "La conexión con el servidor no está configurada." } };
   }
 
+  const ip = await clientIp();
+
   try {
     const response = await fetch(`${API_BASE_URL}${path}`, {
       method: init.method,
       headers: {
         Accept: "application/json",
+        ...(ip ? { "X-Forwarded-For": ip } : {}),
         ...(APP_ORIGIN ? { Origin: APP_ORIGIN } : {}),
         ...(init.body !== undefined && !(init.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),
         ...(init.token ? { Authorization: `Bearer ${init.token}` } : {}),
