@@ -1,7 +1,10 @@
 "use client";
 
-import { Coffee, CircleCheck, CircleX, Lock, MapPin, Store, Truck } from "lucide-react";
+import { Coffee, CircleCheck, CircleX, Lock, MapPin, Store, Truck, Undo2 } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { splitCancelReason } from "@/shared/lib/cancel-reason";
+import { formatMoney } from "@/shared/lib/money";
 import { useOrders } from "../context/OrdersProvider";
 import { isPickup } from "../services/order.transitions";
 import type { Order, OrderItem, OrderStatus } from "../types";
@@ -99,6 +102,23 @@ function CardHead({ order }: { order: Order }) {
             </span>
           </span>
         )}
+        {order.status === "cancelado" && order.refund?.state === "pending" && (
+          <Link
+            href={`/cobranza?tab=reembolsos&q=${encodeURIComponent(order.id)}`}
+            className="flex items-center gap-[6px] rounded-xl bg-[#fef3c7] px-3 py-1 transition-transform active:scale-[0.97]"
+          >
+            <Undo2 className="size-[12px] text-[#92400e]" strokeWidth={2} aria-hidden />
+            <span className="whitespace-nowrap text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#92400e]">
+              {`REEMBOLSAR ${formatMoney(order.refund.amount)} MXN`}
+            </span>
+          </Link>
+        )}
+        {order.status === "cancelado" && order.refund?.state === "done" && (
+          <span className="flex items-center gap-[6px] rounded-xl bg-[#d1fae5] px-3 py-1">
+            <CircleCheck className="size-[12px] text-[#065f46]" strokeWidth={2} aria-hidden />
+            <span className="whitespace-nowrap text-[11px] font-bold leading-[14px] tracking-[0.22px] text-[#065f46]">REEMBOLSADO</span>
+          </span>
+        )}
         {isPickup(order) && (
           <span className="flex items-center gap-[6px] rounded-xl bg-surface-high px-3 py-1">
             <Store className="size-[12px] text-brand" strokeWidth={2} aria-hidden />
@@ -147,9 +167,22 @@ function StoreColumn({ order }: { order: Order }) {
         <p className="w-full text-[14px] font-medium leading-[22.75px] text-ink">{order.address}</p>
         {order.motive && (
           <div className="flex w-full flex-col items-start pt-[4.6px]">
-            <p className="w-fit rounded-[2px] bg-surface-high py-1 pl-2 pr-[41.47px] text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-placeholder">
-              {order.motive}
-            </p>
+            {(() => {
+              const { reason, reminder } = splitCancelReason(order.motive.replace(/^Motivo:\s*/, ""));
+              return (
+                <div className="flex w-full flex-col items-start gap-2">
+                  <p className="w-fit rounded-[2px] bg-surface-high py-1 pl-2 pr-[41.47px] text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-placeholder">
+                    {`Motivo: ${reason || "No se indicó un motivo."}`}
+                  </p>
+                  {reminder && (
+                    <p className="w-full rounded-lg bg-[#fef3c7] px-3 py-2 text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-[#92400e]">
+                      <span className="block font-bold uppercase">Recordatorio de reembolso</span>
+                      {reminder}
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         )}
       </div>

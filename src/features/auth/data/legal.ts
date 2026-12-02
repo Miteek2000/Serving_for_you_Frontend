@@ -80,7 +80,7 @@ export const PRIVACY: LegalSection[] = [
   {
     title: "1. Responsable",
     paragraphs: [
-      "El responsable del tratamiento de tus datos personales es Serving for You. Razón social y domicilio: [por definir]. Correo de contacto para tus derechos: [por definir].",
+      "El responsable del tratamiento de tus datos personales es Serving for You, un trabajo escolar sin fines comerciales. Razón social y domicilio: no aplica, por tratarse de un proyecto escolar. Correo de contacto para tus derechos: 243748@ids.upchiapas.edu.mx.",
     ],
   },
   {

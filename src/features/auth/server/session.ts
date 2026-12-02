@@ -11,8 +11,8 @@ export async function setSession(token: string, rol: Rol) {
 
 export async function clearSession() {
   const store = await cookies();
-  store.delete(SESSION_COOKIE);
-  store.delete(ROLE_COOKIE);
+  store.set(SESSION_COOKIE, "", { ...COOKIE_OPTIONS, maxAge: 0 });
+  store.set(ROLE_COOKIE, "", { ...COOKIE_OPTIONS, maxAge: 0 });
 }
 
 export async function getToken(): Promise<string | null> {
