@@ -19,6 +19,8 @@ export type Order = {
   total: number;
   actions: OrderActions;
   settled: boolean;
+  collected: number;
+  refund?: { state: "pending" | "done"; amount: number };
   status: OrderStatus;
   storeName: string;
   branch: string;

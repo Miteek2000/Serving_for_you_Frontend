@@ -16,7 +16,12 @@ const FORM_ID = "cancelar-pedido-cliente";
 type CancelModalProps = { order: ClientOrder; onClose: () => void };
 
 export function CancelModal({ order, onClose }: CancelModalProps) {
-  const form = useCancelForm(order.id, onClose);
+  const rejectedProof = order.advance.status === "RECHAZADO" && !advancePaid(order);
+  const rejectedAmount = formatMoney(advanceAmount(order));
+  const refundNote = rejectedProof
+    ? `Recordatorio: si la transferencia de ${rejectedAmount.replace(/[^0-9.,]/g, "")} MXN sí se realizó, aplica reembolso al cliente.`
+    : undefined;
+  const form = useCancelForm(order.id, onClose, refundNote);
 
   return (
     <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
@@ -37,7 +42,9 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
           <p className="pb-2 text-[14px] leading-5 text-ink-muted">
             {advancePaid(order)
               ? `Al cancelar, el distribuidor te devolverá el anticipo de ${formatMoney(advanceAmount(order))} MXN.`
-              : "Aún no se confirma tu anticipo, así que no habrá ningún cargo."}
+              : rejectedProof
+                ? `Si tu transferencia de ${rejectedAmount} MXN sí se realizó, al cancelar le avisaremos al distribuidor que te debe un reembolso por ese monto.`
+                : "Aún no se confirma tu anticipo, así que no habrá ningún cargo."}
           </p>
           <label htmlFor="motivo-cliente" className={`w-full ${LABEL}`}>
             Motivo de la cancelación (opcional)

@@ -53,6 +53,12 @@ export function orderFromApi(pedido: PedidoApi): Order {
       cancel: pedido.acciones.cancelar_proveedor,
     },
     settled: pedido.estado_cobro === "PAGADO",
+    collected: pedido.monto_cobrado,
+    refund: pedido.reembolso_pendiente
+      ? { state: "pending", amount: pedido.monto_cobrado }
+      : pedido.estado_cobro === "REEMBOLSADO"
+        ? { state: "done", amount: pedido.monto_cobrado }
+        : undefined,
     status,
     storeName: pedido.cliente.nombre,
     branch: `Tel. ${pedido.cliente.telefono}`,

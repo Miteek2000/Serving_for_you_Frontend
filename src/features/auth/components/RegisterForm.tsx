@@ -161,10 +161,6 @@ export function RegisterForm() {
             <button type="button" onClick={() => setLegalTab("privacidad")} className="font-semibold text-brand underline-offset-2 hover:underline">
               Aviso de Privacidad
             </button>
-            {" y la normativa de "}
-            <button type="button" onClick={() => setLegalTab("terminos")} className="font-semibold text-brand underline-offset-2 hover:underline">
-              Inocuidad Alimentaria &amp; Cadena de Frío
-            </button>
             {" de la plataforma."}
           </span>
         </label>

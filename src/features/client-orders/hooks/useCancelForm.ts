@@ -6,7 +6,7 @@ import { useClientPortal } from "@/features/client-portal";
 import { validateWithYup } from "@/shared/lib/validation";
 import { cancelSchema } from "../schemas/cancel.schema";
 
-export function useCancelForm(orderId: string, onClose: () => void) {
+export function useCancelForm(orderId: string, onClose: () => void, refundNote?: string) {
   const { cancelOrder } = useClientPortal();
   const [error, setError] = useState<string>();
   const [formError, setFormError] = useState<string>();
@@ -23,7 +23,9 @@ export function useCancelForm(orderId: string, onClose: () => void) {
     }
     setFormError(undefined);
     setPending(true);
-    const failure = await cancelOrder(orderId, result.values.motivo);
+    const base = result.values.motivo?.trim() ?? "";
+    const finalMotivo = refundNote ? [base.slice(0, 500 - refundNote.length - 1), refundNote].filter(Boolean).join(" ") : result.values.motivo;
+    const failure = await cancelOrder(orderId, finalMotivo);
     setPending(false);
     if (failure) {
       setFormError(failure);

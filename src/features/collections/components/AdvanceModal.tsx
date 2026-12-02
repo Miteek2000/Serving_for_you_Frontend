@@ -163,6 +163,11 @@ export function AdvanceModal({ initialOrderId, initialMode, onClose }: AdvanceMo
                 }`}
               />
               <FieldMessage message={errors.motivo} />
+              {advance && (
+                <p className="w-full rounded-lg bg-[#fff0d6] p-3 text-[12px] leading-4 text-ink">
+                  {`Si la transferencia sí llegó a tu cuenta, aplica reembolso por ${formatMoney(advance.amount)} MXN. El cliente verá el motivo y el monto que le corresponde.`}
+                </p>
+              )}
             </div>
           ) : (
             <div className="flex w-full flex-col items-start gap-1">

@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
 import { ModalBackdrop } from "@/shared/components/ModalBackdrop";
+import { formatMoney } from "@/shared/lib/money";
 import { useCancelOrderForm } from "../hooks/useCancelOrderForm";
 import type { Order } from "../types";
 
@@ -36,6 +37,11 @@ export function CancelOrderModal({ order, onClose, onConfirm }: CancelOrderModal
         </div>
 
         <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex w-full flex-col items-start gap-2 p-6">
+          <p className="pb-2 text-[14px] leading-5 text-ink-muted">
+            {order.collected > 0
+              ? `Ya se cobraron ${formatMoney(order.collected)} MXN de este pedido. Al cancelar quedará un reembolso pendiente de ese monto a la cafetería, que deberás registrar con su comprobante en Cobranza.`
+              : "Aún no hay anticipo confirmado en este pedido, así que no habrá nada que reembolsar."}
+          </p>
           <label htmlFor="motivo" className={`w-full ${LABEL}`}>
             {"Motivo de la cancelación "}
             <span className="text-[#ba1a1a]">*</span>
