@@ -1,7 +1,8 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
 import { Info, ReceiptText, ShoppingBasket } from "lucide-react";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { useClientPortal, linesTotal } from "@/features/client-portal";
 import { useCheckout } from "../hooks/useCheckout";
@@ -15,7 +16,7 @@ export function OrderPanel() {
   const count = cart.lines.length;
 
   return (
-    <aside className="sticky top-[88px] flex w-full flex-col gap-4 self-start overflow-clip rounded-lg bg-white p-6 card-soft">
+    <aside className="flex lg:sticky lg:top-[88px] w-full flex-col gap-4 self-start overflow-clip rounded-lg bg-white p-4 card-soft sm:p-6">
       <div className="flex items-center justify-between border-b border-solid border-surface-high pb-[5px] pt-1">
         <div className="flex items-center gap-1">
           <span className="flex size-7 items-center justify-center rounded-[4px] bg-brand-accent">
@@ -51,11 +52,14 @@ export function OrderPanel() {
         <PaymentSummary total={linesTotal(cart.lines)} percent={cart.distributor.advancePercent} />
       )}
 
+      <FormAlert message={checkout.formError} />
+
       <Button
         onPress={checkout.confirm}
+        isPending={checkout.pending}
         className="w-full gap-2 rounded-lg bg-brand py-3 text-[14px] font-semibold leading-5 text-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
       >
-        <ReceiptText className="size-4" strokeWidth={1.75} aria-hidden />
+        {checkout.pending ? <Spinner size="sm" color="current" /> : <ReceiptText className="size-4" strokeWidth={1.75} aria-hidden />}
         Confirmar Pedido
       </Button>
 

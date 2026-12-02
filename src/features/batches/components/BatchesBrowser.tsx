@@ -3,20 +3,36 @@
 import { CirclePlus, Layers } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { EmptyState } from "@/shared/components/EmptyState";
-import { useBatches } from "../context/BatchesProvider";
-import { useBatchFilters } from "../hooks/useBatchFilters";
+import { LoadingRegion } from "@/shared/components/Skeleton";
+import { TableSkeleton } from "@/shared/components/skeletons";
+import { useBatchList } from "../hooks/useBatchList";
 import { BatchFilters } from "./BatchFilters";
 import { BatchTable } from "./BatchTable";
+import { EditBatchModal } from "./EditBatchModal";
 
 export function BatchesBrowser() {
-  const { batches } = useBatches();
-  const filters = useBatchFilters(batches);
+  const filters = useBatchList();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [editingId, setEditingId] = useState<string | null>(null);
 
-  if (batches.length === 0) {
+  const isFiltering = filters.filter !== "todos" || filters.query.trim() !== "";
+  const firstLoad = filters.loading && filters.batches.length === 0 && !filters.error;
+
+  if (filters.error) {
+    return (
+      <EmptyState
+        icon={Layers}
+        title="No pudimos cargar tus lotes"
+        description={filters.error}
+        action={{ label: "Reintentar", onPress: filters.reload }}
+      />
+    );
+  }
+
+  if (!firstLoad && !isFiltering && filters.total === 0) {
     return (
       <EmptyState
         icon={Layers}
@@ -41,8 +57,13 @@ export function BatchesBrowser() {
         query={filters.query}
         onQueryChange={filters.changeQuery}
       />
+      {firstLoad ? (
+        <LoadingRegion label="Cargando lotes">
+          <TableSkeleton rows={5} />
+        </LoadingRegion>
+      ) : (
       <BatchTable
-        batches={filters.pageBatches}
+        batches={filters.batches}
         page={filters.page}
         totalPages={filters.totalPages}
         onPageChange={filters.setPage}
@@ -50,7 +71,19 @@ export function BatchesBrowser() {
           filters.changeFilter("todos");
           filters.changeQuery("");
         }}
+        onEdit={(batch) => setEditingId(batch.apiId)}
       />
+      )}
+      {editingId && (
+        <EditBatchModal
+          apiId={editingId}
+          onClose={() => setEditingId(null)}
+          onChanged={() => {
+            setEditingId(null);
+            filters.reload();
+          }}
+        />
+      )}
     </>
   );
 }

@@ -5,25 +5,30 @@ import { ArrowRight, Lock, Mail, MapPin, Phone, ShieldCheck, Store, User } from 
 import { FormAlert } from "@/shared/components/FormAlert";
 import { FieldMessage } from "@/shared/components/FieldMessage";
 import { INVALID } from "@/shared/components/form-styles";
+import { useState } from "react";
 import { useRegisterForm } from "../hooks/useRegisterForm";
 import { AvatarPicker } from "./AvatarPicker";
 import { PasswordInput } from "./PasswordInput";
 import { REGISTER_INPUT, REGISTER_LABEL, RegisterField } from "./RegisterField";
 import { RoleSelector } from "./RoleSelector";
+import { TermsModal } from "./TermsModal";
+import type { LegalTab } from "./TermsModal";
 
 const PASSWORD_INPUT = REGISTER_INPUT.replace("pl-[45px] pr-[17px]", "px-[45px]");
 const ICON = "pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-muted";
 
 export function RegisterForm() {
-  const { role, setRole, errors, formError, clearError, submit, isPending } = useRegisterForm();
+  const { role, setRole, imagen, setImagen, errors, formError, clearError, submit, isPending } = useRegisterForm();
+  const [accepted, setAccepted] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
 
   return (
     <form noValidate onSubmit={submit} className="relative flex w-full flex-col gap-[30px]">
       <RoleSelector value={role} onChange={setRole} />
-      <AvatarPicker name="" />
+      <AvatarPicker file={imagen} onChange={setImagen} error={errors.imagen} />
 
       <div className="flex flex-col gap-6">
-        <div className="flex items-start gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6">
           <RegisterField
             label="Negocio *"
             name="negocio"
@@ -46,7 +51,7 @@ export function RegisterForm() {
           />
         </div>
 
-        <div className="flex items-start gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6">
           <RegisterField
             label="Correo *"
             name="correo"
@@ -84,7 +89,7 @@ export function RegisterForm() {
           maxLength={500}
         />
 
-        <div className="flex items-start gap-6">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-6">
           <div className="flex min-w-px flex-1 flex-col items-start gap-2">
             <label htmlFor="password" className={REGISTER_LABEL}>
               Contraseña *
@@ -139,19 +144,42 @@ export function RegisterForm() {
               type="checkbox"
               name="terminos"
               aria-invalid={errors.terminos ? true : undefined}
-              onChange={() => clearError("terminos")}
+              checked={accepted}
+              onChange={(event) => {
+                setAccepted(event.target.checked);
+                clearError("terminos");
+              }}
               className={`size-[16px] rounded-[2.5px] border border-[#767676] bg-white accent-[#903f00] ${errors.terminos ? INVALID : ""}`}
             />
           </span>
           <span className="text-[16px] font-normal leading-[26px] text-ink-muted">
-            Acepto los <span className="font-semibold text-brand">Términos de Servicio Mayorista</span> y la normativa de{" "}
-            <span className="font-semibold text-brand">Inocuidad Alimentaria &amp; Cadena de Frío</span> de la plataforma.
+            {"Acepto los "}
+            <button type="button" onClick={() => setLegalTab("terminos")} className="font-semibold text-brand underline-offset-2 hover:underline">
+              Términos y Condiciones
+            </button>
+            {", el "}
+            <button type="button" onClick={() => setLegalTab("privacidad")} className="font-semibold text-brand underline-offset-2 hover:underline">
+              Aviso de Privacidad
+            </button>
+            {" de la plataforma."}
           </span>
         </label>
         <FieldMessage message={errors.terminos} />
       </div>
 
       <FormAlert message={formError} />
+
+      {legalTab && (
+        <TermsModal
+          initialTab={legalTab}
+          onClose={() => setLegalTab(null)}
+          onAccept={() => {
+            setAccepted(true);
+            clearError("terminos");
+            setLegalTab(null);
+          }}
+        />
+      )}
 
       <Button
         type="submit"

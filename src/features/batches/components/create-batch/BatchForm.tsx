@@ -1,5 +1,6 @@
 import { Archive, Calendar, Hash } from "lucide-react";
 import { FieldMessage } from "@/shared/components/FieldMessage";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
 import { useBatchForm } from "../../hooks/useBatchForm";
@@ -11,8 +12,10 @@ const INPUT =
 const ICON = "pointer-events-none absolute top-1/2 size-[15px] -translate-y-1/2 text-placeholder";
 const REQUIRED = <span className="text-[#ba1a1a]">*</span>;
 
-export function BatchForm({ onSaved }: { onSaved: () => void }) {
-  const form = useBatchForm(onSaved);
+type BatchFormProps = { onSaved: () => void; onPendingChange?: (pending: boolean) => void };
+
+export function BatchForm({ onSaved, onPendingChange }: BatchFormProps) {
+  const form = useBatchForm({ onSaved, onPendingChange });
   const { errors } = form;
 
   return (
@@ -20,13 +23,13 @@ export function BatchForm({ onSaved }: { onSaved: () => void }) {
       id={CREATE_BATCH_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
-      className="flex w-full flex-col items-start gap-6 overflow-auto px-8 pb-6 pt-8"
+      className="flex w-full flex-col items-start gap-6 overflow-auto px-4 pb-6 pt-6 sm:px-8 sm:pt-8"
     >
       <FormSelect
         label="Producto de Repostería"
         required
         name="id_producto"
-        placeholder="Selecciona un producto"
+        placeholder={form.loadingProducts ? "Cargando productos…" : "Selecciona un producto"}
         options={form.productOptions}
         value={form.producto}
         onChange={form.selectProducto}
@@ -34,7 +37,7 @@ export function BatchForm({ onSaved }: { onSaved: () => void }) {
         error={errors.id_producto}
       />
 
-      <div className="grid w-full grid-cols-2 items-start gap-4">
+      <div className="grid w-full grid-cols-1 items-start gap-4 sm:grid-cols-2">
         <div className="flex flex-col items-start gap-1">
           <label htmlFor="codigo" className={LABEL}>
             {"Código de Lote (id_stock) "}
@@ -45,7 +48,6 @@ export function BatchForm({ onSaved }: { onSaved: () => void }) {
             <input
               id="codigo"
               readOnly
-              value={form.code}
               placeholder="Se genera al guardar"
               className={`${INPUT} pl-9 pr-20 font-semibold`}
             />
@@ -54,7 +56,7 @@ export function BatchForm({ onSaved }: { onSaved: () => void }) {
             </span>
           </div>
           <p className="text-[12px] leading-[16px] text-ink-muted">
-            Estructura interna: [AÑO]-[DÍA JULIANO / TURNO]
+            Lo asigna el sistema al registrar el lote.
           </p>
         </div>
 
@@ -106,6 +108,7 @@ export function BatchForm({ onSaved }: { onSaved: () => void }) {
         </div>
         <FieldMessage message={errors.caducidad} />
       </div>
+      <FormAlert message={form.formError} />
     </form>
   );
 }

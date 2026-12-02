@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { OWN_DISTRIBUTOR_ID } from "../data/banks";
-import { usePayout } from "../context/PayoutProvider";
+import { useOwnPayout } from "../hooks/useOwnPayout";
+import { PayoutSkeleton } from "./PayoutSkeleton";
 import { PayoutForm } from "./PayoutForm";
 import { PayoutSummary } from "./PayoutSummary";
 
 export function PayoutBrowser() {
-  const { accounts, saveAccount } = usePayout();
-  const account = accounts[OWN_DISTRIBUTOR_ID];
+  const { account, save, loading } = useOwnPayout();
   const [editing, setEditing] = useState(false);
+
+  if (loading) return <PayoutSkeleton />;
 
   return (
     <section className="flex w-full max-w-[720px] flex-col gap-6 self-center">
@@ -28,9 +29,10 @@ export function PayoutBrowser() {
             key={editing ? "edit" : "new"}
             initial={account}
             onCancel={account ? () => setEditing(false) : undefined}
-            onSave={(data) => {
-              saveAccount(OWN_DISTRIBUTOR_ID, data);
-              setEditing(false);
+            onSave={async (data) => {
+              const result = await save(data);
+              if (result.ok) setEditing(false);
+              return result;
             }}
           />
         )}

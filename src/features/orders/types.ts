@@ -11,8 +11,16 @@ export type OrderItem = {
   tag?: string;
 };
 
+export type OrderActions = { assemble: boolean; deliver: boolean; cancel: boolean };
+
 export type Order = {
   id: string;
+  apiId: string;
+  total: number;
+  actions: OrderActions;
+  settled: boolean;
+  collected: number;
+  refund?: { state: "pending" | "done"; amount: number };
   status: OrderStatus;
   storeName: string;
   branch: string;

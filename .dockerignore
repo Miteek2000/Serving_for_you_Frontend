@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+.next
+out
+build
+.env
+.env.*
+deploy
+Caddyfile
+Dockerfile
+.dockerignore
+*.md

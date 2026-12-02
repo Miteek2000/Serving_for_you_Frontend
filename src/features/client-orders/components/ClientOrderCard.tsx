@@ -41,17 +41,17 @@ export function ClientOrderCard({ order, onUploadProof, onCancel }: ClientOrderC
   };
 
   return (
-    <article className="relative flex flex-col gap-8 overflow-clip rounded-3xl border border-[rgba(144,63,0,0.12)] bg-white p-8 shadow-[0px_6px_20px_-8px_rgba(144,63,0,0.12),0px_1px_3px_0px_rgba(35,25,23,0.05)] transition-shadow hover:shadow-[0px_8px_24px_-8px_rgba(144,63,0,0.16),0px_1px_3px_0px_rgba(35,25,23,0.06)]">
+    <article className="relative flex flex-col gap-6 overflow-clip rounded-3xl border border-[rgba(144,63,0,0.12)] bg-white p-4 sm:gap-8 sm:p-8 shadow-[0px_6px_20px_-8px_rgba(144,63,0,0.12),0px_1px_3px_0px_rgba(35,25,23,0.05)] transition-shadow hover:shadow-[0px_8px_24px_-8px_rgba(144,63,0,0.16),0px_1px_3px_0px_rgba(35,25,23,0.06)]">
       <div className={`absolute inset-x-0 top-0 h-[6px] ${accent}`} />
 
-      <header className="-mx-8 -mt-8 flex items-center justify-between rounded-t-3xl border-b border-[rgba(144,63,0,0.1)] bg-surface-high px-8 pb-6 pt-8">
-        <div className="flex items-center gap-4">
+      <header className="-mx-4 -mt-4 flex flex-col items-start justify-between gap-4 rounded-t-3xl border-b border-[rgba(144,63,0,0.1)] bg-surface-high px-4 pb-5 pt-6 sm:-mx-8 sm:-mt-8 sm:flex-row sm:items-center sm:px-8 sm:pb-6 sm:pt-8">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="flex flex-col">
             <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted">
               ORDEN MAYORISTA
             </p>
             <div className="flex items-center gap-1">
-              <p className="text-[24px] font-bold leading-8 tracking-[-0.6px] text-ink">{order.id}</p>
+              <p className="break-all text-[20px] font-bold leading-8 tracking-[-0.6px] text-ink sm:text-[24px]">{order.id}</p>
               <button
                 type="button"
                 aria-label={`Copiar folio ${order.id}`}
@@ -66,7 +66,7 @@ export function ClientOrderCard({ order, onUploadProof, onCancel }: ClientOrderC
               </button>
             </div>
           </div>
-          <span className="h-8 w-px bg-[rgba(221,193,179,0.4)]" />
+          <span className="hidden h-8 w-px bg-[rgba(221,193,179,0.4)] sm:block" />
           <div className="flex flex-col">
             <p className="text-[11px] font-semibold uppercase leading-[14px] tracking-[0.22px] text-ink-muted">
               PROVEEDOR FABRICANTE

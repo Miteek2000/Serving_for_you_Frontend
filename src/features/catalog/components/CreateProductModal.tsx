@@ -15,6 +15,8 @@ export function CreateProductModal() {
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
   const [isPending, startTransition] = useTransition();
+  const [saving, setSaving] = useState(false);
+  const busy = isPending || saving;
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
@@ -27,7 +29,7 @@ export function CreateProductModal() {
     <ModalBackdrop className="bg-[rgba(31,22,20,0.48)] p-4 backdrop-blur-[3px]">
       <div className="animate-modal-card motion-reduce:animate-none flex max-h-[942px] min-w-px max-w-[768px] flex-1 flex-col items-start overflow-clip rounded-2xl bg-white shadow-[0px_20px_50px_0px_rgba(41,21,14,0.18)]">
 
-        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-6 pb-4 pt-6">
+        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-4 sm:px-6 pb-4 pt-6">
           <div className="flex items-start gap-4">
             <div className="flex size-[48px] shrink-0 items-center justify-center rounded-2xl bg-[#fed7cb] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
               <Croissant className="size-[21px] text-brand" strokeWidth={2} aria-hidden />
@@ -54,9 +56,9 @@ export function CreateProductModal() {
           </Link>
         </div>
 
-          <ProductForm key={formKey} onSaved={handleCreated} />
+          <ProductForm key={formKey} onSaved={handleCreated} onPendingChange={setSaving} />
 
-        <div className="flex w-full shrink-0 items-center justify-between bg-[rgba(255,240,237,0.9)] px-6 py-4 shadow-[0px_-2px_10px_0px_rgba(0,0,0,0.03)] backdrop-blur-[2px]">
+        <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-2 bg-[rgba(255,240,237,0.9)] px-4 py-4 sm:px-6 shadow-[0px_-2px_10px_0px_rgba(0,0,0,0.03)] backdrop-blur-[2px]">
           <div className="h-[14px] w-0" />
           <div className="flex items-center gap-2">
             <Link
@@ -68,14 +70,14 @@ export function CreateProductModal() {
             </Link>
             <button
               type="submit"
-            disabled={isPending}
-            aria-busy={isPending}
+            disabled={busy}
+            aria-busy={busy}
               form={CREATE_PRODUCT_FORM_ID}
               className="text-white disabled:opacity-90 relative flex items-center gap-2 rounded-lg bg-brand-accent px-6 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
             >
-              {isPending ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[16.667px] text-white" strokeWidth={1.75} aria-hidden />}
+              {busy ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[16.667px] text-white" strokeWidth={1.75} aria-hidden />}
               <span className="whitespace-nowrap text-center text-[12px] font-bold leading-[16px] tracking-[0.12px] text-white">
-                Crear Producto
+                {saving ? "Guardando…" : "Crear Producto"}
               </span>
             </button>
           </div>

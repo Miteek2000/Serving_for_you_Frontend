@@ -1,7 +1,9 @@
 import { FieldMessage } from "@/shared/components/FieldMessage";
+import { FormAlert } from "@/shared/components/FormAlert";
 import { FormSelect } from "@/shared/components/FormSelect";
 import { INVALID, LABEL } from "@/shared/components/form-styles";
-import { CATEGORY_OPTIONS, SIZE_OPTIONS, UNIT_OPTIONS } from "../../data/product-options";
+import { SIZE_OPTIONS, UNIT_OPTIONS } from "../../data/product-options";
+import { useCategories } from "../../hooks/useCategories";
 import { useProductForm } from "../../hooks/useProductForm";
 import type { Product } from "../../types";
 import { PhotoDropzone } from "./PhotoDropzone";
@@ -12,10 +14,12 @@ export const EDIT_PRODUCT_FORM_ID = "editar-producto";
 type ProductFormProps = {
   product?: Product;
   onSaved: () => void;
+  onPendingChange?: (pending: boolean) => void;
 };
 
-export function ProductForm({ product, onSaved }: ProductFormProps) {
-  const form = useProductForm({ product, onSaved });
+export function ProductForm({ product, onSaved, onPendingChange }: ProductFormProps) {
+  const form = useProductForm({ product, onSaved, onPendingChange });
+  const { options: categoryOptions, error: categoriesError } = useCategories();
   const { errors, defaults } = form;
 
   return (
@@ -23,16 +27,16 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
       id={product ? EDIT_PRODUCT_FORM_ID : CREATE_PRODUCT_FORM_ID}
       noValidate
       onSubmit={form.handleSubmit}
-      className="flex w-full flex-col items-start gap-6 overflow-auto p-6"
+      className="flex w-full flex-col items-start gap-6 overflow-auto p-4 sm:p-6"
     >
-      <div className="grid w-full grid-cols-12 gap-4">
+      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-12">
         <PhotoDropzone
           error={errors.imagen}
           onChange={form.changeImage}
           initialImage={product?.image}
         />
 
-        <div className="col-span-7 flex flex-col items-start gap-[11px] self-start">
+        <div className="flex w-full flex-col md:col-span-7 items-start gap-[11px] self-start">
           <div className="flex w-full flex-col items-start">
             <label htmlFor="nombre" className={`w-full pb-1 ${LABEL}`}>
               {"Nombre Comercial del Producto "}
@@ -57,11 +61,11 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
             required
             name="categoria"
             placeholder="Selecciona una categoría"
-            options={CATEGORY_OPTIONS}
+            options={categoryOptions}
             value={form.categoria}
             onChange={form.selectCategoria}
             triggerClassName="h-[44px] px-4 text-[14px]"
-            error={errors.categoria}
+            error={errors.categoria ?? categoriesError}
           />
 
           <div className="flex w-full items-start justify-center gap-2">
@@ -150,6 +154,7 @@ export function ProductForm({ product, onSaved }: ProductFormProps) {
         </div>
         <FieldMessage message={errors.descripcion_producto} />
       </div>
+      <FormAlert message={form.formError} />
     </form>
   );
 }

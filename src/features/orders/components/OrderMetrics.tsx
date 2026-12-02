@@ -63,7 +63,7 @@ export function OrderMetrics({ orders }: { orders: Order[] }) {
   const cancelled = count("cancelado");
 
   return (
-    <section className="flex w-full items-start justify-center gap-4">
+    <section className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:flex xl:items-start xl:justify-center">
       <MetricCard
         label="PENDIENTE"
         value={String(preparing)}
@@ -101,7 +101,7 @@ export function OrderMetrics({ orders }: { orders: Order[] }) {
         iconBg="bg-[#ffdad6]"
         icon={<CircleX className="size-[15px] text-[#ba1a1a]" strokeWidth={1.75} aria-hidden />}
         numberTopClass="mt-[15.5px]"
-        className="w-[216px] shrink-0"
+        className="w-full xl:w-[216px] xl:shrink-0"
       />
     </section>
   );

@@ -2,12 +2,12 @@
 
 import { Banknote, Landmark } from "lucide-react";
 import { useState } from "react";
-import { formatClabe, usePayoutAccount } from "@/features/payout";
+import { formatClabe } from "@/features/payout";
 import type { ClientOrder } from "@/features/client-portal";
 
 /** Formas de pagar el saldo al recibir: efectivo o transferencia a la cuenta del distribuidor. */
 export function BalancePayment({ order }: { order: ClientOrder }) {
-  const account = usePayoutAccount(order.distributorId);
+  const account = order.distributorBank;
   const [copied, setCopied] = useState(false);
 
   const copyClabe = async () => {

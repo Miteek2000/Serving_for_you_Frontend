@@ -1,6 +1,6 @@
 import { mixed, number, object, string } from "yup";
 import type { InferType } from "yup";
-import { PRODUCT_CATEGORIES, PRODUCT_SIZES, PRODUCT_UNITS } from "../data/product-options";
+import { PRODUCT_SIZES, PRODUCT_UNITS } from "../data/product-options";
 
 const MAX_PRICE = 1_000_000;
 
@@ -9,9 +9,8 @@ export const createProductSchema = object({
     .trim()
     .required("Escribe el nombre del producto")
     .max(255, "Máximo 255 caracteres"),
-  categoria: string()
-    .required("Selecciona una categoría")
-    .oneOf([...PRODUCT_CATEGORIES], "Selecciona una categoría válida"),
+  // Las categorías válidas las define la API (GET /categorias); aquí solo se exige elegir una.
+  categoria: string().required("Selecciona una categoría"),
   unidad_medida: string()
     .required("Selecciona la unidad de medida")
     .oneOf(
@@ -35,7 +34,6 @@ export const createProductSchema = object({
 });
 
 export type CreateProductValues = InferType<typeof createProductSchema>;
-
 
 export const editProductSchema = createProductSchema.shape({
   imagen: mixed<File>().optional(),

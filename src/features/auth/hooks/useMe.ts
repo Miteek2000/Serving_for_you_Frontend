@@ -1,24 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { fetchMe } from "../services/auth.service";
 import type { Perfil } from "../types/auth.types";
 
 type State = { perfil: Perfil | null; loading: boolean };
 
-/** Perfil de la sesión (GET /me) para los encabezados. Se pide una sola vez por montaje. */
+const SERVER: State = { perfil: null, loading: true };
+const listeners = new Set<() => void>();
+let state: State = SERVER;
+let started = false;
+
+function set(next: State) {
+  state = next;
+  listeners.forEach((listener) => listener());
+}
+
+function load() {
+  started = true;
+  void fetchMe().then((result) => set({ perfil: result.ok ? result.data : null, loading: false }));
+}
+
+export function setMe(perfil: Perfil) {
+  started = true;
+  set({ perfil, loading: false });
+}
+
+export function resetMe() {
+  started = false;
+  set({ perfil: null, loading: true });
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 export function useMe(): State {
-  const [state, setState] = useState<State>({ perfil: null, loading: true });
-
+  const snapshot = useSyncExternalStore(subscribe, () => state, () => SERVER);
   useEffect(() => {
-    let active = true;
-    fetchMe().then((result) => {
-      if (active) setState({ perfil: result.ok ? result.data : null, loading: false });
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return state;
+    if (!started) load();
+  }, [snapshot]);
+  return snapshot;
 }

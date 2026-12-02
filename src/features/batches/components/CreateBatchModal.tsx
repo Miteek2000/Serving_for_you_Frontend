@@ -15,6 +15,8 @@ export function CreateBatchModal() {
   const [formKey, setFormKey] = useState(0);
   const resetForm = () => setFormKey((key) => key + 1);
   const [isPending, startTransition] = useTransition();
+  const [saving, setSaving] = useState(false);
+  const busy = isPending || saving;
 
   useEffect(() => () => setFormKey((key) => key + 1), []);
 
@@ -26,7 +28,7 @@ export function CreateBatchModal() {
   return (
     <ModalBackdrop className="bg-[rgba(57,46,44,0.6)] p-4 backdrop-blur-[12px]">
       <div className="animate-modal-card motion-reduce:animate-none flex max-h-[942px] min-w-px max-w-[672px] flex-1 flex-col items-start overflow-clip rounded-2xl bg-white shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)]">
-        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-8 pb-6 pt-8">
+        <div className="flex w-full shrink-0 items-start justify-between bg-[rgba(255,240,237,0.7)] px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-8">
           <div className="flex items-center gap-4">
             <div className="flex size-[48px] shrink-0 items-center justify-center rounded-lg bg-[#ffdbca] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
               <Layers className="size-[18px] text-brand" strokeWidth={2} aria-hidden />
@@ -45,9 +47,9 @@ export function CreateBatchModal() {
           </Link>
         </div>
 
-        <BatchForm key={formKey} onSaved={handleSaved} />
+        <BatchForm key={formKey} onSaved={handleSaved} onPendingChange={setSaving} />
 
-        <div className="flex w-full shrink-0 items-center justify-end gap-2 px-8 pb-8">
+        <div className="flex w-full shrink-0 items-center justify-end gap-2 px-4 pb-5 sm:px-8 sm:pb-8">
           <Link
             href={"/lotes" as Route}
             onClick={resetForm}
@@ -57,14 +59,14 @@ export function CreateBatchModal() {
           </Link>
           <button
             type="submit"
-            disabled={isPending}
-            aria-busy={isPending}
+            disabled={busy}
+            aria-busy={busy}
             form={CREATE_BATCH_FORM_ID}
             className="text-white disabled:opacity-90 flex items-center gap-1 rounded-lg bg-brand px-8 py-[10px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] transition-transform active:scale-[0.97]"
           >
-            {isPending ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[15px] text-white" strokeWidth={1.75} aria-hidden />}
+            {busy ? <Spinner size="sm" color="current" /> : <CircleCheck className="size-[15px] text-white" strokeWidth={1.75} aria-hidden />}
             <span className="whitespace-nowrap text-[12px] font-semibold leading-[16px] tracking-[0.12px] text-white">
-              Guardar
+              {saving ? "Guardando…" : "Guardar"}
             </span>
           </button>
         </div>

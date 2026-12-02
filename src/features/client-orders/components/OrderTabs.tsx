@@ -5,7 +5,7 @@ type OrderTabsProps = { tab: OrderTab; counts: Record<OrderTab, number>; onChang
 
 export function OrderTabs({ tab, counts, onChange }: OrderTabsProps) {
   return (
-    <div role="tablist" className="flex gap-1 rounded-2xl bg-surface-low p-[6px] shadow-[inset_0px_2px_4px_0px_rgba(0,0,0,0.05)]">
+    <div role="tablist" className="flex w-full gap-1 overflow-x-auto rounded-2xl bg-surface-low p-[6px] lg:w-auto shadow-[inset_0px_2px_4px_0px_rgba(0,0,0,0.05)]">
       {ORDER_TABS.map((item) => {
         const active = item.id === tab;
         return (
@@ -15,7 +15,7 @@ export function OrderTabs({ tab, counts, onChange }: OrderTabsProps) {
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`flex items-center gap-1 rounded-lg px-6 py-[10px] text-[12px] leading-4 tracking-[0.12px] transition-colors ${
+            className={`flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-3 py-[10px] sm:px-6 lg:flex-none text-[12px] leading-4 tracking-[0.12px] transition-colors ${
               active
                 ? "bg-white font-bold text-brand shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
                 : "font-medium text-ink-muted hover:bg-white/50"

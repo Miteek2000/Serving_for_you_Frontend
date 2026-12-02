@@ -3,8 +3,8 @@ import { Croissant } from "lucide-react";
 export function ClientFooter() {
   return (
     <footer className="mt-auto w-full bg-surface-low py-8">
-      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 px-12">
-        <div className="flex items-center gap-2">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start justify-between gap-3 px-4 sm:px-8 lg:flex-row lg:items-center lg:px-12">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="flex size-6 items-center justify-center rounded bg-brand-accent">
             <Croissant className="size-[13px] text-white" strokeWidth={2} aria-hidden />
           </span>

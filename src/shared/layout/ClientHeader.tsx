@@ -8,7 +8,6 @@ export type ClientNavKey = "catalogo" | "pedidos";
 export type ClientHeaderProps = {
   active: ClientNavKey;
   user: { name: string; role: string };
-  catalogCount?: number;
   shippingCount?: number;
   cart?: { label: string; href: string } | null;
 };
@@ -21,7 +20,7 @@ const TABS: Tab[] = [
 ];
 
 const TAB =
-  "relative flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "relative flex h-10 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-[13px] sm:px-4 sm:text-[14px] lg:flex-none leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export function ClientHeader({ active, user, shippingCount, cart }: ClientHeaderProps) {
   const badge = (key: ClientNavKey) =>
@@ -33,7 +32,7 @@ export function ClientHeader({ active, user, shippingCount, cart }: ClientHeader
 
   return (
     <header className="sticky top-0 z-30 w-full bg-[rgba(255,248,246,0.9)] shadow-[0px_1px_8px_0px_rgba(41,21,14,0.05)] backdrop-blur-[12px]">
-      <div className="flex h-[72px] items-center gap-8 px-6">
+      <div className="flex min-h-[72px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:gap-x-8 sm:px-6 lg:flex-nowrap lg:py-0">
         <div className="flex shrink-0 items-center gap-2">
           <span className="flex size-10 items-center justify-center rounded-lg bg-brand drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
             <Croissant className="size-[22px] text-white" strokeWidth={1.75} aria-hidden />
@@ -42,15 +41,15 @@ export function ClientHeader({ active, user, shippingCount, cart }: ClientHeader
             <p className="whitespace-nowrap text-[16px] font-semibold leading-6 tracking-[-0.4px] text-ink">
               Serving for You
             </p>
-            <p className="whitespace-nowrap text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted">
+            <p className="hidden whitespace-nowrap text-[11px] font-semibold uppercase leading-[14px] tracking-[0.55px] text-ink-muted sm:block">
               MAYOREO REPOSTERÍA
             </p>
           </div>
         </div>
 
-        <span className="h-8 w-px bg-[rgba(221,193,179,0.5)]" aria-hidden />
+        <span className="hidden h-8 w-px bg-[rgba(221,193,179,0.5)] lg:block" aria-hidden />
 
-        <nav aria-label="Secciones" className="flex items-center gap-1 rounded-2xl bg-surface-low p-1">
+        <nav aria-label="Secciones" className="order-last flex w-full items-center gap-1 rounded-2xl bg-surface-low p-1 lg:order-none lg:w-auto">
           {TABS.map(({ key, label, href, icon: Icon }) => {
             const isActive = active === key;
             return (
@@ -72,7 +71,7 @@ export function ClientHeader({ active, user, shippingCount, cart }: ClientHeader
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-4">
+        <div className="ml-auto flex items-center gap-2 sm:gap-4">
           {cart && (
             <Link
               href={cart.href}
@@ -82,7 +81,7 @@ export function ClientHeader({ active, user, shippingCount, cart }: ClientHeader
               {cart.label}
             </Link>
           )}
-          <UserMenu fallbackName={user.name} />
+          <UserMenu role="cliente" fallbackName={user.name} />
         </div>
       </div>
     </header>

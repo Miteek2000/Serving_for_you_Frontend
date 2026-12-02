@@ -36,6 +36,7 @@ export function ProductCard({ product, distributor }: ProductCardProps) {
               src={product.image}
               alt={product.name}
               fill
+              unoptimized
               sizes="(min-width: 1024px) 380px, 100vw"
               className="object-cover"
             />

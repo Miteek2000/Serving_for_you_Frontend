@@ -1,6 +1,8 @@
 import { CircleAlert, Info, Lock, Upload } from "lucide-react";
 import { advancePaid, canCancel, canUploadProof } from "@/features/client-portal";
 import type { ClientOrder } from "@/features/client-portal";
+import { splitCancelReason } from "@/shared/lib/cancel-reason";
+import { formatMoney } from "@/shared/lib/money";
 
 type OrderNoticesProps = {
   order: ClientOrder;
@@ -13,13 +15,35 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
     return (
       <div className="flex items-start gap-2 rounded-2xl bg-[rgba(255,218,214,0.5)] p-4">
         <CircleAlert className="mt-[1px] size-4 shrink-0 text-[#93000a]" strokeWidth={1.75} aria-hidden />
-        <div className="flex flex-col">
+        <div className="flex min-w-px flex-1 flex-col">
           <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">
             {order.cancelledBy === "DISTRIBUIDOR" ? "Pedido cancelado por el distribuidor" : "Pedido cancelado por ti"}
           </p>
-          <p className="text-[12px] leading-4 text-ink-muted">
-            {order.cancelReason ?? "No se indicó un motivo."}
-          </p>
+          {(() => {
+            const { reason, reminder } = splitCancelReason(order.cancelReason ?? "");
+            return (
+              <>
+                <div className="mt-2 flex w-full flex-col items-start gap-2">
+                  <p className="w-fit rounded-[2px] bg-white/60 px-2 py-1 text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink-muted">
+                    {`Motivo: ${reason || "No se indicó un motivo."}`}
+                  </p>
+                  {reminder && (
+                    <p className="w-full rounded-lg bg-white/60 px-3 py-2 text-[11px] font-semibold leading-[14px] tracking-[0.22px] text-ink">
+                      <span className="block font-bold uppercase text-[#93000a]">Recordatorio de reembolso</span>
+                      {reminder}
+                    </p>
+                  )}
+                </div>
+              </>
+            );
+          })()}
+          {order.refundPending && (
+            <p className="pt-1 text-[12px] font-semibold leading-4 text-ink">
+              {order.advance.amount
+                ? `Reembolso pendiente: el distribuidor debe devolverte ${formatMoney(order.advance.amount)} MXN.`
+                : "Reembolso pendiente: el distribuidor debe devolverte tu anticipo."}
+            </p>
+          )}
         </div>
       </div>
     );
@@ -33,9 +57,18 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
             <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">
               {order.advance.status === "RECHAZADO" ? "Tu comprobante fue rechazado" : "Falta tu comprobante de anticipo"}
             </p>
-            <p className="text-[12px] leading-4 text-ink-muted">
-              El distribuidor empieza a preparar tu pedido cuando valida el anticipo.
-            </p>
+            {order.advance.status === "RECHAZADO" ? (
+              <p className="text-[12px] leading-4 text-[#93000a]">
+                {`Motivo del distribuidor: ${order.advance.rejectReason ?? "no se indicó un motivo"}. Sube un nuevo comprobante para continuar.`}
+                {order.advance.amount
+                  ? ` Si tu transferencia sí se realizó, aplica reembolso por ${formatMoney(order.advance.amount)} MXN.`
+                  : ""}
+              </p>
+            ) : (
+              <p className="text-[12px] leading-4 text-ink-muted">
+                El distribuidor empieza a preparar tu pedido cuando valida el anticipo.
+              </p>
+            )}
           </div>
           <button
             type="button"
@@ -78,8 +111,10 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
               <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">Acción de Gestión de Pedido</p>
               <p className="text-[12px] leading-4 text-ink-muted">
                 {advancePaid(order)
-                  ? "Puedes cancelar antes de que salga a ruta; el anticipo no es reembolsable."
-                  : "Como aún no se confirma tu anticipo, puedes cancelar este pedido sin ningún cargo."}
+                  ? "Puedes cancelar antes de que salga a ruta; el distribuidor te devolverá el anticipo."
+                  : order.advance.status === "RECHAZADO"
+                    ? "Si ya no quieres este pedido, puedes cancelarlo antes de que salga a ruta."
+                    : "Como aún no se confirma tu anticipo, puedes cancelar este pedido sin ningún cargo."}
               </p>
             </div>
           </div>
