@@ -13,6 +13,7 @@ const STATUS_LABEL: Record<BillingState, string> = {
   PAGADO: "100% CONCILIADO",
   REEMBOLSO_PENDIENTE: "Reembolso Pendiente",
   REEMBOLSADO: "Reembolsado",
+  ANTICIPO_RETENIDO: "Anticipo Retenido",
 };
 
 type PaymentCardProps = {

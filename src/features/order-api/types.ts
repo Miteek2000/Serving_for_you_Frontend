@@ -6,6 +6,7 @@ export type EstadoCobroApi =
   | "PAGADO"
   | "REEMBOLSO_PENDIENTE"
   | "REEMBOLSADO"
+  | "ANTICIPO_RETENIDO"
   | "SIN_COBROS";
 export type MetodoPagoApi = "TRANSFERENCIA" | "EFECTIVO";
 
@@ -40,6 +41,7 @@ export type PagoApi = {
 export type AccionesApi = {
   subir_comprobante: boolean;
   cancelar_cliente: boolean;
+  cancelar_retiene_anticipo: boolean;
   validar_anticipo: boolean;
   rechazar_anticipo: boolean;
   completar_armado: boolean;
@@ -80,6 +82,8 @@ export type PedidoApi = {
   cancelable_por_cliente: boolean;
   reembolso_pendiente: boolean;
   monto_por_reembolsar: number;
+  anticipo_retenido: boolean;
+  monto_retenido: number;
   monto_cobrado: number;
   estado_cobro: EstadoCobroApi;
   acciones: AccionesApi;

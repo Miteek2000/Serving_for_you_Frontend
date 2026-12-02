@@ -21,6 +21,8 @@ export type Order = {
   settled: boolean;
   collected: number;
   refund?: { state: "pending" | "done"; amount: number };
+  /** Anticipo que se queda el distribuidor porque la cafetería canceló en preparación. */
+  retained?: number;
   status: OrderStatus;
   storeName: string;
   branch: string;

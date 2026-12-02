@@ -113,6 +113,17 @@ function CardHead({ order }: { order: Order }) {
             </span>
           </Link>
         )}
+        {order.status === "cancelado" && order.retained !== undefined && (
+          <span
+            title="La cafetería canceló con el pedido en preparación: el anticipo no se reembolsa"
+            className="flex items-center gap-[6px] rounded-xl bg-surface-high px-3 py-1"
+          >
+            <CircleCheck className="size-[12px] text-brand" strokeWidth={2} aria-hidden />
+            <span className="whitespace-nowrap text-[11px] font-bold leading-[14px] tracking-[0.22px] text-brand">
+              ANTICIPO RETENIDO
+            </span>
+          </span>
+        )}
         {order.status === "cancelado" && order.refund?.state === "done" && (
           <span className="flex items-center gap-[6px] rounded-xl bg-[#d1fae5] px-3 py-1">
             <CircleCheck className="size-[12px] text-[#065f46]" strokeWidth={2} aria-hidden />

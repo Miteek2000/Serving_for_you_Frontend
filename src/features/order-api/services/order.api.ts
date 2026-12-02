@@ -48,8 +48,11 @@ export async function fetchCobranza(): Promise<ServiceResult<{ pedidos: PedidoAp
 export const createPedido = (body: { id_distribuidor: string; direccion_entrega: string; items: PedidoItemBody[] }) =>
   request<PedidoApi>("/api/pedidos", { method: "POST", body });
 
-export const cancelPedido = (id: string, motivo?: string) =>
-  request<PedidoApi>(`/api/pedidos/${id}/cancelar`, { method: "POST", body: { motivo: motivo?.trim() || null } });
+export const cancelPedido = (id: string, motivo?: string, aceptoRetencion = false) =>
+  request<PedidoApi>(`/api/pedidos/${id}/cancelar`, {
+    method: "POST",
+    body: { motivo: motivo?.trim() || null, acepto_retencion: aceptoRetencion },
+  });
 
 export async function uploadComprobante(file: File): Promise<ServiceResult<{ url: string }>> {
   const form = new FormData();

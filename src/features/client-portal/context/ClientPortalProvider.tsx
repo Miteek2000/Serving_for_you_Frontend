@@ -29,7 +29,7 @@ type ClientPortalValue = {
   clearCart: () => void;
   placeOrder: () => Promise<string | null>;
   sendProof: (folio: string, file: File) => Promise<string | null>;
-  cancelOrder: (folio: string, motivo?: string) => Promise<string | null>;
+  cancelOrder: (folio: string, motivo?: string, acceptRetention?: boolean) => Promise<string | null>;
 };
 
 const ClientPortalContext = createContext<ClientPortalValue | null>(null);
@@ -110,10 +110,10 @@ export function ClientPortalProvider({ children }: { children: ReactNode }) {
   );
 
   const cancelOrder = useCallback(
-    async (folio: string, motivo?: string) => {
+    async (folio: string, motivo?: string, acceptRetention = false) => {
       const id = apiIdOf(folio);
       if (!id) return "No encontramos el pedido.";
-      const result = await cancelPedido(id, motivo);
+      const result = await cancelPedido(id, motivo, acceptRetention);
       if (!result.ok) return result.message;
       upsert(result.data);
       return null;

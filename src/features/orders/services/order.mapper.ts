@@ -55,10 +55,11 @@ export function orderFromApi(pedido: PedidoApi): Order {
     settled: pedido.estado_cobro === "PAGADO",
     collected: pedido.monto_cobrado,
     refund: pedido.reembolso_pendiente
-      ? { state: "pending", amount: pedido.monto_cobrado }
+      ? { state: "pending", amount: pedido.monto_por_reembolsar }
       : pedido.estado_cobro === "REEMBOLSADO"
         ? { state: "done", amount: pedido.monto_cobrado }
         : undefined,
+    retained: pedido.anticipo_retenido ? pedido.monto_retenido : undefined,
     status,
     storeName: pedido.cliente.nombre,
     branch: `Tel. ${pedido.cliente.telefono}`,

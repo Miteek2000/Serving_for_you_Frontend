@@ -106,7 +106,10 @@ export const pedidoManualCobroUnicoSchema = object({
   comprobante_url: comprobanteUrl.nullable().optional(),
 });
 
-export const cancelarSchema = object({ motivo: string().trim().max(500).matches(SAFE_MULTILINE, SAFE_TEXT_MSG).nullable().optional() });
+export const cancelarSchema = object({
+  motivo: string().trim().max(500).matches(SAFE_MULTILINE, SAFE_TEXT_MSG).nullable().optional(),
+  acepto_retencion: boolean().optional(),
+});
 
 export const comprobanteSchema = object({ comprobante_url: comprobanteUrl.required() });
 

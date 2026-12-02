@@ -46,13 +46,20 @@ export function clientOrderFromApi(pedido: PedidoApi): ClientOrder {
   }));
   const settlementPayment = pedido.pagos.find((pago) => pago.tipo === "FINAL" && pago.estado === "CONFIRMADO");
   const bank = pedido.distribuidor;
-  const cancelledBy = pedido.cancelado_por?.toLowerCase().startsWith("dist") ? "DISTRIBUIDOR" : "CLIENTE";
+  const by = pedido.cancelado_por?.toUpperCase() ?? "";
+  const cancelledBy = by === "PROVEEDOR" || by.startsWith("DIST") ? "DISTRIBUIDOR" : "CLIENTE";
 
   return {
     id: pedido.folio,
     apiId: pedido.id_pedido,
-    actions: { uploadProof: pedido.acciones.subir_comprobante, cancel: pedido.acciones.cancelar_cliente },
+    actions: {
+      uploadProof: pedido.acciones.subir_comprobante,
+      cancel: pedido.acciones.cancelar_cliente,
+      cancelRetainsAdvance: pedido.acciones.cancelar_retiene_anticipo,
+    },
     refundPending: pedido.reembolso_pendiente,
+    advanceRetained: pedido.anticipo_retenido,
+    retainedAmount: pedido.monto_retenido,
     refundAmount: pedido.monto_por_reembolsar,
     balance: pedido.saldo_restante,
     distributorBank:

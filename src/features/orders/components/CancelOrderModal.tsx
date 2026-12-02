@@ -39,7 +39,7 @@ export function CancelOrderModal({ order, onClose, onConfirm }: CancelOrderModal
         <form id={FORM_ID} noValidate onSubmit={handleSubmit} className="flex w-full flex-col items-start gap-2 p-6">
           <p className="pb-2 text-[14px] leading-5 text-ink-muted">
             {order.collected > 0
-              ? `Ya se cobraron ${formatMoney(order.collected)} MXN de este pedido. Al cancelar quedará un reembolso pendiente de ese monto a la cafetería, que deberás registrar con su comprobante en Cobranza.`
+              ? `Ya se cobraron ${formatMoney(order.collected)} MXN de este pedido. Al cancelar quedará un reembolso pendiente de ese monto a la cafetería, que deberás registrar con su comprobante en Cobranza. Como la cancelación es tuya, el anticipo se reembolsa aunque el pedido ya esté en preparación.`
               : "Aún no hay anticipo confirmado en este pedido, así que no habrá nada que reembolsar."}
           </p>
           <label htmlFor="motivo" className={`w-full ${LABEL}`}>

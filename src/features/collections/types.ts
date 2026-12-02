@@ -8,7 +8,8 @@ export type BillingState =
   | "PENDIENTE_LIQUIDAR"
   | "PAGADO"
   | "REEMBOLSO_PENDIENTE"
-  | "REEMBOLSADO";
+  | "REEMBOLSADO"
+  | "ANTICIPO_RETENIDO";
 export type PaymentTab = "todos" | "anticipos_por_confirmar" | "pendiente_liquidar" | "pagados" | "reembolsos";
 
 export type Payment = {

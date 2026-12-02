@@ -21,7 +21,9 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
   const refundNote = rejectedProof
     ? `Recordatorio: si la transferencia de ${rejectedAmount.replace(/[^0-9.,]/g, "")} MXN sí se realizó, aplica reembolso al cliente.`
     : undefined;
-  const form = useCancelForm(order.id, onClose, refundNote);
+  const retains = order.actions.cancelRetainsAdvance;
+  const lostAmount = formatMoney(advanceAmount(order));
+  const form = useCancelForm(order.id, onClose, refundNote, retains);
 
   return (
     <ModalBackdrop className="bg-[rgba(57,46,44,0.4)] p-3 sm:p-6 backdrop-blur-[2px]">
@@ -39,8 +41,28 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
         </div>
 
         <form id={FORM_ID} noValidate onSubmit={form.submit} className="flex min-h-0 flex-col items-start gap-2 overflow-y-auto p-6">
+          {retains && (
+            <div className="mb-2 flex w-full flex-col gap-2 rounded-lg border border-[#ffb4ab] bg-[rgba(255,218,214,0.5)] p-3">
+              <p className="text-[13px] font-bold leading-5 text-[#93000a]">Tu pedido ya está en preparación</p>
+              <p className="text-[12px] leading-[18px] text-ink">
+                {`El distribuidor ya empezó a preparar tu pedido. Si lo cancelas ahora, el anticipo de ${lostAmount} MXN no se te reembolsará.`}
+              </p>
+              <label className="flex cursor-pointer items-start gap-2 text-[12px] font-semibold leading-[18px] text-ink">
+                <input
+                  type="checkbox"
+                  checked={form.accepted}
+                  onChange={(event) => form.setAccepted(event.target.checked)}
+                  className="mt-0.5 size-4 accent-[#ba1a1a]"
+                />
+                {`Entiendo que pierdo mi anticipo de ${lostAmount} MXN y quiero cancelar.`}
+              </label>
+              <FieldMessage message={form.acceptError} />
+            </div>
+          )}
           <p className="pb-2 text-[14px] leading-5 text-ink-muted">
-            {advancePaid(order)
+            {retains
+              ? "Si ya pagaste también el saldo, ese pago sí se te devolverá."
+              : advancePaid(order)
               ? `Al cancelar, el distribuidor te devolverá el anticipo de ${formatMoney(advanceAmount(order))} MXN.`
               : rejectedProof
                 ? `Si tu transferencia de ${rejectedAmount} MXN sí se realizó, al cancelar le avisaremos al distribuidor que te debe un reembolso por ese monto.`
@@ -75,8 +97,8 @@ export function CancelModal({ order, onClose }: CancelModalProps) {
           <button
             type="submit"
             form={FORM_ID}
-            disabled={form.pending}
-            className="flex items-center gap-2 rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97]"
+            disabled={form.pending || (retains && !form.accepted)}
+            className="flex items-center gap-2 rounded-lg bg-[#ba1a1a] px-6 py-[10px] text-[12px] font-semibold leading-4 tracking-[0.12px] text-white transition-transform active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {form.pending && <Spinner size="sm" color="current" />}
             Cancelar Pedido

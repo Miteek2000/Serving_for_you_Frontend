@@ -95,8 +95,13 @@ export type ClientOrder = {
   actions: {
     uploadProof: boolean;
     cancel: boolean;
+    /** Si cancela ahora (pedido en preparación) pierde el anticipo. */
+    cancelRetainsAdvance: boolean;
   };
   refundPending: boolean;
+  /** El cliente canceló en preparación: el anticipo no se reembolsa. */
+  advanceRetained: boolean;
+  retainedAmount: number;
   refundAmount: number;
   /** Saldo que falta por pagar (lo calcula el backend; 0 si ya se liquidó o se canceló). */
   balance: number;

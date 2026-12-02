@@ -39,9 +39,12 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
           })()}
           {order.refundPending && (
             <p className="pt-1 text-[12px] font-semibold leading-4 text-ink">
-              {order.advance.amount
-                ? `Reembolso pendiente: el distribuidor debe devolverte ${formatMoney(order.advance.amount)} MXN.`
-                : "Reembolso pendiente: el distribuidor debe devolverte tu anticipo."}
+              {`Reembolso pendiente: el distribuidor debe devolverte ${formatMoney(order.refundAmount)} MXN.`}
+            </p>
+          )}
+          {order.advanceRetained && (
+            <p className="pt-1 text-[12px] font-semibold leading-4 text-[#93000a]">
+              {`Anticipo no reembolsable: cancelaste con el pedido ya en preparación, así que el anticipo de ${formatMoney(order.retainedAmount)} MXN no se devuelve.`}
             </p>
           )}
         </div>
@@ -110,7 +113,9 @@ export function OrderNotices({ order, onUploadProof, onCancel }: OrderNoticesPro
             <div className="flex flex-col">
               <p className="text-[12px] font-bold leading-4 tracking-[0.12px] text-ink">Acción de Gestión de Pedido</p>
               <p className="text-[12px] leading-4 text-ink-muted">
-                {advancePaid(order)
+                {order.actions.cancelRetainsAdvance
+                  ? "Tu pedido ya está en preparación: aún puedes cancelarlo, pero el anticipo no se te reembolsará."
+                  : advancePaid(order)
                   ? "Puedes cancelar antes de que salga a ruta; el distribuidor te devolverá el anticipo."
                   : order.advance.status === "RECHAZADO"
                     ? "Si ya no quieres este pedido, puedes cancelarlo antes de que salga a ruta."
